@@ -10,4 +10,5 @@ eleventyComputed:
 ---
 <h1>Category: {{ category.name }}</h1>
 {% set postList = collections.posts | byCategory(category.slug) %}
+{% set linkSuffix = "?in=" + category.slug %}
 {% include "post-list.njk" %}

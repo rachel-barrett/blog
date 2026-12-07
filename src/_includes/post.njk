@@ -1,6 +1,17 @@
 ---
 layout: base.njk
 ---
+{%- set nav = collections.posts | neighbours(page.url) %}
+<div class="post-nav-wrap"
+     data-all="{{ nav | json }}"
+     data-categories="{{ collections.posts | categoryNeighbours(page.url, categories) | json }}">
+  <p class="post-nav-context" hidden>
+    Browsing <a class="ctx-name" href="#"></a> <span aria-hidden="true">·</span>
+    <button type="button" class="ctx-clear">Show all posts <span aria-hidden="true">×</span></button>
+  </p>
+  {% include "post-nav.njk" %}
+</div>
+
 <article class="post" data-pagefind-body>
   <header>
     <h1>{{ title }}</h1>
@@ -12,6 +23,8 @@ layout: base.njk
 
   {%- set cats = categories or [] %}{% set wpTagsList = wpTags or [] %}
   {% include "post-footer.njk" %}
+
+  {% include "post-nav.njk" %}
 
   {%- if legacyComments and legacyComments.length %}
   <section class="legacy-comments" data-pagefind-ignore>
@@ -26,3 +39,48 @@ layout: base.njk
   </section>
   {%- endif %}
 </article>
+
+<script>
+  // Browse within one category: /some-post/?in=evolution keeps previous/next inside "evolution".
+  (() => {
+    const wrap = document.querySelector(".post-nav-wrap");
+    const all = JSON.parse(wrap.dataset.all);
+    const byCategory = JSON.parse(wrap.dataset.categories);
+    const context = wrap.querySelector(".post-nav-context");
+
+    function setLink(slot, post, rel, suffix) {
+      for (const el of document.querySelectorAll(`.post-nav-${rel}`)) {
+        if (!post) { el.replaceChildren(); continue; }
+        let a = el.querySelector("a");
+        if (!a) {
+          a = document.createElement("a"); a.rel = rel;
+          a.innerHTML = rel === "prev" ? '<span aria-hidden="true">←</span> <span class="t"></span>' : '<span class="t"></span> <span aria-hidden="true">→</span>';
+          el.replaceChildren(a);
+        }
+        a.href = post.url + suffix;
+        a.querySelector(".t").textContent = post.title;
+      }
+    }
+
+    function show(slug) {
+      const cat = slug && byCategory[slug];
+      const nav = cat || all;
+      const suffix = cat ? `?in=${encodeURIComponent(slug)}` : "";
+      setLink(null, nav.prev, "prev", suffix);
+      setLink(null, nav.next, "next", suffix);
+      context.hidden = !cat;
+      if (cat) {
+        const name = context.querySelector(".ctx-name");
+        name.textContent = cat.name;
+        name.href = `/category/${slug}/`;
+      }
+    }
+
+    context.querySelector(".ctx-clear").addEventListener("click", () => {
+      history.replaceState(null, "", location.pathname + location.hash);
+      show(null);
+    });
+
+    show(new URLSearchParams(location.search).get("in"));
+  })();
+</script>

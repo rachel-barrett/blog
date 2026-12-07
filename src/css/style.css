@@ -173,6 +173,18 @@ h3 { font-size: 1.15rem; }
 /* "Continue reading" sits directly under the teaser */
 .teaser > :last-child { margin-bottom: 0; }
 
+/* Previous / next post links (top and bottom of each post) */
+.post-nav { display: flex; justify-content: space-between; gap: 1.5rem; font-family: var(--sans); font-size: 0.72rem; line-height: 1.4; margin: 0 0 0.6rem; }
+.post .post-nav { margin: 2rem 0 0; padding-top: 1rem; border-top: 1px solid var(--rule); }
+.post-nav a { color: var(--muted); text-decoration: none; opacity: 0.85; }
+.post-nav a:hover { opacity: 1; }
+.post-nav a:hover { color: var(--accent); }
+.post-nav-next { text-align: right; margin-left: auto; }
+.post-nav-context { font-family: var(--sans); font-size: 0.72rem; color: var(--muted); margin: -1rem 0 0.5rem; }
+.post-nav-context .ctx-name { color: var(--text); font-weight: 600; text-decoration: none; }
+.post-nav-context .ctx-clear { font: inherit; color: var(--accent); background: none; border: 0; padding: 0; cursor: pointer; }
+.post-nav-context .ctx-clear:hover { text-decoration: underline; }
+
 /* "Posted in … | Tagged …" */
 .post-footer { font-family: var(--sans); font-size: 0.75rem; color: var(--muted); margin-top: 1.5rem; }
 .post-footer a { color: inherit; }

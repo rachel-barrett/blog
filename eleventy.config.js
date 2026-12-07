@@ -127,6 +127,22 @@ export default function (eleventyConfig) {
     });
   });
 
+  // ---- Previous / next post links -------------------------------------------
+  // `posts` is newest first, so "previous" (older) is the next item in the list.
+  const link = (p) => (p ? { url: p.url, title: p.data.title } : null);
+  const neighbours = (posts, url) => {
+    const i = posts.findIndex((p) => p.url === url);
+    return { prev: link(posts[i + 1]), next: link(posts[i - 1]) };
+  };
+  eleventyConfig.addFilter("neighbours", neighbours);
+  // Neighbours within each of the post's categories, for browsing one category at a time.
+  eleventyConfig.addFilter("categoryNeighbours", (posts, url, cats = []) =>
+    Object.fromEntries(cats.map((slug) => [slug, {
+      name: categoryList.find((c) => c.slug === slug)?.name ?? slug,
+      ...neighbours(posts.filter((p) => (p.data.categories || []).includes(slug)), url),
+    }]))
+  );
+
   // All published posts, newest first.
   eleventyConfig.addCollection("posts", (api) =>
     api.getFilteredByGlob("src/posts/*/index.md").sort((a, b) => b.date - a.date)
