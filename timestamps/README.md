@@ -17,8 +17,9 @@ grep <slug>/index.md timestamps/<manifest>.txt
 ```
 
 Posts from before the move to GitHub Pages (2017–2026) were published on
-WordPress. Their dates are evidenced by snapshots in the Internet Archive's
-Wayback Machine, e.g. `https://web.archive.org/web/*/blog.rachelbarrett.co.uk/*`.
+WordPress. [`wordpress-wayback.txt`](wordpress-wayback.txt) lists, for each one,
+the earliest independent Internet Archive capture found and the full-site capture
+taken on 2026-12-07 just before the move.
 
 Further independent records:
 

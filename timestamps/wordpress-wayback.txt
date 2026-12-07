@@ -1,0 +1,65 @@
+# Wayback Machine evidence for posts published on WordPress (2017–2026)
+#
+# Before the move to GitHub Pages, every page of the WordPress site was saved to the
+# Internet Archive on 2026-12-07. "earliest" is the oldest independent capture found
+# for each post, which bounds how late it can have been published.
+#
+# slug | published (WordPress) | earliest capture | capture on 2026-12-07
+
+why-2-sexes | 2017-08-27 | 2026-12-07 https://web.archive.org/web/20261207144735/https://blog.rachelbarrett.co.uk/why-2-sexes/ | https://web.archive.org/web/20261207144735/https://blog.rachelbarrett.co.uk/why-2-sexes/
+the-real-numbers | 2018-01-23 | 2026-12-07 https://web.archive.org/web/20261207144438/https://blog.rachelbarrett.co.uk/the-real-numbers/ | https://web.archive.org/web/20261207144438/https://blog.rachelbarrett.co.uk/the-real-numbers/
+tragedy-of-the-commons-part-1 | 2019-05-22 | 2026-12-07 https://web.archive.org/web/20261207144539/https://blog.rachelbarrett.co.uk/tragedy-of-the-commons-part-1/ | https://web.archive.org/web/20261207144539/https://blog.rachelbarrett.co.uk/tragedy-of-the-commons-part-1/
+grammar-is-like-a-type-system | 2019-09-08 | 2026-12-07 https://web.archive.org/web/20261207142626/https://blog.rachelbarrett.co.uk/grammar-is-like-a-type-system/ | https://web.archive.org/web/20261207142626/https://blog.rachelbarrett.co.uk/grammar-is-like-a-type-system/
+gcse-maths-takeaway-simultaneous-equation-word-problems | 2020-02-02 | 2021-02-25 https://web.archive.org/web/20210225222649/https://blog.rachelbarrett.co.uk/gcse-maths-takeaway-simultaneous-equation-word-problems/ | https://web.archive.org/web/20261207142506/https://blog.rachelbarrett.co.uk/gcse-maths-takeaway-simultaneous-equation-word-problems/
+from-sex-cells-to-gender-behaviours-and-mating-systems | 2020-03-21 | 2026-12-07 https://web.archive.org/web/20261207142348/https://blog.rachelbarrett.co.uk/from-sex-cells-to-gender-behaviours-and-mating-systems/ | https://web.archive.org/web/20261207142348/https://blog.rachelbarrett.co.uk/from-sex-cells-to-gender-behaviours-and-mating-systems/
+anonymous-algebraic-data-types | 2020-08-27 | 2021-02-28 https://web.archive.org/web/20210228012825/https://blog.rachelbarrett.co.uk/anonymous-algebraic-data-types/ | https://web.archive.org/web/20261207140903/https://blog.rachelbarrett.co.uk/anonymous-algebraic-data-types/
+infix-order-reversal | 2020-09-13 | 2020-11-01 https://web.archive.org/web/20201101063126/https://blog.rachelbarrett.co.uk/infix-order-reversal/ | https://web.archive.org/web/20261207142716/https://blog.rachelbarrett.co.uk/infix-order-reversal/
+tragedy-of-the-commons-part-2 | 2020-10-27 | 2021-02-12 https://web.archive.org/web/20210212105415/https://blog.rachelbarrett.co.uk/tragedy-of-the-commons-part-2/ | https://web.archive.org/web/20261207144627/https://blog.rachelbarrett.co.uk/tragedy-of-the-commons-part-2/
+are-humans-special | 2020-11-01 | 2021-02-12 https://web.archive.org/web/20210212041841/https://blog.rachelbarrett.co.uk/are-humans-special/ | https://web.archive.org/web/20261207141017/https://blog.rachelbarrett.co.uk/are-humans-special/
+what-makes-humans-unique | 2020-11-01 | 2021-02-12 https://web.archive.org/web/20210212115335/https://blog.rachelbarrett.co.uk/what-makes-humans-unique/ | https://web.archive.org/web/20261207144704/https://blog.rachelbarrett.co.uk/what-makes-humans-unique/
+classifying-software-testing | 2021-04-05 | 2021-04-05 https://web.archive.org/web/20210405205004/https://blog.rachelbarrett.co.uk/classifying-software-testing/ | https://web.archive.org/web/20261207142155/https://blog.rachelbarrett.co.uk/classifying-software-testing/
+the-subschema-relation-on-json-schemas | 2022-01-03 | 2026-12-07 https://web.archive.org/web/20261207144508/https://blog.rachelbarrett.co.uk/the-subschema-relation-on-json-schemas/ | https://web.archive.org/web/20261207144508/https://blog.rachelbarrett.co.uk/the-subschema-relation-on-json-schemas/
+the-fair-exchange-rate | 2023-06-25 | 2026-12-07 https://web.archive.org/web/20261207144401/https://blog.rachelbarrett.co.uk/the-fair-exchange-rate/ | https://web.archive.org/web/20261207144401/https://blog.rachelbarrett.co.uk/the-fair-exchange-rate/
+recursive-tuples | 2026-03-06 | 2026-12-07 https://web.archive.org/web/20261207143853/https://blog.rachelbarrett.co.uk/recursive-tuples/ | https://web.archive.org/web/20261207143853/https://blog.rachelbarrett.co.uk/recursive-tuples/
+
+# All other pages archived on 2026-12-07:
+https://blog.rachelbarrett.co.uk/ https://web.archive.org/web/20261207140633/https://blog.rachelbarrett.co.uk/
+https://blog.rachelbarrett.co.uk/about/ https://web.archive.org/web/20261207140752/https://blog.rachelbarrett.co.uk/about/
+https://blog.rachelbarrett.co.uk/books/ https://web.archive.org/web/20261207141048/https://blog.rachelbarrett.co.uk/books/
+https://blog.rachelbarrett.co.uk/branch-service/ https://web.archive.org/web/20261207141116/https://blog.rachelbarrett.co.uk/wp-content/uploads/2021/04/branch-service.png
+https://blog.rachelbarrett.co.uk/category/category-theory/ https://web.archive.org/web/20261207141149/https://blog.rachelbarrett.co.uk/category/category-theory/
+https://blog.rachelbarrett.co.uk/category/computer-science/ https://web.archive.org/web/20261207141220/https://blog.rachelbarrett.co.uk/category/computer-science/
+https://blog.rachelbarrett.co.uk/category/economics/ https://web.archive.org/web/20261207141251/https://blog.rachelbarrett.co.uk/category/economics/
+https://blog.rachelbarrett.co.uk/category/education/ https://web.archive.org/web/20261207141403/https://blog.rachelbarrett.co.uk/category/education/
+https://blog.rachelbarrett.co.uk/category/ethics/ https://web.archive.org/web/20261207141434/https://blog.rachelbarrett.co.uk/category/ethics/
+https://blog.rachelbarrett.co.uk/category/evolution/ https://web.archive.org/web/20261207141545/https://blog.rachelbarrett.co.uk/category/evolution/
+https://blog.rachelbarrett.co.uk/category/functional-programming/ https://web.archive.org/web/20261207141651/https://blog.rachelbarrett.co.uk/category/functional-programming/
+https://blog.rachelbarrett.co.uk/category/linguistics/ https://web.archive.org/web/20261207141724/https://blog.rachelbarrett.co.uk/category/linguistics/
+https://blog.rachelbarrett.co.uk/category/mathematics/ https://web.archive.org/web/20261207141755/https://blog.rachelbarrett.co.uk/category/mathematics/
+https://blog.rachelbarrett.co.uk/category/philosophy/ https://web.archive.org/web/20261207141923/https://blog.rachelbarrett.co.uk/category/philosophy/
+https://blog.rachelbarrett.co.uk/category/politics/ https://web.archive.org/web/20261207141956/https://blog.rachelbarrett.co.uk/category/politics/
+https://blog.rachelbarrett.co.uk/category/psychology/ https://web.archive.org/web/20261207142027/https://blog.rachelbarrett.co.uk/category/psychology/
+https://blog.rachelbarrett.co.uk/compound-service/ https://web.archive.org/web/20261207142226/https://blog.rachelbarrett.co.uk/wp-content/uploads/2021/04/compound-service.png
+https://blog.rachelbarrett.co.uk/contact/ https://web.archive.org/web/20261207142247/https://blog.rachelbarrett.co.uk/contact/
+https://blog.rachelbarrett.co.uk/feed/ https://web.archive.org/web/20261207142331/https://blog.rachelbarrett.co.uk/feed/
+https://blog.rachelbarrett.co.uk/graph-of-e-against-v/ https://web.archive.org/web/20261207142655/https://blog.rachelbarrett.co.uk/wp-content/uploads/2023/06/graph-of-e-against-v.png
+https://blog.rachelbarrett.co.uk/leaf-service/ https://web.archive.org/web/20261207142744/https://blog.rachelbarrett.co.uk/wp-content/uploads/2021/04/leaf-service.png
+https://blog.rachelbarrett.co.uk/software-testing-word-wall/ https://web.archive.org/web/20261207143923/https://blog.rachelbarrett.co.uk/wp-content/uploads/2021/04/software-testing-word-wall.svg
+https://blog.rachelbarrett.co.uk/tag/generic/ https://web.archive.org/web/20261207143943/https://blog.rachelbarrett.co.uk/tag/generic/
+https://blog.rachelbarrett.co.uk/tag/hlist/ https://web.archive.org/web/20261207144014/https://blog.rachelbarrett.co.uk/tag/hlist/
+https://blog.rachelbarrett.co.uk/tag/recursive/ https://web.archive.org/web/20261207144045/https://blog.rachelbarrett.co.uk/tag/recursive/
+https://blog.rachelbarrett.co.uk/tag/tuple/ https://web.archive.org/web/20261207144132/https://blog.rachelbarrett.co.uk/tag/tuple/
+https://blog.rachelbarrett.co.uk/tagged-product-and-tagged-union/ https://web.archive.org/web/20261207144203/https://blog.rachelbarrett.co.uk/wp-content/uploads/2020/08/tagged-product-and-tagged-union.png
+https://blog.rachelbarrett.co.uk/the-category-of-types/ https://web.archive.org/web/20261207144221/https://blog.rachelbarrett.co.uk/wp-content/uploads/2020/08/The-category-of-types.png
+https://blog.rachelbarrett.co.uk/the-fair-exchange-rate-2/ https://web.archive.org/web/20261207144239/https://blog.rachelbarrett.co.uk/wp-content/uploads/2023/06/the-fair-exchange-rate.png
+https://blog.rachelbarrett.co.uk/wp-content/uploads/2019/02/My-interests-map-e1550876507804.png https://web.archive.org/web/20261207144815/https://blog.rachelbarrett.co.uk/wp-content/uploads/2019/02/My-interests-map-e1550876507804.png
+https://blog.rachelbarrett.co.uk/wp-content/uploads/2019/02/visualising-addition-e1598723534876.png https://web.archive.org/web/20261207144834/https://blog.rachelbarrett.co.uk/wp-content/uploads/2019/02/visualising-addition-e1598723534876.png
+https://blog.rachelbarrett.co.uk/wp-content/uploads/2019/02/visualising-multiplication.png https://web.archive.org/web/20261207144852/https://blog.rachelbarrett.co.uk/wp-content/uploads/2019/02/visualising-multiplication.png
+https://blog.rachelbarrett.co.uk/wp-content/uploads/2020/08/The-category-of-types.png https://web.archive.org/web/20261207144221/https://blog.rachelbarrett.co.uk/wp-content/uploads/2020/08/The-category-of-types.png
+https://blog.rachelbarrett.co.uk/wp-content/uploads/2020/08/tagged-product-and-tagged-union.png https://web.archive.org/web/20261207144203/https://blog.rachelbarrett.co.uk/wp-content/uploads/2020/08/tagged-product-and-tagged-union.png
+https://blog.rachelbarrett.co.uk/wp-content/uploads/2021/04/branch-service.png https://web.archive.org/web/20261207141116/https://blog.rachelbarrett.co.uk/wp-content/uploads/2021/04/branch-service.png
+https://blog.rachelbarrett.co.uk/wp-content/uploads/2021/04/compound-service.png https://web.archive.org/web/20261207142226/https://blog.rachelbarrett.co.uk/wp-content/uploads/2021/04/compound-service.png
+https://blog.rachelbarrett.co.uk/wp-content/uploads/2021/04/leaf-service.png https://web.archive.org/web/20261207142744/https://blog.rachelbarrett.co.uk/wp-content/uploads/2021/04/leaf-service.png
+https://blog.rachelbarrett.co.uk/wp-content/uploads/2021/04/software-testing-word-wall.svg https://web.archive.org/web/20261207143923/https://blog.rachelbarrett.co.uk/wp-content/uploads/2021/04/software-testing-word-wall.svg
+https://blog.rachelbarrett.co.uk/wp-content/uploads/2023/06/graph-of-e-against-v.png https://web.archive.org/web/20261207142655/https://blog.rachelbarrett.co.uk/wp-content/uploads/2023/06/graph-of-e-against-v.png
+https://blog.rachelbarrett.co.uk/wp-content/uploads/2023/06/the-fair-exchange-rate.png https://web.archive.org/web/20261207144239/https://blog.rachelbarrett.co.uk/wp-content/uploads/2023/06/the-fair-exchange-rate.png
