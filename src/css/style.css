@@ -190,6 +190,14 @@ h3 { font-size: 1.15rem; }
 .post-footer a { color: inherit; }
 .post-footer a:hover { color: var(--accent); }
 
+/* Links to subheadings: a "#" shown on hover (always shown faintly on touch screens) */
+.heading-anchor { margin-left: 0.4em; font-family: var(--sans); font-size: 0.65em; font-weight: 400; vertical-align: 0.15em; color: var(--muted); text-decoration: none; opacity: 0; transition: opacity 0.15s; }
+h2:hover .heading-anchor, h3:hover .heading-anchor, h4:hover .heading-anchor, .heading-anchor:focus-visible { opacity: 1; }
+.heading-anchor:hover { color: var(--accent); }
+@media (hover: none) { .heading-anchor { opacity: 0.4; } }
+/* Leave a little space above a section when jumping to it */
+section[id], h2[id], h3[id], h4[id] { scroll-margin-top: 1.25rem; }
+
 /* Content */
 img, svg, video { max-width: 100%; height: auto; }
 img.centered, svg.centered { display: block; margin: 1.5rem auto; }

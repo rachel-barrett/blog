@@ -29,6 +29,7 @@ function pandoc(markdown, resourcePath) {
       "--wrap", "none",
       "--section-divs",
       "--resource-path", resourcePath,
+      "--lua-filter", "scripts/heading-anchors.lua",
     ]);
     let out = "", err = "";
     proc.stdout.on("data", (d) => (out += d));
@@ -70,6 +71,9 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("markdown", (md) =>
     execFileSync("pandoc", ["--from", "markdown", "--to", "html5", "--mathml", "--wrap", "none"], { input: md, encoding: "utf8" })
   );
+
+  // The "#" links next to subheadings are for the website; leave them out of the RSS feed.
+  eleventyConfig.addFilter("stripHeadingAnchors", (html) => html.replace(/<a class="heading-anchor"[^>]*>#<\/a>/g, ""));
 
   // ---- <!--more--> support (as on WordPress) --------------------------------
   // On the post page the marker becomes an anchor, so old ".../#more-1381" links still land in the right place.

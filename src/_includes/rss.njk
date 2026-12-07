@@ -19,7 +19,7 @@
       {%- for slug in post.data.categories %}
       <category>{{ slug | categoryName }}</category>
       {%- endfor %}
-      <description>{{ post.content | htmlToAbsoluteUrls(absoluteUrl) }}</description>
+      <description>{{ post.content | stripHeadingAnchors | htmlToAbsoluteUrls(absoluteUrl) }}</description>
     </item>
     {%- endfor %}
   </channel>
