@@ -61,6 +61,9 @@ a { color: var(--accent); text-underline-offset: 0.15em; }
 .site-header nav { display: flex; gap: 1.25rem; font-size: 0.9rem; }
 .site-header nav a { color: var(--muted); text-decoration: none; }
 .site-header nav a:hover { color: var(--accent); }
+/* The section you're in */
+.site-header nav a[aria-current] { color: var(--text); text-decoration: underline; text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px; text-underline-offset: 0.35em; }
 
 .site-footer {
   margin-top: 4rem; padding: 1.5rem 0 3rem; border-top: 1px solid var(--rule);
