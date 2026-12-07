@@ -1,6 +1,6 @@
 {#- "Posted in … | Tagged …" line, as on the old WordPress theme. Expects `cats` and `wpTagsList`. #}
 {%- if cats.length or wpTagsList.length %}
-<p class="post-footer">
+<p class="post-footer" data-pagefind-ignore>
   {%- if cats.length %}
   <span>Posted in {% for slug in cats %}<a href="/category/{{ slug }}/" rel="category tag">{{ slug | categoryName }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</span>
   {%- endif %}

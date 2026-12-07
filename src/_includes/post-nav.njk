@@ -1,7 +1,7 @@
 {#- Previous (older) / next (newer) post links, as on the old WordPress theme. Expects `nav`.
     The static links step through all posts; post.njk's script switches them to a single
     category when the page was opened with ?in=<category>. #}
-<nav class="post-nav" aria-label="More posts">
+<nav class="post-nav" aria-label="More posts" data-pagefind-ignore>
   <span class="post-nav-prev">{% if nav.prev %}<a href="{{ nav.prev.url }}" rel="prev"><span aria-hidden="true">←</span> <span class="t">{{ nav.prev.title }}</span></a>{% endif %}</span>
   <span class="post-nav-next">{% if nav.next %}<a href="{{ nav.next.url }}" rel="next"><span class="t">{{ nav.next.title }}</span> <span aria-hidden="true">→</span></a>{% endif %}</span>
 </nav>

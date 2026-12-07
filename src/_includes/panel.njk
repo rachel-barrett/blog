@@ -12,8 +12,15 @@
 
   <section class="widget">
     <h2 class="widget-title">Search</h2>
-    {# Pagefind: a search index generated at build time, so no server is needed. #}
-    <div id="search"></div>
+    {# Pagefind builds a search index at build time, so no server is needed. This is our own
+       search box and results list, using Pagefind's search API (pagefind.js). #}
+    <form class="search-box" role="search" onsubmit="return false">
+      <svg class="search-icon" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input type="search" id="search-input" placeholder="Search posts" aria-label="Search posts" autocomplete="off" spellcheck="false">
+      <button type="button" class="search-clear" aria-label="Clear search" hidden>×</button>
+    </form>
+    <p class="search-status" aria-live="polite"></p>
+    <ol class="search-results"></ol>
   </section>
 
   <section class="widget">
@@ -30,13 +37,39 @@
 
 </aside>
 
-<script src="/pagefind/pagefind-ui.js"></script>
 <script>
   (() => {
     const body = document.body;
     const panel = document.getElementById("panel");
     const toggle = document.querySelector(".panel-toggle");
-    const ui = new PagefindUI({ element: "#search", showSubResults: true, showImages: false, resetStyles: false });
+    const input = document.getElementById("search-input");
+    const clear = panel.querySelector(".search-clear");
+    const status = panel.querySelector(".search-status");
+    const list = panel.querySelector(".search-results");
+    let pagefind, latest = 0, timer;
+
+    async function runSearch(q) {
+      const id = ++latest;
+      clear.hidden = !q;
+      if (!q.trim()) { status.textContent = ""; list.replaceChildren(); return; }
+      pagefind ??= await import("/pagefind/pagefind.js");
+      const search = await pagefind.search(q);
+      const results = await Promise.all(search.results.slice(0, 10).map((r) => r.data()));
+      if (id !== latest) return;                       // a newer search has started
+      const n = search.results.length;
+      status.textContent = n ? `${n} result${n === 1 ? "" : "s"}` : `No results for “${q}”`;
+      list.replaceChildren(...results.map((r) => {
+        const li = document.createElement("li");
+        const a = document.createElement("a");
+        a.href = r.url; a.className = "search-title"; a.textContent = r.meta.title;
+        const p = document.createElement("p");
+        p.className = "search-excerpt"; p.innerHTML = r.excerpt;   // Pagefind's excerpt, with <mark> around matches
+        li.append(a, p);
+        return li;
+      }));
+    }
+    input.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(() => runSearch(input.value), 120); });
+    clear.addEventListener("click", () => { input.value = ""; runSearch(""); input.focus(); });
 
     function setOpen(open) {
       body.classList.toggle("panel-open", open);
@@ -56,6 +89,6 @@
 
     // Old WordPress search links looked like /?s=term
     const q = new URLSearchParams(location.search).get("s");
-    if (q) { setOpen(true); ui.triggerSearch(q); }
+    if (q) { setOpen(true); input.value = q; runSearch(q); }
   })();
 </script>
