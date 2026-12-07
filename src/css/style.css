@@ -106,3 +106,7 @@ math[display="block"] { margin: 1.25rem 0; overflow-x: auto; }
 .legacy-comments { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--rule); }
 .legacy-comments .note { font-family: var(--sans); font-size: 0.8rem; color: var(--muted); }
 .comment { margin: 1.5rem 0; font-size: 0.95rem; }
+
+/* About page contact section */
+.get-in-touch { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--rule); }
+.get-in-touch h2 { margin-top: 0.5rem; }

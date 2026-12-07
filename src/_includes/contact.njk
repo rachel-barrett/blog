@@ -1,0 +1,21 @@
+<section id="get-in-touch" class="get-in-touch">
+  <h2>Get in touch</h2>
+  <p>
+    I'm always happy to hear from readers. Email me at
+    {#- The address is stored reversed and assembled in the browser, so it never
+        appears as plain text in the HTML that spam harvesters scrape. #}
+    <a class="js-email" href="#get-in-touch"
+       data-u="{{ site.email.user | reverse }}"
+       data-d="{{ site.email.domain | reverse }}">{{ site.email.user }} at {{ site.email.domain | replace(".", " dot ") }}</a>,
+    or find me on
+    {% for p in site.profiles %}<a href="{{ p.url }}" rel="me">{{ p.name }}</a>{% if loop.revindex == 2 %} and {% elif not loop.last %}, {% endif %}{% endfor %}.
+  </p>
+  <script>
+    for (const a of document.querySelectorAll(".js-email")) {
+      const r = (s) => [...s].reverse().join("");
+      const addr = r(a.dataset.u) + "@" + r(a.dataset.d);
+      a.href = "mailto:" + addr;
+      a.textContent = addr;
+    }
+  </script>
+</section>

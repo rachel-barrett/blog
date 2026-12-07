@@ -3,6 +3,7 @@ title: "About"
 date: 2017-07-01T14:33:44Z
 updated: 2021-01-20T13:25:38Z
 permalink: /about/
+contact: true   # adds the "Get in touch" section (src/_includes/contact.njk)
 ---
 
 This is a blog where I write about whatever interests me, which is usually related to either Category Theory or Evolution.

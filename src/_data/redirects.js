@@ -14,4 +14,6 @@ export default [
   { from: "/the-fair-exchange-rate-2/", to: "/the-fair-exchange-rate/" },
   { from: "/graph-of-e-against-v/", to: "/the-fair-exchange-rate/" },
   { from: "/my-interests-map/", to: "/about/" },
+  // The old Jetpack contact form page; contact details now live on the About page.
+  { from: "/contact/", to: "/about/#get-in-touch" },
 ];
