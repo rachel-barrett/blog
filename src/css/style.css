@@ -69,7 +69,7 @@ a { color: var(--accent); text-underline-offset: 0.15em; }
 .site-footer a { color: inherit; }
 
 /* A single centred column, like a LaTeX page. */
-.page { max-width: var(--page); margin: 0 auto; padding: 0 1.25rem; transition: transform 0.25s ease; }
+.site { max-width: var(--page); margin: 0 auto; padding: 0 1.25rem; transition: transform 0.25s ease; }
 
 /* Header button that opens the panel */
 .site-header nav { align-items: center; }
@@ -96,7 +96,7 @@ a { color: var(--accent); text-underline-offset: 0.15em; }
 
 /* Room beside the text: shift the page left just enough for the panel to sit alongside it. */
 @media (min-width: 70rem) {
-  .panel-open .page {
+  .panel-open .site {
     transform: translateX(calc(-1 * max(0px, var(--panel) + 1.5rem - (100vw - var(--page)) / 2)));
   }
 }
