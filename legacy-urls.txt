@@ -28,7 +28,6 @@
 /what-makes-humans-unique/
 /why-2-sexes/
 /feed/
-/page/2/
 /category/category-theory/
 /category/computer-science/
 /category/economics/

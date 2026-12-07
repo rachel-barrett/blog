@@ -11,6 +11,7 @@
   <link rel="canonical" href="{{ canonical }}">
   <link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="{{ site.url }}/feed/">
   <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+  <link rel="stylesheet" href="/pagefind/pagefind-ui.css">
   <link rel="stylesheet" href="/css/style.css">
 
   <meta property="og:site_name" content="{{ site.title }}">
@@ -45,13 +46,15 @@
     <nav>
       <a href="/about/">About</a>
       <a href="/books/">Books</a>
-      <a href="/about/#get-in-touch">Contact</a>
     </nav>
   </header>
 
-  <main>
-    {{ content | safe }}
-  </main>
+  <div class="layout">
+    <main>
+      {{ content | safe }}
+    </main>
+    {% include "sidebar.njk" %}
+  </div>
 
   <footer class="site-footer">
     <p>© {{ site.author }} · <a href="/feed/">RSS</a> · <a href="{{ site.repo }}">Source &amp; publication history</a></p>

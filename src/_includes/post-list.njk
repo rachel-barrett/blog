@@ -1,9 +1,18 @@
-<ul class="post-list">
+{#- List of posts with their teaser (the part before <!--more-->), like the WordPress home page. Expects `postList`. #}
+<div class="post-list">
   {%- for post in postList %}
-  <li>
+  <article class="post-summary">
     <h2><a href="{{ post.url }}">{{ post.data.title }}</a></h2>
     <p class="meta"><time datetime="{{ post.date | isoDate }}">{{ post.date | readableDate }}</time></p>
-    {%- if post.data.description %}<p>{{ post.data.description }}</p>{% endif %}
-  </li>
+    {%- set teaser = post.content | teaser(post.url) %}
+    {%- if teaser %}
+    <div class="teaser">{{ teaser | safe }}</div>
+    <p class="more"><a href="{{ post.url }}#{{ ('more-' + post.data.wpId) if post.data.wpId else 'more' }}">Continue reading →</a></p>
+    {%- else %}
+    <div class="teaser">{{ post.content | safe }}</div>
+    {%- endif %}
+    {%- set cats = post.data.categories or [] %}{% set wpTagsList = post.data.wpTags or [] %}
+    {% include "post-footer.njk" %}
+  </article>
   {%- endfor %}
-</ul>
+</div>

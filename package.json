@@ -7,13 +7,14 @@
     "node": ">=24"
   },
   "scripts": {
-    "build": "eleventy",
-    "start": "eleventy --serve",
+    "build": "eleventy && pagefind --site _site",
+    "start": "npm run build && eleventy --serve",
     "check": "node scripts/check-legacy-urls.js",
     "test": "npm run build && npm run check"
   },
   "devDependencies": {
     "@11ty/eleventy": "3.1.8",
-    "@11ty/eleventy-plugin-rss": "3.1.0"
+    "@11ty/eleventy-plugin-rss": "3.1.0",
+    "pagefind": "1.6.0"
   }
 }

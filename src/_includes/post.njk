@@ -1,27 +1,19 @@
 ---
 layout: base.njk
 ---
-<article class="post">
+<article class="post" data-pagefind-body>
   <header>
     <h1>{{ title }}</h1>
-    <p class="meta">
-      <time datetime="{{ page.date | isoDate }}">{{ page.date | readableDate }}</time>
-      {%- if categories and categories.length %} ·
-        {% for slug in categories %}<a href="/category/{{ slug }}/">{{ slug | categoryName }}</a>{% if not loop.last %}, {% endif %}{% endfor %}
-      {%- endif %}
-    </p>
+    <p class="meta"><time datetime="{{ page.date | isoDate }}">{{ page.date | readableDate }}</time></p>
   </header>
 
-  {{ content | safe }}
+  {{ content | moreAnchor(wpId) | safe }}
 
-  {%- if wpTags and wpTags.length %}
-  <p class="tags">Tags:
-    {% for t in wpTags %}<a href="/tag/{{ t }}/">{{ t }}</a>{% if not loop.last %}, {% endif %}{% endfor %}
-  </p>
-  {%- endif %}
+  {%- set cats = categories or [] %}{% set wpTagsList = wpTags or [] %}
+  {% include "post-footer.njk" %}
 
   {%- if legacyComments and legacyComments.length %}
-  <section class="legacy-comments">
+  <section class="legacy-comments" data-pagefind-ignore>
     <h2>Comments</h2>
     <p class="note">Preserved from the original WordPress site.</p>
     {%- for c in legacyComments %}

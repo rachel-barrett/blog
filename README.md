@@ -9,7 +9,7 @@ Requires Node (version in `.nvmrc`) and pandoc (version in `.pandoc-version`).
 
 ```sh
 npm install
-npm start        # http://localhost:8080, rebuilds on save
+npm start        # http://localhost:8080, rebuilds on save (rerun to refresh the search index)
 npm test         # full build + check that every old WordPress URL still exists
 ```
 
@@ -27,6 +27,10 @@ categories: ["mathematics"]    # slugs from src/_data/categoryList.js
 ---
 ```
 
+Put `<!--more-->` where the summary on the home page should end ("Continue reading →"),
+the same marker WordPress used. Pandoc ignores it when building PDFs, so it can live in your
+private source files too.
+
 The body is pandoc Markdown, the same dialect as the PDFs: `$maths$`, `[^footnotes]`,
 tables and figures. Maths is rendered to MathML, so no JavaScript is needed.
 
@@ -38,12 +42,18 @@ Pushing to `main` deploys the site. The push is the publication event.
 |---|---|
 | `src/posts/` | Posts, one folder each |
 | `src/pages/` | About, Books, Contact |
-| `src/_includes/` | Layouts (`base.njk`, `post.njk`, …) |
+| `src/_includes/` | Layouts (`base.njk`, `post.njk`, `sidebar.njk`, …) |
 | `src/css/style.css` | All styling |
 | `src/_data/` | Site metadata, categories, redirects for renamed URLs |
 | `src/static/` | Copied to the site root unchanged (CNAME, robots.txt, old `/wp-content/` images) |
 | `legacy-urls.txt` | Every URL the WordPress site had; the build fails if one disappears |
 | `timestamps/` | OpenTimestamps publication proofs (written by CI; see its README) |
+
+## Search
+
+[Pagefind](https://pagefind.app) builds a static search index into `_site/pagefind/` after
+each build, so search runs in the browser with no server. Old WordPress search links
+(`/?s=term`) still work.
 
 ## Proof of publication dates
 

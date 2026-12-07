@@ -9,6 +9,8 @@ wpId: 412
 
 In functional programming, there is a nice symmetry between types and values. While we often think of types and values as playing different roles - the types as being the 'objects' and the values as being the 'arrows' (or the inhabitants of types) in the category of types (Hask) - we can also look at types as 'values' themselves, of an object called 'Type' (often denoted '*'), in a higher level category. (As illustrated in figure 1).
 
+<!--more-->
+
 ![Visualisation of the symmetry between values and types](The-category-of-types.png "Figure 1")
 
 And in functional programming, we understand the value of values[^1] (as contrasted with say objects in object-oriented programming); we know that strings as values is better than strings as objects because equality means what we expect it to, and the string has a meaning independent of time and place; similarly for more complex data structures we prefer algebraic data types whose instances are values, to classes in object oriented programming whose instances are objects that are inseparable from a pointer to a location in memory; we also treat functions as values, allowing them to be passed in as arguments or returned from other functions, increasing the power of composition and hence the modularity of our programs.

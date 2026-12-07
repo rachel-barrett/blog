@@ -13,6 +13,8 @@ legacyComments:
 
 The real numbers are often introduced as an extension of the natural numbers. While this is how they developed historically, and is often how they are formally constructed, it is not possible to seamlessly extend the concept of a natural number into the concept of a real number - they are used for different purposes.
 
+<!--more-->
+
 Natural numbers are used for counting discrete collections of objects; addition corresponds to combining collections and multiplication to making copies of a collection. For example, when the objects are eggs, you know what I mean when I say I have $3$ eggs, you know that if I add $9$ eggs to $3$ eggs I have $3+9=12$ eggs, and if I have $5$ packets each with a dozen $(12)$ eggs, I have a total of $5 \times 12=60$ eggs. Real numbers just do not make sense in this context - I think you would have a pretty hard time picturing $-1$ egg, and similarly I don't think there is an obvious way to make $\frac{1}{2}$ a  bracelet make sense.
 
 Instead, real numbers should be thought of as the language for continuous space. For example real numbers can be used to label all the **points** of a line, and pairs of real numbers (or complex numbers) to label all the points in the plane.

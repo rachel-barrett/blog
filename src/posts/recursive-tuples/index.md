@@ -12,6 +12,8 @@ _Started 2021-04_
 
 Haskell does not expose the recursive structure of tuples; for each natural number `n` (up to a certain limit which happens to be 62), Haskell provides a data type for a tuple of size `n`[^1], but there is nothing that relates a tuple of size `n` to a tuple of size `n-1`. I think there's a potentially neater way to define tuples, and in fact it is already suggested by Haskell's current notation!
 
+<!--more-->
+
 ## The Definition
 
 Instead of treating `(,)` as special notation for a tuple data constructor, interpret it as like ordinary Haskell that defines an infix operator `,`, analogous to the way `(:)` defines an infix operator `:` for constructing lists. The only thing that's special about the tuple infix operator is that there is a corresponding infix type constructor which uses the same notation (`a,b :: A,B` given `a :: A` and `b :: B`). (If you know about HLists in generic programming, this is like the HList HCons operator, though without the HNil constructor that is part of HLists.)

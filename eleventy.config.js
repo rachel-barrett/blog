@@ -64,6 +64,31 @@ export default function (eleventyConfig) {
     execFileSync("pandoc", ["--from", "markdown", "--to", "html5", "--mathml", "--wrap", "none"], { input: md, encoding: "utf8" })
   );
 
+  // ---- <!--more--> support (as on WordPress) --------------------------------
+  // On the post page the marker becomes an anchor, so old ".../#more-1381" links still land in the right place.
+  eleventyConfig.addFilter("moreAnchor", (html, wpId) =>
+    html.replace("<!--more-->", `<span id="${wpId ? `more-${wpId}` : "more"}"></span>`)
+  );
+  // On listing pages, show only the part before the marker. Returns "" if the post has no marker.
+  eleventyConfig.addFilter("teaser", (html, url) => {
+    const i = html.indexOf("<!--more-->");
+    if (i === -1) return "";
+    let part = html.slice(0, i)
+      .replace(/ id="[^"]*"/g, "")                // avoid duplicate ids when several teasers share a page
+      .replace(/href="#/g, `href="${url}#`)       // footnote links point at the full post
+      .replace(/(src|href)="(?![a-z][a-z0-9+.-]*:|\/|#)/gi, `$1="${url}`); // relative images/links resolve from the post's folder
+    // The marker can sit mid-paragraph; close any tags left open.
+    const VOID = new Set(["br", "hr", "img", "input", "meta", "link", "source", "col", "wbr"]);
+    const open = [];
+    for (const [, close, name] of part.matchAll(/<(\/?)([a-zA-Z][a-zA-Z0-9]*)\b[^>]*?>/g)) {
+      const tag = name.toLowerCase();
+      if (VOID.has(tag)) continue;
+      if (close) { const j = open.lastIndexOf(tag); if (j !== -1) open.splice(j); }
+      else open.push(tag);
+    }
+    return part.trimEnd() + open.reverse().map((t) => `</${t}>`).join("");
+  });
+
   // All published posts, newest first.
   eleventyConfig.addCollection("posts", (api) =>
     api.getFilteredByGlob("src/posts/*/index.md").sort((a, b) => b.date - a.date)

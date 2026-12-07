@@ -9,6 +9,8 @@ wpId: 389
 
 In a previous post, [‘Why 2 sexes?’](https://blog.rachelbarrett.co.uk/why-2-sexes), I explained a hypothesis for why the sexes first diverged (the original asymmetry was that the females pass on the mitochondria to their offspring whereas the males don’t). In this post I want to hypothesise and speculate[^1] in more detail about how this initial asymmetry could naturally lead to the (statistical) differences between male and female behaviours and roles with which we are familiar with today, in the context of the species’ mating system.
 
+<!--more-->
+
 Firstly, it is not such a leap from the initial difference to see that it is natural in most cases for the female to host the foetus as it develops and correspondingly for the male to inject into the female (since the female sex cells providing the mitochondria and everything else for the development of the foetus, except half of the genes, would naturally require them to be larger and less mobile).
 At this point let’s abstract away most of the details of female and male, except for this characteristic of the female as the ‘hoster’ and male as the ‘injector’ and see what we can derive from this alone[^2]. 
 

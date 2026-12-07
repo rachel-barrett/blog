@@ -9,6 +9,8 @@ wpId: 262
 
 In an analogy between natural language and programming language, grammar can be compared to a type system, which provides a great way to learn about one if you know about the other[^1].
 
+<!--more-->
+
     natural language ~ programming language
              ———————   ——————————
              grammar ~ type system

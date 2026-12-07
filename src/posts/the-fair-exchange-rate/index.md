@@ -11,6 +11,8 @@ _Written 2021_
 
 In ['What Makes Human Unique?'](https://blog.rachelbarrett.co.uk/what-makes-humans-unique), I thought about the role __exchange__ could have played as a significant driving force in human evolution. While I was thinking about this, and in particular how calculation skills may be relevant to exchange, it became natural to ask whether calculation could ever have been useful for determining the fair exchange rate? And more generally, is it even possible to calculate the fair exchange rate?
 
+<!--more-->
+
 After a few days I concluded that it is not practical to calculate a fair exchange rate in general. And so while humans do have an ability to calculate, which is useful for arbitrage, it has not been needed for agreeing the fair price of an exchange. This fact that prices aren't determined by calculation isn't a new result at all - we already know in Economics that prices are determined by supply and demand (or monopolies[^1]), and in a more direct market by bartering - however it's still illuminating to understand why a fair exchange rate is not even possible to calculate in practice, so I'll share what I've learnt in attempting to find it.
 
 The discussion

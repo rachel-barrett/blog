@@ -9,6 +9,8 @@ wpId: 321
 
 If I had to choose one thing you should have as a takeaway from GCSE maths i.e. one ‘poster’ topic to represent GCSE maths, I think it should be simultaneous equations - in particular word problems leading to simultaneous equations [^1].
 
+<!--more-->
+
 This is because I think if you can solve a sufficiently varied set of simultaneous equation word problems, you must have a good understanding, for a sufficiently involved type of problem, of the complete ‘mathematical process’:
 
   1. Translating a ‘real world’ problem into a mathematical model 

@@ -13,7 +13,7 @@ There are so many terms used for different kinds of software testing:
 
 There's a lot of overlap between some of these terms, and some terms such as 'Integration Testing' mean different things in different contexts or to different people[^1]. Also, without some kind of mental framework, it can be difficult to understand how all these kinds of testing relate to each other and fit together, and without that understanding, how can we know for sure we've covered all conceivable kinds of software testing?
 
-The aim of this post is to create a framework which can help with these things[^2]. This framework is going to consist of a few different roughly independent 'axes' along which to classify software testing, with the aspiration that together they can completely characterise any given form of software testing, at least with respect to *what* part of a system it tests.
+The aim of this post is to create a framework which can help with these things[^2]. <!--more--> This framework is going to consist of a few different roughly independent 'axes' along which to classify software testing, with the aspiration that together they can completely characterise any given form of software testing, at least with respect to *what* part of a system it tests.
 
 ## The framework
 
