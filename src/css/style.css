@@ -13,7 +13,12 @@
      line (checked on real posts). Because it's in ch, it stays right at any font size. */
   --measure: 54ch;
   --page: calc(var(--measure) + 2.5rem);   /* text column + side padding */
-  --panel: 20rem;                            /* search & categories panel */
+  /* The page's width in rem, for sizing the panel beside it (--page is in ch, which only means
+     the right thing inside the page itself). 54ch of Iowan at 16px ≈ 30.1rem, + 2.5rem padding. */
+  --page-rem: 32.6rem;
+  /* Search & categories panel: 20rem when there's room, narrowing smoothly to 16rem with the
+     window, so its width never jumps (including when it switches to an overlay). */
+  --panel: clamp(16rem, calc(100vw - var(--page-rem) - 1.5rem), 20rem);
   --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
   --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
@@ -116,18 +121,17 @@ a { color: var(--accent); text-underline-offset: 0.15em; }
 .panel-close:hover { color: var(--accent); }
 .panel-backdrop { display: none; }
 
-/* Room beside the text (from about 850px wide): shift the page left just enough for the panel to
-   sit alongside it. Between 53rem and 60rem the panel is a little narrower so both fit. */
-@media (min-width: 53rem) and (max-width: 59.99rem) {
-  :root { --panel: 16rem; }
-}
-@media (min-width: 53rem) {
+/* Room beside the text (from 51rem, about 816px): the panel sits alongside the page, which shifts
+   left just enough. Below about 960px the panel narrows smoothly with the window (16–20rem), and
+   at 51rem the page meets the left edge exactly, the same position as in overlay mode below, so
+   nothing jumps when the layout switches. */
+@media (min-width: 51rem) {
   .panel-open .site {
     transform: translateX(calc(-1 * max(0px, var(--panel) + 1.5rem - (100vw - var(--page)) / 2)));
   }
 }
 /* Not enough room: the panel opens in front of the page. */
-@media (max-width: 52.99rem) {
+@media (max-width: 50.99rem) {
   .panel { box-shadow: -8px 0 24px rgba(0, 0, 0, 0.12); }
   .panel-backdrop { display: block; position: fixed; inset: 0; z-index: 10; background: rgba(0, 0, 0, 0.3);
     opacity: 0; pointer-events: none; transition: opacity 0.25s ease; }
@@ -176,7 +180,8 @@ a { color: var(--accent); text-underline-offset: 0.15em; }
 .search-title { display: block; font: 600 0.95rem/1.3 var(--serif); color: var(--text); text-decoration: none; }
 .search-title:hover { color: var(--accent); }
 .search-title[aria-current] { color: var(--accent); }   /* the post you're currently reading */
-.panel-restoring .panel, .panel-restoring .site { transition: none !important; }
+.panel-restoring .panel, .panel-restoring .site,
+.resizing .panel, .resizing .site, .resizing .panel-backdrop { transition: none !important; }
 .search-excerpt { margin: 0.25rem 0 0; font-size: 0.78rem; line-height: 1.45; color: var(--muted); }
 .search-excerpt mark { background: none; color: var(--text); font-weight: 600; }
 

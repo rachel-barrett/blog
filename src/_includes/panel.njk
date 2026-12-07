@@ -54,8 +54,8 @@
       get: (k) => { try { return sessionStorage.getItem(k) || ""; } catch { return ""; } },
       set: (k, v) => { try { v ? sessionStorage.setItem(k, v) : sessionStorage.removeItem(k); } catch {} },
     };
-    // Wide enough for the panel to sit beside the page (matches the 53rem breakpoint in style.css)
-    const roomBeside = () => matchMedia("(min-width: 53rem)").matches;
+    // Wide enough for the panel to sit beside the page (matches the 51rem breakpoint in style.css)
+    const roomBeside = () => matchMedia("(min-width: 51rem)").matches;
 
     async function runSearch(q) {
       const id = ++latest;
@@ -93,6 +93,15 @@
       if (open && focus) input.focus({ preventScroll: true });
       else if (!open && panel.contains(document.activeElement)) toggle.focus();
     }
+
+    // While the window is being resized, switch off the slide animations so the page follows the
+    // window edge directly instead of lagging behind it.
+    let resizeTimer;
+    addEventListener("resize", () => {
+      body.classList.add("resizing");
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => body.classList.remove("resizing"), 200);
+    });
 
     toggle.addEventListener("click", () => setOpen(!body.classList.contains("panel-open")));
     for (const el of document.querySelectorAll("[data-panel-close]")) el.addEventListener("click", () => setOpen(false));
