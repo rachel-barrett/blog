@@ -11,7 +11,7 @@ In functional programming, there is a nice symmetry between types and values. Wh
 
 <!--more-->
 
-![Visualisation of the symmetry between values and types](The-category-of-types.png "Figure 1")
+![Visualisation of the symmetry between values and types](the-category-of-types.svg "Figure 1")
 
 And in functional programming, we understand the value of values[^1] (as contrasted with say objects in object-oriented programming); we know that strings as values is better than strings as objects because equality means what we expect it to, and the string has a meaning independent of time and place; similarly for more complex data structures we prefer algebraic data types whose instances are values, to classes in object oriented programming whose instances are objects that are inseparable from a pointer to a location in memory; we also treat functions as values, allowing them to be passed in as arguments or returned from other functions, increasing the power of composition and hence the modularity of our programs.
 
@@ -21,7 +21,7 @@ How can we think about types anonymously? For a start, for the building blocks w
 
 So far I have been a little vague on what I mean by these 'product' and 'sum' operations, and actually the details of how we choose to define them are important for being able to use them anonymously, and aren’t yet consistent across functional languages. Less vaguely, what I mean by 'product' and 'sum' in this context are I think better described by the more qualified names 'tagged product’ and 'tagged union’ respectively, so as to distinguish them from the 'untagged' versions used in mathematics (whose binary instances we are familiar with in programming as `Tuple` and `Either` respectively). Unlike in mathematics where we only care about the structures up to isomorphism, in programming it is helpful if the 'tag' names are included as intrinsic parts of the operations. But in every other respect the constructions of the  corresponding 'tagged' types can be thought of very similarly - as universal constructions in category theory that are *dual* to each other (which is a special kind of symmetry that just means the constructions are the same but with the arrows the opposite way round), as illustrated in figure 2.
 
-![Tagged product and tagged union as category theory constructions](tagged-product-and-tagged-union.png "Figure 2")
+![Tagged product and tagged union as category theory constructions](tagged-product-and-tagged-union.svg "Figure 2")
 
 Note that these definitions are slightly different to how 'product' and 'sum' are implemented in Haskell; for example in the sum operation above each of the component tags can only take one type argument[^7], unlike in Haskell (and Elm) where each of the component tags can take any number of type arguments; also order of the types is not an intrinsic part of either the product or sum operations above, unlike in Haskell where the product is defined by a curried data constructor which takes the types in order and 'record syntax' is just the syntactic sugar. I think these differences are without loss of generality[^8], and the reason I like the above definitions is that they make the product and sum operations exactly dual to each other.
 

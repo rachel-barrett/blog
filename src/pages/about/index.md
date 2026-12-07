@@ -10,4 +10,4 @@ This is a blog where I write about whatever interests me, which is usually relat
 
 Below is a full map of my interest categories and how I see them fitting together -- the arrows can be read as "helps me understand".
 
-![](my-interests-map.png){.centered width="70%"}
+![](my-interests-map.svg){.centered width="70%"}

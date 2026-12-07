@@ -31,8 +31,8 @@ Having said all this, there are clearly similarities between the natural numbers
 
 **Figure 1: Visualisations of the two ways to interpret $3 + 2 = 5$**
 
-![Visualisations of the two ways to interpret $3 + 2 = 5$](visualising-addition.png "Figure 1")
+![Visualisations of the two ways to interpret $3 + 2 = 5$](visualising-addition.svg "Figure 1")
 
 **Figure 2: Visualisations of the two ways to interpret $4 \times \frac{3}{2} = 6$**
 
-![Visualisations of the two ways to interpret $4 \times \frac{3}{2} = 6$](visualising-multiplication.png "Figure 2")
+![Visualisations of the two ways to interpret $4 \times \frac{3}{2} = 6$](visualising-multiplication.svg "Figure 2")

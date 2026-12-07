@@ -21,7 +21,7 @@ A couple of the terms in the word wall suggest axes directly such as the distinc
 
 The rest of the axes require a little bit of abstraction before I can introduce them. That abstraction is the concept of a 'service' in its most abstract sense, as represented by its architecture diagram:
 
-![A Service](branch-service.png "A Service")
+![A Service](branch-service.svg "A Service")
 
 Here, the incoming arrow represents the interface of the service and the outgoing arrow(s) represent the services' dependencies.
 
@@ -33,14 +33,14 @@ When testing a service - a box - there are further ways we can classify the test
 
 Firstly, a service may have no external dependencies as in the following diagram:
 
-![A Leaf Service](leaf-service.png "A Leaf Service")
+![A Leaf Service](leaf-service.svg "A Leaf Service")
 
 To differentiate, we could call this a **'Leaf'** service and call a service with dependencies a **'Branch'** service.
 
 
 Secondly, it may be possible to break down a service into smaller component services, as illustrated in the following diagram:
 
-![A Compound Service](compound-service.png "A Compound Service")
+![A Compound Service](compound-service.svg "A Compound Service")
 
 Let's a call a service **'Atomic'** if it cannot be broken down into smaller services, and **'Compound'** if it can. More precisely, I think we should say a service is atomic if it cannot be broken down into component services where any of the component services have the same type of interface. So for example, while a Http service can be broken down into component Code services, I think we should still classify it as atomic as a Http service. (A compound Http service would be a Http service that is a wrapper for a system of integrating Http services).
 
