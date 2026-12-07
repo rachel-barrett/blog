@@ -1,26 +1,26 @@
 {#-
   Decorative band under the site header: one continuous line drawing, like a tattoo band.
   A single fine line runs through the strip and each drawing grows out of it and flows into
-  the next. Drawn in a 384 × 28 tile (repeating), shown at 20px tall. Monochrome, using the
+  the next. Drawn in a 441 × 28 tile (repeating), shown at 20px tall. Monochrome, using the
   text colour, so it follows light/dark mode. The SVG is three tiles wide and centred, and the
   band is clipped to the text column, so it's cut off at both sides.
 
   Order: commutative square → DNA → sine wave → Venn diagram → >>= → cladogram → ∀ε∃δ → ∫
-         → benzene ring → golden spiral → commutative triangle → g∘f → arrow
+         → benzene ring → golden spiral → ape-to-human → commutative triangle → g∘f → arrow
 #}
 <div class="accent-band" aria-hidden="true">
-  <svg viewBox="0 0 1152 28" width="823" height="20" xmlns="http://www.w3.org/2000/svg" focusable="false">
+  <svg viewBox="0 0 1323 28" width="945" height="20" xmlns="http://www.w3.org/2000/svg" focusable="false">
     <defs>
       <marker id="band-ah" viewBox="0 0 6 6" refX="5.2" refY="3" markerWidth="4.5" markerHeight="4.5" orient="auto">
         <path d="M0.6,0.8 L5.2,3 L0.6,5.2" class="b-line"/>
       </marker>
 
-      <pattern id="band-tile" width="384" height="28" patternUnits="userSpaceOnUse">
+      <pattern id="band-tile" width="441" height="28" patternUnits="userSpaceOnUse">
         <!-- frame -->
-        <path d="M0,1 H384 M0,27 H384" class="b-line b-frame"/>
+        <path d="M0,1 H441 M0,27 H441" class="b-line b-frame"/>
 
         <!-- the continuous line, broken only where a drawing takes over -->
-        <path d="M0,14 H8 M34,14 H40 M112,14 H121.8 M142.2,14 H147.5 M172,14 H180 M204,14 H207 M239,14 H262 M278,14 H282 M308,14 H314 M332,14 H346" class="b-line"/>
+        <path d="M0,14 H8 M34,14 H45" class="b-line"/>
 
         <!-- commutative square -->
         <path d="M10.5,7 H31.5" class="b-line" marker-end="url(#band-ah)"/>
@@ -30,63 +30,77 @@
         <path d="M10,8.8 L31.5,19.3" class="b-line b-thin" stroke-dasharray="2 1.6" marker-end="url(#band-ah)"/>
         <g class="b-fill"><circle cx="8" cy="7" r="1.3"/><circle cx="34" cy="7" r="1.3"/><circle cx="8" cy="21" r="1.3"/><circle cx="34" cy="21" r="1.3"/></g>
 
-        <!-- DNA double helix, starting and ending on the line -->
-        <path d="M40,14 c3,-8 9,-8 12,0 s9,8 12,0 s9,-8 12,0 s9,8 12,0" class="b-line"/>
-        <path d="M40,14 c3,8 9,8 12,0 s9,-8 12,0 s9,8 12,0 s9,-8 12,0" class="b-line"/>
-        <path d="M46,8.6 V19.4 M58,8.6 V19.4 M70,8.6 V19.4 M82,8.6 V19.4 M43.5,10.5 V17.5 M48.5,10.5 V17.5 M55.5,10.5 V17.5 M60.5,10.5 V17.5 M67.5,10.5 V17.5 M72.5,10.5 V17.5 M79.5,10.5 V17.5 M84.5,10.5 V17.5" class="b-line b-thin"/>
+        <!-- everything after the commutative square, shifted to leave a little more line before the helix -->
+        <g transform="translate(5 0)">
+          <path d="M112,14 H121.8 M142.2,14 H147.5 M172,14 H180 M204,14 H207 M239,14 H262 M278,14 H282 M308,14 H313.5 M362,14 H366 M384,14 H398" class="b-line"/>
 
-        <!-- …which becomes a sine wave -->
-        <path d="M88,14 c2.7,-7 5.3,-7 8,0 s5.3,7 8,0 s5.3,-7 8,0" class="b-line"/>
+          <!-- DNA double helix, starting and ending on the line -->
+          <path d="M40,14 c3,-8 9,-8 12,0 s9,8 12,0 s9,-8 12,0 s9,8 12,0" class="b-line"/>
+          <path d="M40,14 c3,8 9,8 12,0 s9,-8 12,0 s9,8 12,0 s9,-8 12,0" class="b-line"/>
+          <path d="M46,8.6 V19.4 M58,8.6 V19.4 M70,8.6 V19.4 M82,8.6 V19.4 M43.5,10.5 V17.5 M48.5,10.5 V17.5 M55.5,10.5 V17.5 M60.5,10.5 V17.5 M67.5,10.5 V17.5 M72.5,10.5 V17.5 M79.5,10.5 V17.5 M84.5,10.5 V17.5" class="b-line b-thin"/>
 
-        <!-- three-set Venn diagram -->
-        <circle cx="127" cy="17" r="6" class="b-line"/>
-        <circle cx="137" cy="17" r="6" class="b-line"/>
-        <circle cx="132" cy="9" r="6" class="b-line"/>
-        <circle cx="132" cy="14.3" r="0.9" class="b-fill"/>
+          <!-- …which becomes a sine wave -->
+          <path d="M88,14 c2.7,-7 5.3,-7 8,0 s5.3,7 8,0 s5.3,-7 8,0" class="b-line"/>
 
-        <!-- Haskell bind -->
-        <text x="149" y="18" class="b-text b-mono">&gt;&gt;=</text>
+          <!-- three-set Venn diagram -->
+          <circle cx="127" cy="17" r="6" class="b-line"/>
+          <circle cx="137" cy="17" r="6" class="b-line"/>
+          <circle cx="132" cy="9" r="6" class="b-line"/>
+          <circle cx="132" cy="14.3" r="0.9" class="b-fill"/>
 
-        <!-- cladogram, branching out and joining back up -->
-        <path d="M180,9.3 V18.7 M180,9.3 H185 M180,18.7 H185 M185,7 V11.7 M185,16.3 V21 M185,7 H199 M185,11.7 H199 M185,16.3 H199 M185,21 H199 M199,7 V11.7 M199,16.3 V21 M199,9.3 H204 M199,18.7 H204 M204,9.3 V18.7" class="b-line"/>
-        <g class="b-fill"><circle cx="192" cy="7" r="0.9"/><circle cx="192" cy="11.7" r="0.9"/><circle cx="192" cy="16.3" r="0.9"/><circle cx="192" cy="21" r="0.9"/></g>
+          <!-- Haskell bind -->
+          <text x="149" y="18" class="b-text b-mono">&gt;&gt;=</text>
 
-        <!-- epsilon-delta, leading into the integral -->
-        <text x="208.5" y="18.5" class="b-text b-italic" letter-spacing="1">∀ε∃δ</text>
+          <!-- cladogram, branching out and joining back up -->
+          <path d="M180,9.3 V18.7 M180,9.3 H185 M180,18.7 H185 M185,7 V11.7 M185,16.3 V21 M185,7 H199 M185,11.7 H199 M185,16.3 H199 M185,21 H199 M199,7 V11.7 M199,16.3 V21 M199,9.3 H204 M199,18.7 H204 M204,9.3 V18.7" class="b-line"/>
+          <g class="b-fill"><circle cx="192" cy="7" r="0.9"/><circle cx="192" cy="11.7" r="0.9"/><circle cx="192" cy="16.3" r="0.9"/><circle cx="192" cy="21" r="0.9"/></g>
 
-        <!-- integral, crossing the line -->
-        <g transform="translate(6 0)">
-          <path d="M250.5,4.5 c-2.6,-0.7 -3.6,1.6 -3.6,4.2 v10.6 c0,2.6 -1,4.9 -3.6,4.2" class="b-line b-bold"/>
-        </g>
-        <!-- benzene ring, entered and left at opposite corners -->
-        <g transform="translate(6 0)">
-          <path d="M256,14 L260,7.07 L268,7.07 L272,14 L268,20.93 L260,20.93 Z" class="b-line"/>
-          <circle cx="264" cy="14" r="4.3" class="b-line b-thin"/>
-        </g>
-        <!-- Fibonacci rectangle and golden spiral -->
-        <g transform="translate(6 0)">
-          <path d="M276,6 H302 V22 H276 Z M292,6 V22 M292,16 H302 M296,16 V22 M292,18 H296 M294,16 V18" class="b-line b-thin b-faint"/>
-          <path d="M276,22 A16,16 0 0 1 292,6 A10,10 0 0 1 302,16 A6,6 0 0 1 296,22 A4,4 0 0 1 292,18 A2,2 0 0 1 294,16" class="b-line"/>
-        </g>
-        <!-- commutative triangle -->
-        <g transform="translate(6 0)">
-          <path d="M310,13.2 L324.3,7.6" class="b-line" marker-end="url(#band-ah)"/>
-          <path d="M310,14.8 L324.3,20.4" class="b-line" marker-end="url(#band-ah)"/>
-          <path d="M326,8.9 V19.1" class="b-line" marker-end="url(#band-ah)"/>
-          <g class="b-fill"><circle cx="308" cy="14" r="1.3"/><circle cx="326" cy="7" r="1.3"/><circle cx="326" cy="21" r="1.3"/></g>
-        </g>
-        <!-- composition -->
-        <g transform="translate(17 0)">
-          <text x="331" y="18.5" class="b-text b-italic">g</text>
-          <text x="339.5" y="18.5" class="b-text">∘</text>
-          <text x="347" y="18.5" class="b-text b-italic">f</text>
-        </g>
-        <!-- the title's arrow, running into the start of the next repeat -->
-        <g transform="translate(9 0)">
-          <path d="M360,14 H374.5" class="b-line" marker-end="url(#band-ah)"/>
+          <!-- epsilon-delta, leading into the integral -->
+          <text x="208.5" y="18.5" class="b-text b-italic" letter-spacing="1">∀ε∃δ</text>
+
+          <!-- integral, crossing the line -->
+          <g transform="translate(6 0)">
+            <path d="M250.5,4.5 c-2.6,-0.7 -3.6,1.6 -3.6,4.2 v10.6 c0,2.6 -1,4.9 -3.6,4.2" class="b-line b-bold"/>
+          </g>
+          <!-- benzene ring, entered and left at opposite corners -->
+          <g transform="translate(6 0)">
+            <path d="M256,14 L260,7.07 L268,7.07 L272,14 L268,20.93 L260,20.93 Z" class="b-line"/>
+            <circle cx="264" cy="14" r="4.3" class="b-line b-thin"/>
+          </g>
+          <!-- Fibonacci rectangle and golden spiral -->
+          <g transform="translate(6 0)">
+            <path d="M276,6 H302 V22 H276 Z M292,6 V22 M292,16 H302 M296,16 V22 M292,18 H296 M294,16 V18" class="b-line b-thin b-faint"/>
+            <path d="M276,22 A16,16 0 0 1 292,6 A10,10 0 0 1 302,16 A6,6 0 0 1 296,22 A4,4 0 0 1 292,18 A2,2 0 0 1 294,16" class="b-line"/>
+          </g>
+          <!-- evolution: the "march of progress", ape to human, walking along the band -->
+          <g class="march">
+            <path d="M316.00,17.40 L321.75,15.08 M316.00,17.40 L316.50,20.20 L313.80,23.00 M316.00,17.40 L318.60,20.20 L318.00,23.00 M321.75,15.08 L323.45,19.04 L323.95,23.00" class="b-figure"/><circle cx="324.39" cy="14.89" r="1.75" class="b-fill"/>
+            <path d="M328.00,16.40 L332.60,12.54 M328.00,16.40 L328.20,19.70 L325.80,23.00 M328.00,16.40 L330.30,19.70 L330.00,23.00 M332.60,12.54 L333.80,16.87 L333.80,21.20" class="b-figure"/><circle cx="334.93" cy="11.40" r="1.70" class="b-fill"/>
+            <path d="M338.50,15.60 L341.71,10.65 M338.50,15.60 L338.30,19.30 L336.30,23.00 M338.50,15.60 L340.40,19.30 L340.50,23.00 M341.71,10.65 L342.51,13.75 L342.31,16.85" class="b-figure"/><circle cx="343.39" cy="8.73" r="1.65" class="b-fill"/>
+            <path d="M347.70,23.00 L354.49,6.20" class="b-line"/><path d="M355.51,6.61 L355.69,3.23 L353.47,5.79 Z" class="b-fill"/><path d="M348.00,14.90 L349.63,9.23 M348.00,14.90 L347.40,18.95 L345.80,23.00 M348.00,14.90 L349.50,18.95 L350.00,23.00 M349.63,9.23 L350.98,11.63 L351.33,14.03" class="b-figure"/><circle cx="350.48" cy="6.88" r="1.60" class="b-fill"/>
+            <path d="M359.50,14.40 L359.71,8.40 M359.50,14.40 L358.60,18.70 L357.30,23.00 M359.50,14.40 L360.70,18.70 L361.50,23.00 M359.71,8.40 L359.51,11.80 L358.31,15.20" class="b-figure"/><circle cx="359.80" cy="5.91" r="1.60" class="b-fill"/>
+          </g>
+
+          <!-- commutative triangle -->
+          <g transform="translate(58 0)">
+            <path d="M310,13.2 L324.3,7.6" class="b-line" marker-end="url(#band-ah)"/>
+            <path d="M310,14.8 L324.3,20.4" class="b-line" marker-end="url(#band-ah)"/>
+            <path d="M326,8.9 V19.1" class="b-line" marker-end="url(#band-ah)"/>
+            <g class="b-fill"><circle cx="308" cy="14" r="1.3"/><circle cx="326" cy="7" r="1.3"/><circle cx="326" cy="21" r="1.3"/></g>
+          </g>
+          <!-- composition -->
+          <g transform="translate(69 0)">
+            <text x="331" y="18.5" class="b-text b-italic">g</text>
+            <text x="339.5" y="18.5" class="b-text">∘</text>
+            <text x="347" y="18.5" class="b-text b-italic">f</text>
+          </g>
+          <!-- the title's arrow, running into the start of the next repeat -->
+          <g transform="translate(61 0)">
+            <path d="M360,14 H374.5" class="b-line" marker-end="url(#band-ah)"/>
+          </g>
         </g>
       </pattern>
     </defs>
-    <rect width="1152" height="28" fill="url(#band-tile)"/>
+    <rect width="1323" height="28" fill="url(#band-tile)"/>
   </svg>
 </div>
