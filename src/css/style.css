@@ -14,7 +14,7 @@
   --measure: 54ch;
   --page: calc(var(--measure) + 2.5rem);   /* text column + side padding */
   /* The page's width in rem, for sizing the panel beside it (--page is in ch, which only means
-     the right thing inside the page itself). 54ch of Iowan at 16px ≈ 30.1rem, + 2.5rem padding. */
+     the right thing inside the page itself). 54ch of Iowan ≈ 30.1rem at any base size, + 2.5rem padding. */
   --page-rem: 32.6rem;
   /* Search & categories panel: 20rem when there's room, narrowing smoothly to 16rem with the
      window, so its width never jumps (including when it switches to an overlay). */
@@ -39,12 +39,12 @@
 
 * { box-sizing: border-box; }
 
-html { font-size: 100%; -webkit-text-size-adjust: 100%; }   /* 16px base: everything is sized from this */
+html { font-size: 93.75%; -webkit-text-size-adjust: 100%; }   /* 15px base: everything is sized from this */
 
 body {
   margin: 0;
   font-family: var(--serif);
-  line-height: 1.6;
+  line-height: 1.5;   /* the classic sweet spot for ~66-character lines */
   color: var(--text);
   background: var(--bg);
 }
@@ -121,17 +121,17 @@ a { color: var(--accent); text-underline-offset: 0.15em; }
 .panel-close:hover { color: var(--accent); }
 .panel-backdrop { display: none; }
 
-/* Room beside the text (from 51rem, about 816px): the panel sits alongside the page, which shifts
-   left just enough. Below about 960px the panel narrows smoothly with the window (16–20rem), and
-   at 51rem the page meets the left edge exactly, the same position as in overlay mode below, so
-   nothing jumps when the layout switches. */
-@media (min-width: 51rem) {
+/* Room beside the text (from 47rem, about 750px; media queries count rem as 16px): the panel sits
+   alongside the page, which shifts left just enough. Below about 870px the panel narrows smoothly
+   with the window (16–20rem), and at 47rem the page meets the left edge exactly, the same position
+   as in overlay mode below, so nothing jumps when the layout switches. */
+@media (min-width: 47rem) {
   .panel-open .site {
     transform: translateX(calc(-1 * max(0px, var(--panel) + 1.5rem - (100vw - var(--page)) / 2)));
   }
 }
 /* Not enough room: the panel opens in front of the page. */
-@media (max-width: 50.99rem) {
+@media (max-width: 46.99rem) {
   .panel { box-shadow: -8px 0 24px rgba(0, 0, 0, 0.12); }
   .panel-backdrop { display: block; position: fixed; inset: 0; z-index: 10; background: rgba(0, 0, 0, 0.3);
     opacity: 0; pointer-events: none; transition: opacity 0.25s ease; }

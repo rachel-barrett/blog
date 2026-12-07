@@ -54,8 +54,8 @@
       get: (k) => { try { return sessionStorage.getItem(k) || ""; } catch { return ""; } },
       set: (k, v) => { try { v ? sessionStorage.setItem(k, v) : sessionStorage.removeItem(k); } catch {} },
     };
-    // Wide enough for the panel to sit beside the page (matches the 51rem breakpoint in style.css)
-    const roomBeside = () => matchMedia("(min-width: 51rem)").matches;
+    // Wide enough for the panel to sit beside the page (matches the 47rem breakpoint in style.css)
+    const roomBeside = () => matchMedia("(min-width: 47rem)").matches;
 
     async function runSearch(q) {
       const id = ++latest;
