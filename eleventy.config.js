@@ -15,6 +15,10 @@ if (!localPandoc.endsWith(PANDOC_VERSION)) {
   console.warn(`[blog] Expected pandoc ${PANDOC_VERSION}, found "${localPandoc}". Output may differ from CI.`);
 }
 
+// Directly adjacent footnote markers would read as one number ("45"); separate them ("4,5").
+const tidyFootnotes = (html) =>
+  html.replace(/(<\/sup><\/a>)(?=<a [^>]*class="footnote-ref")/g, "$1<sup>,</sup>");
+
 function pandoc(markdown, resourcePath) {
   return new Promise((resolve, reject) => {
     const proc = spawn("pandoc", [
@@ -28,7 +32,7 @@ function pandoc(markdown, resourcePath) {
     let out = "", err = "";
     proc.stdout.on("data", (d) => (out += d));
     proc.stderr.on("data", (d) => (err += d));
-    proc.on("close", (code) => (code === 0 ? resolve(out) : reject(new Error(err))));
+    proc.on("close", (code) => (code === 0 ? resolve(tidyFootnotes(out)) : reject(new Error(err))));
     proc.stdin.end(markdown);
   });
 }

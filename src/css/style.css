@@ -7,7 +7,10 @@
   --rule: #e4e1db;
   --accent: #2f5d8a;
   --code-bg: #f3f1ec;
-  --measure: 42rem;
+  /* Text column width ("measure"). Typographic guidance (and LaTeX's defaults) aim for
+     45–75 characters per line, ideally ~66. `ch` is the width of a "0" in the body font,
+     a little wider than an average letter, so 62ch comes out at roughly 66–70 characters. */
+  --measure: 62ch;
   --sidebar: 15rem;
   --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
   --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -132,6 +135,8 @@ math[display="block"] { margin: 1.25rem 0; overflow-x: auto; }
 .footnotes { margin-top: 3rem; font-size: 0.85rem; }
 .footnotes hr { border: 0; border-top: 1px solid var(--rule); }
 .footnote-ref { text-decoration: none; }
+/* Keep superscripts from pushing lines apart, so line spacing stays even (as in LaTeX). */
+sup, sub { line-height: 0; }
 .footnote-back { text-decoration: none; }
 
 
