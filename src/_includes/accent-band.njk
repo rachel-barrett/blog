@@ -2,8 +2,10 @@
   Decorative band under the site header: one continuous line drawing, like a tattoo band.
   A single fine line runs through the strip and each drawing grows out of it and flows into
   the next. Drawn in a 441 × 28 tile (repeating), shown at 20px tall. Monochrome, using the
-  text colour, so it follows light/dark mode. The SVG is three tiles wide and centred, and the
-  band is clipped to the text column, so it's cut off at both sides.
+  text colour, so it follows light/dark mode. The band is clipped to the text column. It starts
+  368 units into the tile, just before the commutative triangle, so at the full column width it ends
+  in the gap after the sine wave: triangle → g∘f → arrow → square → DNA → sine appear twice, and
+  no drawing is cut through.
 
   Order: commutative square → DNA → sine wave → Venn diagram → >>= → cladogram → ∀ε∃δ → ∫
          → benzene ring → golden spiral → ape-to-human → commutative triangle → g∘f → arrow
@@ -15,7 +17,7 @@
         <path d="M0.6,0.8 L5.2,3 L0.6,5.2" class="b-line"/>
       </marker>
 
-      <pattern id="band-tile" width="441" height="28" patternUnits="userSpaceOnUse">
+      <pattern id="band-tile" x="-368" width="441" height="28" patternUnits="userSpaceOnUse">
         <!-- frame -->
         <path d="M0,1 H441 M0,27 H441" class="b-line b-frame"/>
 
