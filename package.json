@@ -10,6 +10,7 @@
     "build": "eleventy && pagefind --site _site",
     "start": "npm run build && eleventy --serve",
     "check": "node scripts/check-legacy-urls.js",
+    "check-sync": "node scripts/check-sync.js",
     "test": "npm run build && npm run check"
   },
   "devDependencies": {

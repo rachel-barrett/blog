@@ -11,6 +11,7 @@ Requires Node (version in `.nvmrc`) and pandoc (version in `.pandoc-version`).
 npm install
 npm start        # http://localhost:8080, rebuilds on save (rerun to refresh the search index)
 npm test         # full build + check that every old WordPress URL still exists
+npm run check-sync  # check published posts match their sources in the private writing repo
 ```
 
 ## Writing a post
@@ -48,6 +49,16 @@ Pushing to `main` deploys the site. The push is the publication event.
 | `src/static/` | Copied to the site root unchanged (CNAME, robots.txt, old `/wp-content/` images) |
 | `legacy-urls.txt` | Every URL the WordPress site had; the build fails if one disappears |
 | `timestamps/` | OpenTimestamps publication proofs (written by CI; see its README) |
+
+## Keeping in sync with the private writing repo
+
+Posts are written in a separate private repo and copied here when published.
+`npm run check-sync` checks that every post here still matches its source there: text
+(after removing notes, page breaks and the title) and images, byte for byte.
+
+It reads the private repo's location from a git-ignored `.private-repo` file containing
+the path, or from `PRIVATE_REPO=…`, or from an argument:
+`npm run check-sync -- /path/to/repo`.
 
 ## Search
 
