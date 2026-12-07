@@ -37,7 +37,7 @@ To understand something well it is important to have a good stock of examples, t
 
 Here is the list of questions I’ve come up with. Some of them I have taken from books and the internet and others I have written myself [^3]. The questions are roughly in order of increasing difficulty of forming the equations (difficulty of solving the equations is random), with some starred questions at the end. While the starred questions do not require any specific knowledge outside of GCSE maths, they may be more challenging.
 
-[^1]: Other runner up GCSE ’poster’ topics - Pythagoras’ theorem, Coordinate geometry, Quadratic equations.
+[^1]: Other runner up GCSE ‘poster’ topics - Pythagoras’ theorem, Coordinate geometry, Quadratic equations.
 [^2]: Don’t know if this list is “complete” enough yet - might add to this list if I find other interesting examples that are sufficiently different.
 [^3]: Questions 7, 8, 10, 13, 14 are from the book [Mind-bending Classic Logic Puzzles](https://books.google.co.uk/books/about/Mind_bending_Classic_Logic_Puzzles.html?id=69_BsUqtc20C&redir_esc=y). Question 1 is from the book [Thinking Fast and Slow](https://books.google.co.uk/books/about/Thinking_Fast_and_Slow.html?id=ZuKTvERuPG8C&redir_esc=y). Question 4 is inspired by an [Nrich question](https://nrich.maths.org/warmsnug). Question 2 and 9a are taken from somewhere on the internet. Questions 3, 5, 6, 9b, 9c, 11, 12 were written by me.
 
