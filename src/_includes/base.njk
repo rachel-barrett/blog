@@ -42,7 +42,11 @@
 </head>
 <body>
   <header class="site-header">
-    <a class="site-title" href="/">{{ site.title }}</a>
+    <div class="branding">
+      {#- The arrow echoes the interest map on the About page, where arrows mean "helps me understand". #}
+      <a class="site-title" href="/">{{ site.title | replace("'", "’") }}<span class="arrow" aria-hidden="true">→</span></a>
+      <p class="tagline">{{ site.tagline }}</p>
+    </div>
     <nav>
       <a href="/about/">About</a>
       <a href="/books/">Books</a>
