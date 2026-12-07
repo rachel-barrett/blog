@@ -112,15 +112,17 @@ h3 { font-size: 1.15rem; }
 .meta a { color: inherit; }
 
 /* Post list (home, category and tag pages) */
-.post-summary { margin-bottom: 3rem; padding-bottom: 2rem; border-bottom: 1px solid var(--rule); }
+.post-summary { margin-bottom: 1.75rem; padding-bottom: 1.25rem; border-bottom: 1px solid var(--rule); }
 .post-summary:last-child { border-bottom: 0; }
 .post-summary h2 { margin: 0 0 0.2rem; font-size: 1.45rem; }
 .post-summary h2 a { color: var(--text); text-decoration: none; }
 .post-summary h2 a:hover { color: var(--accent); }
-.post-summary .more { font-family: var(--sans); font-size: 0.9rem; }
+.post-summary .more { font-family: var(--sans); font-size: 0.9rem; margin-top: 0; }
+/* "Continue reading" sits directly under the teaser */
+.teaser > :last-child { margin-bottom: 0; }
 
 /* "Posted in … | Tagged …" */
-.post-footer { font-family: var(--sans); font-size: 0.85rem; color: var(--muted); margin-top: 1.5rem; }
+.post-footer { font-family: var(--sans); font-size: 0.75rem; color: var(--muted); margin-top: 1.5rem; }
 .post-footer a { color: inherit; }
 .post-footer a:hover { color: var(--accent); }
 
