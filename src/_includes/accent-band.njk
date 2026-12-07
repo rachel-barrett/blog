@@ -1,23 +1,23 @@
 {#-
   Decorative band under the site header: one continuous line drawing, like a tattoo band.
   A single fine line runs through the strip and each drawing grows out of it and flows into
-  the next. Drawn in a 407 × 28 tile (repeating), shown at 20px tall. Monochrome, using the
+  the next. Drawn in a 420 × 28 tile (repeating), shown at 20px tall. Monochrome, using the
   text colour, so it follows light/dark mode. The SVG is three tiles wide and centred, and the
   band is clipped to the text column, so it's cut off at both sides.
 #}
 <div class="accent-band" aria-hidden="true">
-  <svg viewBox="0 0 1221 28" width="872" height="20" xmlns="http://www.w3.org/2000/svg" focusable="false">
+  <svg viewBox="0 0 1260 28" width="900" height="20" xmlns="http://www.w3.org/2000/svg" focusable="false">
     <defs>
       <marker id="band-ah" viewBox="0 0 6 6" refX="5.2" refY="3" markerWidth="4.5" markerHeight="4.5" orient="auto">
         <path d="M0.6,0.8 L5.2,3 L0.6,5.2" class="b-line"/>
       </marker>
 
-      <pattern id="band-tile" width="407" height="28" patternUnits="userSpaceOnUse">
+      <pattern id="band-tile" width="420" height="28" patternUnits="userSpaceOnUse">
         <!-- frame -->
-        <path d="M0,1 H407 M0,27 H407" class="b-line b-frame"/>
+        <path d="M0,1 H420 M0,27 H420" class="b-line b-frame"/>
 
         <!-- the continuous line, broken only where a drawing takes over -->
-        <path d="M0,14 H8 M34,14 H40 M142.2,14 H147.5 M172,14 H180 M204,14 H230 M246,14 H250 M276,14 H282 M300,14 H305.2 M322.8,14 H326.5 M356.5,14 H361.5 M385,14 H389" class="b-line"/>
+        <path d="M0,14 H8 M34,14 H40 M142.2,14 H147.5 M172,14 H180 M204,14 H230 M246,14 H250 M276,14 H282 M300,14 H305.2 M322.8,14 H326.5 M361,14 H374.5 M398,14 H402" class="b-line"/>
 
         <!-- commutative square -->
         <path d="M10.5,7 H31.5" class="b-line" marker-end="url(#band-ah)"/>
@@ -89,22 +89,22 @@
         </g>
         <!-- epsilon-delta -->
         <g transform="translate(-62 0)">
-          <text x="390" y="18.5" class="b-text b-italic">∀ε∃δ</text>
+          <text x="390" y="18.5" class="b-text b-italic" letter-spacing="1">∀ε∃δ</text>
 
         </g>
         <!-- composition -->
-        <g transform="translate(-93 0)">
+        <g transform="translate(-80 0)">
           <text x="456" y="18.5" class="b-text b-italic">g</text>
           <text x="464.5" y="18.5" class="b-text">∘</text>
           <text x="472" y="18.5" class="b-text b-italic">f</text>
 
         </g>
         <!-- the title's arrow, running into the start of the next repeat -->
-        <g transform="translate(-93 0)">
+        <g transform="translate(-80 0)">
           <path d="M482,14 H499.5" class="b-line" marker-end="url(#band-ah)"/>
       
         </g></pattern>
     </defs>
-    <rect width="1221" height="28" fill="url(#band-tile)"/>
+    <rect width="1260" height="28" fill="url(#band-tile)"/>
   </svg>
 </div>
