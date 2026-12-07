@@ -116,19 +116,25 @@ a { color: var(--accent); text-underline-offset: 0.15em; }
 .panel-close:hover { color: var(--accent); }
 .panel-backdrop { display: none; }
 
-/* Room beside the text: shift the page left just enough for the panel to sit alongside it. */
-@media (min-width: 70rem) {
+/* Room beside the text (from about 850px wide): shift the page left just enough for the panel to
+   sit alongside it. Between 53rem and 60rem the panel is a little narrower so both fit. */
+@media (min-width: 53rem) and (max-width: 59.99rem) {
+  :root { --panel: 16rem; }
+}
+@media (min-width: 53rem) {
   .panel-open .site {
     transform: translateX(calc(-1 * max(0px, var(--panel) + 1.5rem - (100vw - var(--page)) / 2)));
   }
 }
 /* Not enough room: the panel opens in front of the page. */
-@media (max-width: 69.99rem) {
+@media (max-width: 52.99rem) {
   .panel { box-shadow: -8px 0 24px rgba(0, 0, 0, 0.12); }
   .panel-backdrop { display: block; position: fixed; inset: 0; z-index: 10; background: rgba(0, 0, 0, 0.3);
     opacity: 0; pointer-events: none; transition: opacity 0.25s ease; }
   .panel-open .panel-backdrop { opacity: 1; pointer-events: auto; }
   .panel-open { overflow: hidden; }
+  /* …and the page slides fully to the left edge, continuing on from the side-by-side shift */
+  .panel-open .site { transform: translateX(calc(-1 * max(0px, (100vw - var(--page)) / 2))); }
 }
 @media (max-width: 30rem) {
   .panel-toggle span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
