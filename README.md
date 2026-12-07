@@ -78,6 +78,14 @@ hashed and anchored in Bitcoin via OpenTimestamps. Each new post is also saved t
 Wayback Machine, and the repo is archived by Software Heritage. CI commits to
 `timestamps/`, so run `git pull` before your next push.
 
+## Analytics
+
+Visitor stats use [GoatCounter](https://www.goatcounter.com): no cookies and no personal
+data, so no consent banner is needed. Set `goatcounter` in `src/_data/site.js` to your site
+code. The script is only included in real builds, never in the local preview. To stop your
+own visits being counted on a device, visit `https://blog.rachelbarrett.co.uk/#toggle-goatcounter` once
+in that browser.
+
 ## Copyright
 
 © Rachel Barrett. All rights reserved: see [`LICENSE`](LICENSE). The content may not be

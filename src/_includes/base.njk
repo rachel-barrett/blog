@@ -39,6 +39,9 @@
   <meta property="og:type" content="website">
   {%- endif %}
   <meta name="twitter:card" content="summary">
+  {%- if site.goatcounter and site.isProduction %}
+  <script data-goatcounter="https://{{ site.goatcounter }}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+  {%- endif %}
 </head>
 <body>
   <div class="site">
