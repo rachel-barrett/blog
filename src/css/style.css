@@ -55,7 +55,7 @@ a { color: var(--accent); text-underline-offset: 0.15em; }
 /* Decorative band under the header (src/_includes/accent-band.njk): one continuous line
    drawing, monochrome, as wide as the text column and cut off at both sides. */
 .accent-band { display: flex; justify-content: center; overflow: hidden; margin: 0 0 2.2rem; color: var(--text); line-height: 0; }
-.accent-band svg { flex-shrink: 0; display: block; max-width: none; width: 900px; height: 20px; }
+.accent-band svg { flex-shrink: 0; display: block; max-width: none; width: 823px; height: 20px; }
 /* Sizes are in the drawing's units, which are scaled down to 0.71 on screen. */
 .b-line { fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
 .b-thin { stroke-width: 1; }
