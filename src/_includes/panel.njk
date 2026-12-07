@@ -1,0 +1,61 @@
+{#-
+  Search & categories panel, opened from the header button.
+  - Wide windows: slides out at the right; the page shifts left just enough to make room (no overlap).
+  - Narrow windows: slides in over the page with a dimmed backdrop.
+  Also opens with the "/" key, and automatically for old WordPress search links (/?s=term).
+#}
+<div class="panel-backdrop" data-panel-close></div>
+<aside id="panel" class="panel" aria-label="Search and categories" inert>
+  <div class="panel-head">
+    <button type="button" class="panel-close" data-panel-close aria-label="Close">×</button>
+  </div>
+
+  <section class="widget">
+    <h2 class="widget-title">Search</h2>
+    {# Pagefind: a search index generated at build time, so no server is needed. #}
+    <div id="search"></div>
+  </section>
+
+  <section class="widget">
+    <h2 class="widget-title">Categories</h2>
+    <ul class="bulleted">
+      {%- for c in categoryList %}
+      {%- set n = (collections.posts | byCategory(c.slug)).length %}
+      {%- if n %}
+      <li><a href="/category/{{ c.slug }}/">{{ c.name }}</a> <span class="count">({{ n }})</span></li>
+      {%- endif %}
+      {%- endfor %}
+    </ul>
+  </section>
+
+</aside>
+
+<script src="/pagefind/pagefind-ui.js"></script>
+<script>
+  (() => {
+    const body = document.body;
+    const panel = document.getElementById("panel");
+    const toggle = document.querySelector(".panel-toggle");
+    const ui = new PagefindUI({ element: "#search", showSubResults: true, showImages: false, resetStyles: false });
+
+    function setOpen(open) {
+      body.classList.toggle("panel-open", open);
+      toggle.setAttribute("aria-expanded", String(open));
+      panel.inert = !open;
+      if (open) panel.querySelector("input")?.focus({ preventScroll: true });
+      else if (panel.contains(document.activeElement)) toggle.focus();
+    }
+
+    toggle.addEventListener("click", () => setOpen(!body.classList.contains("panel-open")));
+    for (const el of document.querySelectorAll("[data-panel-close]")) el.addEventListener("click", () => setOpen(false));
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && body.classList.contains("panel-open")) setOpen(false);
+      const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable;
+      if (e.key === "/" && !typing && !e.metaKey && !e.ctrlKey) { e.preventDefault(); setOpen(true); }
+    });
+
+    // Old WordPress search links looked like /?s=term
+    const q = new URLSearchParams(location.search).get("s");
+    if (q) { setOpen(true); ui.triggerSearch(q); }
+  })();
+</script>

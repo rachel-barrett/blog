@@ -11,7 +11,8 @@
      45–75 characters per line, ideally ~66. `ch` is the width of a "0" in the body font,
      a little wider than an average letter, so 62ch comes out at roughly 66–70 characters. */
   --measure: 62ch;
-  --sidebar: 15rem;
+  --page: calc(var(--measure) + 2.5rem);   /* text column + side padding */
+  --panel: 20rem;                            /* search & categories panel */
   --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
   --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
@@ -35,9 +36,7 @@
 html { font-size: 112.5%; -webkit-text-size-adjust: 100%; }
 
 body {
-  margin: 0 auto;
-  max-width: calc(var(--measure) + var(--sidebar) + 4rem);
-  padding: 0 1.25rem;
+  margin: 0;
   font-family: var(--serif);
   line-height: 1.6;
   color: var(--text);
@@ -69,16 +68,50 @@ a { color: var(--accent); text-underline-offset: 0.15em; }
 }
 .site-footer a { color: inherit; }
 
-/* Two columns on wide screens: content + sidebar. Sidebar drops below on narrow screens. */
-.layout { display: grid; grid-template-columns: minmax(0, var(--measure)) var(--sidebar); gap: 4rem; }
-@media (max-width: 60rem) {
-  /* One column: keep the whole page (header, text, sidebar) at the text measure, centred. */
-  body { max-width: calc(var(--measure) + 2.5rem); }
-  .layout { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
-  .sidebar { border-top: 1px solid var(--rule); padding-top: 1.5rem; }
+/* A single centred column, like a LaTeX page. */
+.page { max-width: var(--page); margin: 0 auto; padding: 0 1.25rem; transition: transform 0.25s ease; }
+
+/* Header button that opens the panel */
+.site-header nav { align-items: center; }
+.panel-toggle {
+  display: inline-flex; align-items: center; gap: 0.35rem; padding: 0; border: 0; background: none; cursor: pointer;
+  font: inherit; color: var(--muted);
+}
+.panel-toggle:hover, .panel-toggle[aria-expanded="true"] { color: var(--accent); }
+
+/* Search & categories panel */
+.panel {
+  position: fixed; top: 0; right: 0; z-index: 20;
+  width: min(var(--panel), 88vw); height: 100vh; height: 100dvh; overflow-y: auto;
+  padding: 1.25rem 1.5rem 2rem; background: var(--bg); border-left: 1px solid var(--rule);
+  font-family: var(--sans); font-size: 0.9rem;
+  transform: translateX(100%); visibility: hidden;
+  transition: transform 0.25s ease, visibility 0s linear 0.25s;
+}
+.panel-open .panel { transform: none; visibility: visible; transition: transform 0.25s ease; }
+.panel-head { display: flex; justify-content: flex-end; margin: -0.25rem -0.5rem 0.25rem 0; }
+.panel-close { border: 0; background: none; font-size: 1.6rem; line-height: 1; color: var(--muted); cursor: pointer; padding: 0 0.25rem; }
+.panel-close:hover { color: var(--accent); }
+.panel-backdrop { display: none; }
+
+/* Room beside the text: shift the page left just enough for the panel to sit alongside it. */
+@media (min-width: 70rem) {
+  .panel-open .page {
+    transform: translateX(calc(-1 * max(0px, var(--panel) + 1.5rem - (100vw - var(--page)) / 2)));
+  }
+}
+/* Not enough room: the panel opens in front of the page. */
+@media (max-width: 69.99rem) {
+  .panel { box-shadow: -8px 0 24px rgba(0, 0, 0, 0.12); }
+  .panel-backdrop { display: block; position: fixed; inset: 0; z-index: 10; background: rgba(0, 0, 0, 0.3);
+    opacity: 0; pointer-events: none; transition: opacity 0.25s ease; }
+  .panel-open .panel-backdrop { opacity: 1; pointer-events: auto; }
+  .panel-open { overflow: hidden; }
+}
+@media (max-width: 30rem) {
+  .panel-toggle span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
 
-.sidebar { font-family: var(--sans); font-size: 0.9rem; }
 .widget { margin-bottom: 2rem; }
 .widget-title { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin: 0 0 0.6rem; }
 .widget ul { list-style: none; margin: 0; padding: 0; }

@@ -41,6 +41,7 @@
   <meta name="twitter:card" content="summary">
 </head>
 <body>
+  <div class="page">
   <header class="site-header">
     <div class="branding">
       {#- The arrow echoes the interest map on the About page, where arrows mean "helps me understand". #}
@@ -50,18 +51,22 @@
     <nav>
       <a href="/about/">About</a>
       <a href="/books/">Books</a>
+      <button type="button" class="panel-toggle" aria-controls="panel" aria-expanded="false" aria-label="Search and categories">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span>Search</span>
+      </button>
     </nav>
   </header>
 
-  <div class="layout">
-    <main>
-      {{ content | safe }}
-    </main>
-    {% include "sidebar.njk" %}
-  </div>
+  <main>
+    {{ content | safe }}
+  </main>
 
   <footer class="site-footer">
     <p>© {{ site.author }} · <a href="/feed/">RSS</a> · <a href="{{ site.repo }}">Source &amp; publication history</a></p>
   </footer>
+  </div>
+
+  {% include "panel.njk" %}
 </body>
 </html>
