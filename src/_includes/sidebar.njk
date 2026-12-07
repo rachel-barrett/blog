@@ -16,7 +16,7 @@
 
   <section class="widget">
     <h2 class="widget-title">Categories</h2>
-    <ul>
+    <ul class="bulleted">
       {%- for c in categoryList %}
       {%- set n = (collections.posts | byCategory(c.slug)).length %}
       {%- if n %}
@@ -26,12 +26,4 @@
     </ul>
   </section>
 
-  <section class="widget">
-    <h2 class="widget-title">Recent Posts</h2>
-    <ul>
-      {%- for p in collections.posts.slice(0, 5) %}
-      <li><a href="{{ p.url }}">{{ p.data.title }}</a></li>
-      {%- endfor %}
-    </ul>
-  </section>
 </aside>
