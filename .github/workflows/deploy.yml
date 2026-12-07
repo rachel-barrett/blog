@@ -5,6 +5,11 @@ on:
     branches: [main]
     paths-ignore: ["timestamps/**"]
   workflow_dispatch:
+    inputs:
+      archive_all:
+        description: "Save every post and PDF to the Wayback Machine (e.g. once after the move from WordPress)"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -63,20 +68,28 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Save new or changed posts to the Wayback Machine
+      - name: Save new or changed posts and their PDFs to the Wayback Machine
         env:
           BEFORE: ${{ github.event.before }}
+          ARCHIVE_ALL: ${{ inputs.archive_all }}
         run: |
-          if [ -z "$BEFORE" ] || ! git cat-file -e "$BEFORE" 2>/dev/null; then
-            echo "No previous commit to compare with; skipping."; exit 0
+          site="https://blog.rachelbarrett.co.uk"
+          if [ "$ARCHIVE_ALL" = "true" ]; then
+            files=$(git ls-files 'src/posts/*/index.md' 'src/posts/*/*.pdf')
+          elif [ -n "$BEFORE" ] && git cat-file -e "$BEFORE" 2>/dev/null; then
+            files=$(git diff --name-only --diff-filter=AM "$BEFORE" HEAD -- 'src/posts/*/index.md' 'src/posts/*/*.pdf')
+          else
+            echo "No previous commit to compare with; skipping. (Run this workflow manually with 'archive all' to archive everything.)"; exit 0
           fi
-          slugs=$(git diff --name-only "$BEFORE" HEAD -- 'src/posts/*/index.md' | cut -d/ -f3 | sort -u)
-          for slug in $slugs; do
-            [ -f "src/posts/$slug/index.md" ] || continue
-            url="https://blog.rachelbarrett.co.uk/$slug/"
+          for f in $files; do
+            slug=$(echo "$f" | cut -d/ -f3)
+            case "$f" in
+              *.pdf) url="$site/pdf/$slug.pdf" ;;   # PDFs are published at /pdf/<slug>.pdf
+              *)     url="$site/$slug/" ;;
+            esac
             echo "Archiving $url"
             curl -sS -o /dev/null -w "%{http_code}\n" --max-time 120 "https://web.archive.org/save/$url" || true
-            sleep 10
+            sleep 15
           done
 
       - name: Ask Software Heritage to archive this repository

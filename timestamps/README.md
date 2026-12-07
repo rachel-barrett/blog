@@ -23,5 +23,5 @@ taken on 2026-12-07 just before the move.
 
 Further independent records:
 
-- [Wayback Machine](https://web.archive.org/web/*/blog.rachelbarrett.co.uk/*): each post is archived when it's published.
+- [Wayback Machine](https://web.archive.org/web/*/blog.rachelbarrett.co.uk/*): each post, and its PDF version, is archived when it's published or changed.
 - [Software Heritage](https://archive.softwareheritage.org/browse/origin/?origin_url=https://github.com/rachel-barrett/blog): archives this repository's full history.
