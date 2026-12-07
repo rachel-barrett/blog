@@ -143,6 +143,13 @@ export default function (eleventyConfig) {
     }]))
   );
 
+  // "2017–2026" for the copyright notice: first post to most recent post or update.
+  eleventyConfig.addFilter("copyrightYears", (posts) => {
+    const years = posts.flatMap((p) => [p.date, p.data.updated].filter(Boolean).map((d) => new Date(d).getUTCFullYear()));
+    const [first, last] = [Math.min(...years), Math.max(...years)];
+    return first === last ? `${first}` : `${first}–${last}`;
+  });
+
   // All published posts, newest first.
   eleventyConfig.addCollection("posts", (api) =>
     api.getFilteredByGlob("src/posts/*/index.md").sort((a, b) => b.date - a.date)

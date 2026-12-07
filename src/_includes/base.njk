@@ -71,7 +71,9 @@
   </main>
 
   <footer class="site-footer">
-    <p>© {{ site.author }} · <a href="/feed/">RSS</a> · <a href="{{ site.repo }}">Source &amp; publication history</a></p>
+    <p>© {{ collections.posts | copyrightYears }} {{ site.author }}. All rights reserved.
+      {{ site.author }} asserts their moral right to be identified as the author of this work.</p>
+    <p><a href="/feed/">RSS</a> · <a href="{{ site.repo }}">Source &amp; publication history</a></p>
   </footer>
   </div>
 

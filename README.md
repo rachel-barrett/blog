@@ -77,3 +77,9 @@ See [`timestamps/README.md`](timestamps/README.md). In short, every change to a 
 hashed and anchored in Bitcoin via OpenTimestamps. Each new post is also saved to the
 Wayback Machine, and the repo is archived by Software Heritage. CI commits to
 `timestamps/`, so run `git pull` before your next push.
+
+## Copyright
+
+© Rachel Barrett. All rights reserved: see [`LICENSE`](LICENSE). The content may not be
+used for text and data mining or AI training; `src/static/robots.txt` also asks AI
+training crawlers to stay away.

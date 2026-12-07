@@ -1,7 +1,31 @@
+# Search engines: welcome.
 User-agent: *
 Allow: /
 # PDF copies of posts: readers can open them, but search engines shouldn't index them
 # alongside the posts themselves (avoids duplicate content).
 Disallow: /pdf/
+
+# AI training crawlers: not permitted to use this site's content to train models.
+# (Crawlers for ordinary search, and AI search tools that cite and link to sources,
+# are not blocked.) See also /LICENSE in the source repository.
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: anthropic-ai
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
+User-agent: Meta-ExternalAgent
+User-agent: FacebookBot
+User-agent: Bytespider
+User-agent: Amazonbot
+User-agent: cohere-ai
+User-agent: cohere-training-data-crawler
+User-agent: Diffbot
+User-agent: AI2Bot
+User-agent: Ai2Bot-Dolma
+User-agent: Timpibot
+User-agent: Omgilibot
+User-agent: PanguBot
+Disallow: /
 
 Sitemap: https://blog.rachelbarrett.co.uk/sitemap.xml
