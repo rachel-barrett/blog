@@ -19,7 +19,7 @@ export default {
   // GoatCounter (https://www.goatcounter.com) site code: privacy-friendly visitor stats with no
   // cookies, so no consent banner is needed. E.g. "rachelbarrett" for rachelbarrett.goatcounter.com.
   // Leave empty to disable. Only added to production builds, never the local preview (npm start).
-  goatcounter: "",
+  goatcounter: "rachelbarrett",
 
   profiles: [
     { name: "LinkedIn", url: "https://www.linkedin.com/in/rachel-barrett-a18b04128/" },
