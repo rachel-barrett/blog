@@ -35,6 +35,11 @@ private source files too.
 The body is pandoc Markdown, the same dialect as the PDFs: `$maths$`, `[^footnotes]`,
 tables and figures. Maths is rendered to MathML, so no JavaScript is needed.
 
+To offer a PDF version, copy the LaTeX PDF built in the private repo to
+`src/posts/<slug>/<slug>.pdf`. The post then shows a "PDF version" link (opening in a new tab),
+and the file is published at `/pdf/<slug>.pdf`. `robots.txt` keeps search engines out of `/pdf/`,
+so the PDFs aren't indexed as duplicates of the posts.
+
 Pushing to `main` deploys the site. The push is the publication event.
 
 ## Layout

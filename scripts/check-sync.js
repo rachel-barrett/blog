@@ -96,7 +96,17 @@ for (const slug of slugs) {
     else if (!existsSync(b)) issues.push(`${img} missing from public repo`);
     else if (sha(a) !== sha(b)) issues.push(`${img} differs`);
   }
-  const unreferenced = readdirSync(postDir).filter((f) => f !== "index.md" && !referenced.includes(f));
+  // PDF: must match the private repo's PDF (built from the same source) byte for byte
+  const pdfName = `${slug}.pdf`;
+  const privPdf = src.replace(/\.md$/, ".pdf");
+  const pubPdf = path.join(postDir, pdfName);
+  if (existsSync(privPdf) || existsSync(pubPdf)) {
+    if (!existsSync(privPdf)) issues.push(`${pdfName} missing from private repo`);
+    else if (!existsSync(pubPdf)) issues.push(`${pdfName} missing from public repo`);
+    else if (sha(privPdf) !== sha(pubPdf)) issues.push(`${pdfName} differs`);
+  }
+
+  const unreferenced = readdirSync(postDir).filter((f) => f !== "index.md" && f !== pdfName && !referenced.includes(f));
   if (unreferenced.length) issues.push(`unreferenced files in post folder: ${unreferenced.join(", ")}`);
 
   if (issues.length) {

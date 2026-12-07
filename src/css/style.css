@@ -161,6 +161,7 @@ h2 { font-size: 1.4rem; }
 h3 { font-size: 1.15rem; }
 .meta { font-family: var(--sans); font-size: 0.85rem; color: var(--muted); margin-top: -0.25rem; }
 .meta a { color: inherit; }
+.meta .pdf-link { color: var(--accent); }
 
 /* Post list (home, category and tag pages) */
 .post-summary { margin-bottom: 1.75rem; padding-bottom: 1.25rem; border-bottom: 1px solid var(--rule); }

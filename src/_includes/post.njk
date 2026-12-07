@@ -4,7 +4,8 @@ layout: base.njk
 <article class="post" data-pagefind-body>
   <header>
     <h1>{{ title }}</h1>
-    <p class="meta">Posted on <time datetime="{{ page.date | isoDate }}">{{ page.date | readableDate }}</time></p>
+    <p class="meta">Posted on <time datetime="{{ page.date | isoDate }}">{{ page.date | readableDate }}</time>
+      {%- if pdfUrl %} · <a href="{{ pdfUrl }}" target="_blank" rel="nofollow noopener" class="pdf-link">PDF version</a>{% endif %}</p>
   </header>
 
   {{ content | moreAnchor(wpId) | safe }}

@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
+# PDF copies of posts: readers can open them, but search engines shouldn't index them
+# alongside the posts themselves (avoids duplicate content).
+Disallow: /pdf/
 
 Sitemap: https://blog.rachelbarrett.co.uk/sitemap.xml

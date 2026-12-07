@@ -55,6 +55,8 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("src/**/*.{png,svg,jpg,jpeg,gif,webp}", { mode: "html-relative" });
   // Files served exactly as-is from the site root (CNAME, robots.txt, old /wp-content/ image URLs).
   eleventyConfig.addPassthroughCopy({ "src/static": "/" });
+  // Each post's PDF (src/posts/<slug>/<slug>.pdf) is published at /pdf/<slug>.pdf
+  eleventyConfig.addPassthroughCopy({ "src/posts/*/*.pdf": "pdf" });
   eleventyConfig.addPassthroughCopy("src/css");
   eleventyConfig.addWatchTarget("src/css");
 
