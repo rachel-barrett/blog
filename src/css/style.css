@@ -179,7 +179,11 @@ h3 { font-size: 1.15rem; }
 
 /* Content */
 img, svg, video { max-width: 100%; height: auto; }
-img.centered { display: block; margin: 1.5rem auto; }
+img.centered, svg.centered { display: block; margin: 1.5rem auto; }
+/* Inline diagrams with links (About page map) */
+svg.inline-svg { color: var(--text); height: auto; }
+svg.inline-svg .map-label:hover { opacity: 0.6; }
+svg.inline-svg .map-label:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 figure { margin: 2rem 0; text-align: center; }
 figcaption { font-family: var(--sans); font-size: 0.85rem; color: var(--muted); margin-top: 0.5rem; }
 

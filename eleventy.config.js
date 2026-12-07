@@ -94,6 +94,19 @@ export default function (eleventyConfig) {
     return part.trimEnd() + open.reverse().map((t) => `</${t}>`).join("");
   });
 
+  // Images marked {.inline-svg} in Markdown are replaced by the SVG file's contents, so links
+  // inside the drawing work and it can use the page's colours (e.g. the About page map).
+  eleventyConfig.addTransform("inline-svg", function (html) {
+    if (!this.page.outputPath?.endsWith(".html") || !html.includes("inline-svg")) return html;
+    return html.replace(/<img\b[^>]*\bclass="[^"]*\binline-svg\b[^"]*"[^>]*>/g, (tag) => {
+      const src = tag.match(/\bsrc="([^"]+)"/)[1];
+      const cls = tag.match(/\bclass="([^"]*)"/)[1];
+      const style = tag.match(/\bstyle="([^"]*)"/)?.[1] ?? "";
+      const svg = readFileSync(path.join(path.dirname(this.page.inputPath), src), "utf8").replace(/<\?xml[^>]*>\s*/, "");
+      return svg.replace(/<svg\b/, `<svg class="${cls}" style="${style}"`);
+    });
+  });
+
   // Links to other sites open in a new tab; links within the blog stay in the same tab.
   const siteHost = new URL(site.url).host;
   eleventyConfig.addTransform("external-links", function (html) {
