@@ -8,9 +8,10 @@
   --accent: #2f5d8a;
   --code-bg: #f3f1ec;
   /* Text column width ("measure"). Typographic guidance (and LaTeX's defaults) aim for
-     45–75 characters per line, ideally ~66. `ch` is the width of a "0" in the body font,
-     a little wider than an average letter, so 62ch comes out at roughly 66–70 characters. */
-  --measure: 62ch;
+     45–75 characters per line, ideally ~66. `ch` is the width of a "0" in the body font;
+     Iowan's letters average narrower than that, so 54ch measures out at ~66 characters per
+     line (checked on real posts). Because it's in ch, it stays right at any font size. */
+  --measure: 54ch;
   --page: calc(var(--measure) + 2.5rem);   /* text column + side padding */
   --panel: 20rem;                            /* search & categories panel */
   --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
@@ -70,7 +71,9 @@ a { color: var(--accent); text-underline-offset: 0.15em; }
 /* Site title: larger than post titles, in the writing's serif, with an accent arrow. */
 .site-title { font: 700 2.75rem/1.1 var(--serif); color: var(--text); text-decoration: none; }
 .site-title .arrow { color: var(--accent); font-weight: 400; margin-left: 0.15em; }
-.tagline { margin: 0.35rem 0 0; font-size: 0.9rem; line-height: 1.4; color: var(--muted); }
+/* 0.8rem keeps the tagline on one line within the text column, with room to spare for wider
+   system fonts (e.g. Segoe UI on Windows); on phones it wraps onto two balanced lines. */
+.tagline { margin: 0.35rem 0 0; font-size: 0.8rem; line-height: 1.4; color: var(--muted); text-wrap: balance; }
 @media (max-width: 30rem) {
   .site-title { font-size: 2.15rem; }
 }
@@ -157,7 +160,10 @@ a { color: var(--accent); text-underline-offset: 0.15em; }
 
 /* Typography */
 h1, h2, h3, h4 { line-height: 1.25; margin: 2em 0 0.6em; }
-h1 { font-size: 2rem; margin-top: 0; }
+h1 { font-size: 1.5rem; margin-top: 0; }   /* about the same as post titles in the home-page list */
+/* On a post, "Posted on …" sits right under the title, as in the home-page list */
+.post > header h1 { margin-bottom: 0.2rem; }
+.post > header .meta { margin-top: 0; }
 h2 { font-size: 1.4rem; }
 h3 { font-size: 1.15rem; }
 .meta { font-family: var(--sans); font-size: 0.85rem; color: var(--muted); margin-top: -0.25rem; }
