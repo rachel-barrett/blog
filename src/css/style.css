@@ -154,6 +154,9 @@ a { color: var(--accent); text-underline-offset: 0.15em; }
 .widget a { text-decoration: none; }
 .widget a:hover { text-decoration: underline; }
 .widget .count { color: var(--muted); font-size: 0.8rem; }
+/* The selected category (its page, or the one being browsed with ?in=) */
+.widget a[aria-current] { color: var(--text); font-weight: 600; }
+.widget li:has(> a[aria-current])::marker { color: var(--accent); }
 
 /* Search (our own UI on Pagefind's search API; see panel.njk) */
 .search-box { position: relative; margin: 0; }

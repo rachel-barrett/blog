@@ -69,6 +69,7 @@ layout: base.njk
       setLink(null, nav.prev, "prev", suffix);
       setLink(null, nav.next, "next", suffix);
       context.hidden = !cat;
+      document.dispatchEvent(new CustomEvent("category-context", { detail: cat ? slug : null }));
       if (cat) {
         const name = context.querySelector(".ctx-name");
         name.textContent = cat.name;

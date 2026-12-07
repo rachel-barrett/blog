@@ -29,7 +29,7 @@
       {%- for c in categoryList %}
       {%- set n = (collections.posts | byCategory(c.slug)).length %}
       {%- if n %}
-      <li><a href="/category/{{ c.slug }}/">{{ c.name }}</a> <span class="count">({{ n }})</span></li>
+      <li><a href="/category/{{ c.slug }}/" data-category="{{ c.slug }}"{% if page.url == "/category/" + c.slug + "/" %} aria-current="page"{% endif %}>{{ c.name }}</a> <span class="count">({{ n }})</span></li>
       {%- endif %}
       {%- endfor %}
     </ul>
@@ -110,6 +110,18 @@
       const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable;
       if (e.key === "/" && !typing && !e.metaKey && !e.ctrlKey) { e.preventDefault(); setOpen(true); }
     });
+
+    // Highlight the category being browsed (a post opened with ?in=<category>). Category pages are
+    // highlighted when the page is built. post.njk announces when "Show all posts" leaves a category.
+    function markCategory(slug) {
+      for (const a of panel.querySelectorAll("[data-category]")) {
+        if (a.getAttribute("aria-current") === "page") continue;          // this is that category's page
+        if (a.dataset.category === slug) a.setAttribute("aria-current", "true");
+        else a.removeAttribute("aria-current");
+      }
+    }
+    markCategory(new URLSearchParams(location.search).get("in"));
+    document.addEventListener("category-context", (e) => markCategory(e.detail));
 
     // Old WordPress search links looked like /?s=term
     const q = new URLSearchParams(location.search).get("s");
