@@ -1,0 +1,13 @@
+---
+layout: base.njk
+pagination:
+  data: collections.tagList
+  size: 1
+  alias: tag
+permalink: "/tag/{{ tag }}/"
+eleventyComputed:
+  title: "Tag: {{ tag }}"
+---
+<h1>Tag: {{ tag }}</h1>
+{% set postList = collections.posts | byWpTag(tag) %}
+{% include "post-list.njk" %}

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>{{ site.title }}</title>
+    <link>{{ site.url }}/</link>
+    <atom:link href="{{ site.url }}/feed/" rel="self" type="application/rss+xml" />
+    <description>{{ site.description }}</description>
+    <language>{{ site.lang }}</language>
+    {%- set latest = collections.posts | first %}
+    <lastBuildDate>{{ latest.date | dateToRfc822 }}</lastBuildDate>
+    {%- for post in collections.posts %}
+    {%- set absoluteUrl = site.url + post.url %}
+    <item>
+      <title>{{ post.data.title }}</title>
+      <link>{{ absoluteUrl }}</link>
+      <guid isPermaLink="true">{{ absoluteUrl }}</guid>
+      <pubDate>{{ post.date | dateToRfc822 }}</pubDate>
+      <dc:creator>{{ site.author }}</dc:creator>
+      {%- for slug in post.data.categories %}
+      <category>{{ slug | categoryName }}</category>
+      {%- endfor %}
+      <description>{{ post.content | htmlToAbsoluteUrls(absoluteUrl) }}</description>
+    </item>
+    {%- endfor %}
+  </channel>
+</rss>

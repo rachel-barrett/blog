@@ -1,0 +1,7 @@
+---
+# RSS feed. Also copied to /feed/index.html after the build (see eleventy.config.js)
+# so the old WordPress feed URL /feed/ keeps working for existing subscribers.
+permalink: /feed.xml
+eleventyExcludeFromCollections: true
+---
+{% include "rss.njk" %}

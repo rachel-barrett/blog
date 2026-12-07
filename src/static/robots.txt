@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://blog.rachelbarrett.co.uk/sitemap.xml

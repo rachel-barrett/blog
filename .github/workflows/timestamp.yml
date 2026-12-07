@@ -1,0 +1,61 @@
+name: Timestamp posts
+
+# Proves each post existed at a point in time, independently of GitHub or git
+# (commit dates can be set to anything). On every change to src/posts/, a
+# manifest of SHA-256 hashes of every post file is written to timestamps/ and
+# anchored in the Bitcoin blockchain via OpenTimestamps. A daily job upgrades
+# pending proofs once they are confirmed. See timestamps/README.md to verify.
+
+on:
+  push:
+    branches: [main]
+    paths: ["src/posts/**"]
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: timestamps
+  cancel-in-progress: false
+
+jobs:
+  timestamp:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      - run: pip install opentimestamps-client==0.8.0
+
+      - name: Stamp a manifest of all post files
+        if: github.event_name == 'push'
+        run: |
+          name="timestamps/$(date -u +%Y-%m-%dT%H%M%SZ)-${GITHUB_SHA::8}.txt"
+          {
+            echo "# Manifest of blog post files at commit ${GITHUB_SHA}"
+            echo "# Verify a file:  sha256sum <file>  and compare with the line below."
+            find src/posts -type f ! -name '*.11tydata.js' | LC_ALL=C sort | xargs sha256sum
+          } > "$name"
+          ots stamp "$name"
+
+      - name: Upgrade pending proofs
+        run: |
+          shopt -s nullglob
+          for f in timestamps/*.ots; do ots upgrade "$f" || true; done
+          rm -f timestamps/*.bak
+
+      - name: Commit proofs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add timestamps
+          git diff --cached --quiet && exit 0
+          git commit -m "Update OpenTimestamps proofs"
+          git pull --rebase
+          git push

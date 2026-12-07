@@ -1,0 +1,53 @@
+# blog.rachelbarrett.co.uk
+
+Source for [Rae's Interests](https://blog.rachelbarrett.co.uk), built with
+[Eleventy](https://www.11ty.dev) + [pandoc](https://pandoc.org) and hosted on GitHub Pages.
+
+## Run locally
+
+Requires Node (version in `.nvmrc`) and pandoc (version in `.pandoc-version`).
+
+```sh
+npm install
+npm start        # http://localhost:8080, rebuilds on save
+npm test         # full build + check that every old WordPress URL still exists
+```
+
+## Writing a post
+
+Create `src/posts/<slug>/index.md`. It's published at `/<slug>/`. Put images in
+the same folder and reference them by filename.
+
+```yaml
+---
+title: "My Post"
+date: 2027-01-15T10:00:00Z     # publication date shown on the post
+description: "One-sentence summary for search results and social previews."
+categories: ["mathematics"]    # slugs from src/_data/categoryList.js
+---
+```
+
+The body is pandoc Markdown, the same dialect as the PDFs: `$maths$`, `[^footnotes]`,
+tables and figures. Maths is rendered to MathML, so no JavaScript is needed.
+
+Pushing to `main` deploys the site. The push is the publication event.
+
+## Layout
+
+| Path | What it is |
+|---|---|
+| `src/posts/` | Posts, one folder each |
+| `src/pages/` | About, Books, Contact |
+| `src/_includes/` | Layouts (`base.njk`, `post.njk`, …) |
+| `src/css/style.css` | All styling |
+| `src/_data/` | Site metadata, categories, redirects for renamed URLs |
+| `src/static/` | Copied to the site root unchanged (CNAME, robots.txt, old `/wp-content/` images) |
+| `legacy-urls.txt` | Every URL the WordPress site had; the build fails if one disappears |
+| `timestamps/` | OpenTimestamps publication proofs (written by CI; see its README) |
+
+## Proof of publication dates
+
+See [`timestamps/README.md`](timestamps/README.md). In short, every change to a post is
+hashed and anchored in Bitcoin via OpenTimestamps. Each new post is also saved to the
+Wayback Machine, and the repo is archived by Software Heritage. CI commits to
+`timestamps/`, so run `git pull` before your next push.

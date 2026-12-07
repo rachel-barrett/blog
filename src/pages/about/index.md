@@ -1,0 +1,12 @@
+---
+title: "About"
+date: 2017-07-01T14:33:44Z
+updated: 2021-01-20T13:25:38Z
+permalink: /about/
+---
+
+This is a blog where I write about whatever interests me, which is usually related to either Category Theory or Evolution.
+
+Below is a full map of my interest categories and how I see them fitting together -- the arrows can be read as "helps me understand".
+
+![](my-interests-map.png)

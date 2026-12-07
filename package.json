@@ -1,0 +1,19 @@
+{
+  "name": "blog",
+  "private": true,
+  "type": "module",
+  "description": "Source for blog.rachelbarrett.co.uk",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "eleventy",
+    "start": "eleventy --serve",
+    "check": "node scripts/check-legacy-urls.js",
+    "test": "npm run build && npm run check"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "3.1.8",
+    "@11ty/eleventy-plugin-rss": "3.1.0"
+  }
+}

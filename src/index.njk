@@ -1,0 +1,15 @@
+---
+layout: base.njk
+pagination:
+  data: collections.posts
+  size: 10
+  alias: postList
+# Home page, then /page/2/, /page/3/ … exactly like WordPress
+permalink: "{% if pagination.pageNumber == 0 %}/{% else %}/page/{{ pagination.pageNumber + 1 }}/{% endif %}"
+---
+{% include "post-list.njk" %}
+
+<nav class="pagination">
+  {%- if pagination.href.next %}<a href="{{ pagination.href.next }}">← Older posts</a>{% endif %}
+  {%- if pagination.href.previous %}<a href="{{ pagination.href.previous }}">Newer posts →</a>{% endif %}
+</nav>
