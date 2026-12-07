@@ -3,6 +3,7 @@ import { readFileSync, mkdirSync, copyFileSync } from "node:fs";
 import path from "node:path";
 import rssPlugin from "@11ty/eleventy-plugin-rss";
 import categoryList from "./src/_data/categoryList.js";
+import site from "./src/_data/site.js";
 
 // ---------------------------------------------------------------------------
 // Pandoc renders all Markdown, so posts look the same as the PDFs built from
@@ -91,6 +92,24 @@ export default function (eleventyConfig) {
       else open.push(tag);
     }
     return part.trimEnd() + open.reverse().map((t) => `</${t}>`).join("");
+  });
+
+  // Links to other sites open in a new tab; links within the blog stay in the same tab.
+  const siteHost = new URL(site.url).host;
+  eleventyConfig.addTransform("external-links", function (html) {
+    if (!this.page.outputPath?.endsWith(".html")) return html;
+    return html.replace(/<a\s([^>]*)>/g, (tag, attrs) => {
+      const href = attrs.match(/\bhref="(https?:\/\/[^"]+)"/)?.[1];
+      if (!href || new URL(href).host === siteHost || /\btarget=/.test(attrs)) return tag;
+      const rel = attrs.match(/\brel="([^"]*)"/);
+      if (rel) {
+        const values = new Set(rel[1].split(/\s+/).filter(Boolean)).add("noopener");
+        attrs = attrs.replace(rel[0], `rel="${[...values].join(" ")}"`);
+      } else {
+        attrs += ' rel="noopener"';
+      }
+      return `<a ${attrs} target="_blank">`;
+    });
   });
 
   // All published posts, newest first.
