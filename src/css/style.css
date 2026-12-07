@@ -66,6 +66,8 @@ a { color: var(--accent); text-underline-offset: 0.15em; }
 /* Two columns on wide screens: content + sidebar. Sidebar drops below on narrow screens. */
 .layout { display: grid; grid-template-columns: minmax(0, var(--measure)) var(--sidebar); gap: 4rem; }
 @media (max-width: 60rem) {
+  /* One column: keep the whole page (header, text, sidebar) at the text measure, centred. */
+  body { max-width: calc(var(--measure) + 2.5rem); }
   .layout { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
   .sidebar { border-top: 1px solid var(--rule); padding-top: 1.5rem; }
 }
