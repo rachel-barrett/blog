@@ -169,6 +169,8 @@ a { color: var(--accent); text-underline-offset: 0.15em; }
 .search-results li:last-child { border-bottom: 0; }
 .search-title { display: block; font: 600 0.95rem/1.3 var(--serif); color: var(--text); text-decoration: none; }
 .search-title:hover { color: var(--accent); }
+.search-title[aria-current] { color: var(--accent); }   /* the post you're currently reading */
+.panel-restoring .panel, .panel-restoring .site { transition: none !important; }
 .search-excerpt { margin: 0.25rem 0 0; font-size: 0.78rem; line-height: 1.45; color: var(--muted); }
 .search-excerpt mark { background: none; color: var(--text); font-weight: 600; }
 

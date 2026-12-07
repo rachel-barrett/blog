@@ -48,6 +48,15 @@
     const list = panel.querySelector(".search-results");
     let pagefind, latest = 0, timer;
 
+    // Remember the search (and whether the panel is open) for this browser tab, so it's still
+    // there after following a result. sessionStorage is cleared when the tab is closed.
+    const store = {
+      get: (k) => { try { return sessionStorage.getItem(k) || ""; } catch { return ""; } },
+      set: (k, v) => { try { v ? sessionStorage.setItem(k, v) : sessionStorage.removeItem(k); } catch {} },
+    };
+    // Wide enough for the panel to sit beside the page (matches the 70rem breakpoint in style.css)
+    const roomBeside = () => matchMedia("(min-width: 70rem)").matches;
+
     async function runSearch(q) {
       const id = ++latest;
       clear.hidden = !q;
@@ -62,21 +71,27 @@
         const li = document.createElement("li");
         const a = document.createElement("a");
         a.href = r.url; a.className = "search-title"; a.textContent = r.meta.title;
+        if (r.url === location.pathname) a.setAttribute("aria-current", "page");   // the post you're on
         const p = document.createElement("p");
         p.className = "search-excerpt"; p.innerHTML = r.excerpt;   // Pagefind's excerpt, with <mark> around matches
         li.append(a, p);
         return li;
       }));
     }
-    input.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(() => runSearch(input.value), 120); });
-    clear.addEventListener("click", () => { input.value = ""; runSearch(""); input.focus(); });
+    input.addEventListener("input", () => {
+      store.set("search-q", input.value);
+      clearTimeout(timer); timer = setTimeout(() => runSearch(input.value), 120);
+    });
+    clear.addEventListener("click", () => { input.value = ""; store.set("search-q", ""); runSearch(""); input.focus(); });
 
-    function setOpen(open) {
+    function setOpen(open, { focus = true } = {}) {
       body.classList.toggle("panel-open", open);
       toggle.setAttribute("aria-expanded", String(open));
       panel.inert = !open;
-      if (open) panel.querySelector("input")?.focus({ preventScroll: true });
-      else if (panel.contains(document.activeElement)) toggle.focus();
+      store.set("search-open", open ? "1" : "");
+      if (open && input.value && !list.children.length) runSearch(input.value);   // restored search
+      if (open && focus) input.focus({ preventScroll: true });
+      else if (!open && panel.contains(document.activeElement)) toggle.focus();
     }
 
     toggle.addEventListener("click", () => setOpen(!body.classList.contains("panel-open")));
@@ -89,6 +104,19 @@
 
     // Old WordPress search links looked like /?s=term
     const q = new URLSearchParams(location.search).get("s");
-    if (q) { setOpen(true); input.value = q; runSearch(q); }
+    if (q) { input.value = q; store.set("search-q", q); setOpen(true); }
+    else {
+      input.value = store.get("search-q");
+      clear.hidden = !input.value;
+      // After following a result on a wide screen, reopen the panel straight away (no slide-in),
+      // without moving keyboard focus away from the page.
+      if (store.get("search-open") && roomBeside()) {
+        body.classList.add("panel-restoring");
+        setOpen(true, { focus: false });
+        requestAnimationFrame(() => requestAnimationFrame(() => body.classList.remove("panel-restoring")));
+      } else {
+        store.set("search-open", "");
+      }
+    }
   })();
 </script>
