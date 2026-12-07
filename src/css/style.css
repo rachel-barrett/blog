@@ -13,6 +13,7 @@
   --measure: 62ch;
   --page: calc(var(--measure) + 2.5rem);   /* text column + side padding */
   --panel: 20rem;                            /* search & categories panel */
+  --bio: #5f8a5a;                            /* sage green for the biological drawings in the header band */
   --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
   --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
@@ -26,6 +27,7 @@
     --rule: #34343a;
     --accent: #8fb8e0;
     --code-bg: #26262a;
+    --bio: #9cc095;
   }
   img:not([src$=".svg"]) { filter: brightness(0.92); }
   img[src$=".svg"] { background: #fdfcfa; border-radius: 4px; padding: 0.5rem; }
@@ -33,7 +35,7 @@
 
 * { box-sizing: border-box; }
 
-html { font-size: 112.5%; -webkit-text-size-adjust: 100%; }
+html { font-size: 112.5%; -webkit-text-size-adjust: 100%; overflow-x: hidden; }
 
 body {
   margin: 0;
@@ -48,9 +50,29 @@ a { color: var(--accent); text-underline-offset: 0.15em; }
 /* Header & footer */
 .site-header {
   display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 0.75rem 1.5rem;
-  padding: 2.2rem 0 1.2rem; margin-bottom: 2.2rem; border-bottom: 1px solid var(--rule);
+  padding: 2.2rem 0 1rem;
   font-family: var(--sans);
 }
+
+/* Decorative band of line drawings under the header (src/_includes/accent-band.njk) */
+/* Full window width (breaking out of the text column), with a tile centred on the page */
+.accent-band { width: 100vw; margin: 0 0 2.2rem calc(50% - 50vw); color: var(--text); line-height: 0; }
+.accent-band svg { display: block; }
+.b-ink, .b-math, .b-bio { fill: none; stroke-width: 1; stroke-linecap: round; stroke-linejoin: round; }
+.b-ink { stroke: currentColor; }
+.b-math { stroke: var(--accent); stroke-width: 1.1; }
+.b-bio { stroke: var(--bio); stroke-width: 1.1; }
+.b-frame { stroke-width: 0.75; opacity: 0.7; }
+.b-thin { stroke-width: 0.7; }
+.b-faint { opacity: 0.45; }
+.b-dot { fill: currentColor; opacity: 0.5; }
+.b-fill { fill: currentColor; }
+.b-text { fill: currentColor; font-family: var(--serif); font-size: 13px; }
+.b-italic { font-style: italic; }
+.b-large { font-size: 18px; }
+.b-small { font-size: 11px; }
+.b-math-fill { fill: var(--accent); }
+.b-bio-fill { fill: var(--bio); }
 /* Site title: larger than post titles, in the writing's serif, with an accent arrow. */
 .site-title { font: 700 2.5rem/1.1 var(--serif); color: var(--text); text-decoration: none; }
 .site-title .arrow { color: var(--accent); font-weight: 400; margin-left: 0.15em; }
