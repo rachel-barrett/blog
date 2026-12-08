@@ -202,7 +202,10 @@ h3 { font-size: 1.15rem; }
 .meta .pdf-link { color: var(--accent); }
 
 /* Post list (home, category and tag pages) */
-.post-summary { margin-bottom: 1.75rem; padding-bottom: 1.25rem; border-bottom: 1px solid var(--rule); }
+/* On the home page the list sits right under the header band: give it extra room there. */
+main > .post-list:first-child { margin-top: 2.5rem; }
+.post-summary { margin-bottom: 1.1rem; padding-bottom: 0.6rem; border-bottom: 1px solid var(--rule); }
+.post-summary .post-footer { margin-top: 1rem; }
 .post-summary:last-child { border-bottom: 0; }
 .post-summary h2 { margin: 0 0 0.2rem; font-size: 1.45rem; }
 .post-summary h2 a { color: var(--text); text-decoration: none; }
