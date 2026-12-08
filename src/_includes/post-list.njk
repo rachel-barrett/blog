@@ -3,7 +3,8 @@
   {%- for post in postList %}
   <article class="post-summary">
     <h2><a href="{{ post.url }}{{ linkSuffix }}">{{ post.data.title }}</a></h2>
-    <p class="meta">Posted on <time datetime="{{ post.date | isoDate }}">{{ post.date | readableDate }}</time></p>
+    <p class="meta">Posted on <time datetime="{{ post.date | isoDate }}">{{ post.date | readableDate }}</time>
+      {%- if post.data.categories and post.data.categories.length %}, in {% for slug in post.data.categories %}<a href="/category/{{ slug }}/" rel="category tag">{{ slug | categoryName }}</a>{% if not loop.last %}, {% endif %}{% endfor %}{% endif %}</p>
     {%- set teaser = post.content | teaser(post.url) %}
     {%- if teaser %}
     <div class="teaser">{{ teaser | safe }}</div>
@@ -11,8 +12,6 @@
     {%- else %}
     <div class="teaser">{{ post.content | safe }}</div>
     {%- endif %}
-    {%- set cats = post.data.categories or [] %}{% set wpTagsList = post.data.wpTags or [] %}
-    {% include "post-footer.njk" %}
   </article>
   {%- endfor %}
 </div>

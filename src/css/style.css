@@ -199,13 +199,13 @@ h2 { font-size: 1.4rem; }
 h3 { font-size: 1.15rem; }
 .meta { font-family: var(--sans); font-size: 0.75rem; color: var(--muted); margin-top: -0.25rem; }
 .meta a { color: inherit; }
+.meta a:hover { color: var(--accent); }
 .meta .pdf-link { color: var(--accent); }
 
 /* Post list (home, category and tag pages) */
 /* On the home page the list sits right under the header band: give it extra room there. */
 main > .post-list:first-child { margin-top: 2.5rem; }
 .post-summary { margin-bottom: 1.1rem; padding-bottom: 0.6rem; border-bottom: 1px solid var(--rule); }
-.post-summary .post-footer { margin-top: 1rem; }
 .post-summary:last-child { border-bottom: 0; }
 .post-summary h2 { margin: 0 0 0.2rem; font-size: 1.45rem; }
 .post-summary h2 a { color: var(--text); text-decoration: none; }
@@ -227,9 +227,6 @@ main > .post-list:first-child { margin-top: 2.5rem; }
 .post-nav-context .ctx-clear:hover { text-decoration: underline; }
 
 /* "Posted in … | Tagged …" */
-.post-footer { font-family: var(--sans); font-size: 0.75rem; color: var(--muted); margin-top: 1.5rem; }
-.post-footer a { color: inherit; }
-.post-footer a:hover { color: var(--accent); }
 
 /* Links to subheadings: a "#" shown on hover (always shown faintly on touch screens) */
 .heading-anchor { margin-left: 0.4em; font-family: var(--sans); font-size: 0.65em; font-weight: 400; vertical-align: 0.15em; color: var(--muted); text-decoration: none; opacity: 0; transition: opacity 0.15s; }
