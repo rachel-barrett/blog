@@ -54,13 +54,14 @@ a { color: var(--accent); text-underline-offset: 0.15em; }
 /* Header & footer */
 .site-header {
   display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 0.75rem 1.5rem;
-  padding: 2.2rem 0 1rem;
+  padding: 2.2rem 0 1.1rem;
   font-family: var(--sans);
 }
 
-/* Decorative band under the header (src/_includes/accent-band.njk): one continuous line
-   drawing, monochrome, as wide as the text column and cut off at both sides. */
-.accent-band { display: flex; justify-content: flex-start; overflow: hidden; margin: 0 0 2.2rem; color: var(--text); line-height: 0; }
+/* Decorative band between the tagline and the menu (src/_includes/accent-band.njk): one
+   continuous line drawing, monochrome, as wide as the text column and cut off at both sides.
+   It takes a whole row of the header, so the menu wraps onto the row below it. */
+.accent-band { flex-basis: 100%; display: flex; justify-content: flex-start; overflow: hidden; margin: 0; color: var(--text); line-height: 0; }
 .accent-band svg { flex-shrink: 0; display: block; max-width: none; width: 945px; height: 20px; }
 /* Sizes are in the drawing's units, which are scaled down to 0.71 on screen. */
 .b-line { fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
@@ -82,7 +83,9 @@ a { color: var(--accent); text-underline-offset: 0.15em; }
 @media (max-width: 30rem) {
   .site-title { font-size: 2.15rem; }
 }
-.site-header nav { display: flex; gap: 1.25rem; font-size: 0.9rem; }
+.site-header nav { display: flex; flex: 1; gap: 1.25rem; font-size: 0.9rem; }
+/* Search sits at the right-hand end of the menu */
+.site-header nav .panel-toggle { margin-left: auto; }
 .site-header nav a { color: var(--muted); text-decoration: none; }
 .site-header nav a:hover { color: var(--accent); }
 /* The section you're in */
@@ -191,7 +194,10 @@ a { color: var(--accent); text-underline-offset: 0.15em; }
 
 /* Typography */
 h1, h2, h3, h4 { line-height: 1.25; margin: 2em 0 0.6em; }
-h1 { font-size: 1.5rem; margin-top: 0; }   /* about the same as post titles in the home-page list */
+h1 { font-size: 1.5rem; margin-top: 0; }
+/* Hidden on screen but still read by screen readers and search engines */
+.visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; }   /* about the same as post titles in the home-page list */
 /* On a post, "Posted on …" sits right under the title, as in the home-page list */
 .post > header h1 { margin-bottom: 0.2rem; }
 .post > header .meta { margin-top: 0; }
@@ -202,11 +208,13 @@ h3 { font-size: 1.15rem; }
 .meta a:hover { color: var(--accent); }
 /* Categories on their own line, under the date */
 .meta-cats { display: block; }
+.post .post-cats { margin: 2rem 0 0; }
+.post .post-cats + .post-nav { margin-top: 0.75rem; }
 .meta .pdf-link { color: var(--accent); }
 
 /* Post list (home, category and tag pages) */
 /* On the home page the list sits right under the header band: give it extra room there. */
-main > .post-list:first-child { margin-top: 2.5rem; }
+main > .post-list:first-child { margin-top: 1.15rem; }
 .post-summary { margin-bottom: 1.1rem; padding-bottom: 0.6rem; border-bottom: 1px solid var(--rule); }
 .post-summary:last-child { border-bottom: 0; }
 .post-summary h2 { margin: 0 0 0.2rem; font-size: 1.45rem; }
@@ -223,7 +231,9 @@ main > .post-list:first-child { margin-top: 2.5rem; }
 .post-nav a:hover { opacity: 1; }
 .post-nav a:hover { color: var(--accent); }
 .post-nav-next { text-align: right; margin-left: auto; }
-.post-nav-context { font-family: var(--sans); font-size: 0.72rem; color: var(--muted); margin: -1rem 0 0.5rem; }
+/* Prev/next above a post: the same space below the menu as the first post on the home page */
+.post-nav-wrap { margin-top: 1.15rem; }
+.post-nav-context { font-family: var(--sans); font-size: 0.72rem; color: var(--muted); margin: 0 0 0.5rem; }
 .post-nav-context .ctx-name { color: var(--text); font-weight: 600; text-decoration: none; }
 .post-nav-context .ctx-clear { font: inherit; color: var(--accent); background: none; border: 0; padding: 0; cursor: pointer; }
 .post-nav-context .ctx-clear:hover { text-decoration: underline; }
