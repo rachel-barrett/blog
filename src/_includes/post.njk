@@ -16,8 +16,8 @@ layout: base.njk
   <header>
     <h1>{{ title }}</h1>
     <p class="meta" data-pagefind-ignore>Posted on <time datetime="{{ page.date | isoDate }}">{{ page.date | readableDate }}</time>
-      {%- if categories and categories.length %} in {% for slug in categories %}<a href="/category/{{ slug }}/" rel="category tag">{{ slug | categoryName }}</a>{% if not loop.last %}, {% endif %}{% endfor %}{% endif %}
-      {%- if pdfUrl %} · <a href="{{ pdfUrl }}" target="_blank" rel="nofollow noopener" class="pdf-link">PDF version</a>{% endif %}</p>
+      {%- if pdfUrl %} · <a href="{{ pdfUrl }}" target="_blank" rel="nofollow noopener" class="pdf-link">PDF version</a>{% endif %}
+      {%- if categories and categories.length %}<span class="meta-cats">Posted in {% for slug in categories %}<a href="/category/{{ slug }}/" rel="category tag">{{ slug | categoryName }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</span>{% endif %}</p>
   </header>
 
   {{ content | moreAnchor(wpId) | safe }}

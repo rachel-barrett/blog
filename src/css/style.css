@@ -200,6 +200,8 @@ h3 { font-size: 1.15rem; }
 .meta { font-family: var(--sans); font-size: 0.75rem; color: var(--muted); margin-top: -0.25rem; }
 .meta a { color: inherit; }
 .meta a:hover { color: var(--accent); }
+/* Categories on their own line, under the date */
+.meta-cats { display: block; }
 .meta .pdf-link { color: var(--accent); }
 
 /* Post list (home, category and tag pages) */

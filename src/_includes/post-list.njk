@@ -4,7 +4,8 @@
   <article class="post-summary">
     <h2><a href="{{ post.url }}{{ linkSuffix }}">{{ post.data.title }}</a></h2>
     <p class="meta">Posted on <time datetime="{{ post.date | isoDate }}">{{ post.date | readableDate }}</time>
-      {%- if post.data.categories and post.data.categories.length %}, in {% for slug in post.data.categories %}<a href="/category/{{ slug }}/" rel="category tag">{{ slug | categoryName }}</a>{% if not loop.last %}, {% endif %}{% endfor %}{% endif %}</p>
+
+      {%- if post.data.categories and post.data.categories.length %}<span class="meta-cats">in {% for slug in post.data.categories %}<a href="/category/{{ slug }}/" rel="category tag">{{ slug | categoryName }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</span>{% endif %}</p>
     {%- set teaser = post.content | teaser(post.url) %}
     {%- if teaser %}
     <div class="teaser">{{ teaser | safe }}</div>
