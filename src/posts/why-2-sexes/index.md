@@ -7,7 +7,7 @@ categories: ["evolution"]
 wpId: 156
 ---
 
-Why do we have 2 sexes? It's something we take for granted, but is there an evolutionary reason for it? The standard evolutionary arguments of ‘survival of the fittest’ don't seem to easily apply here, but that doesn't necessarily mean it is just an accident of history. There is a story[^1] behind it, and it’s beautiful. <!--more--> (I came across this story in Matt Ridley's book ‘The Red Queen: Sex and the Evolution of Human Nature' which I highly recommend.)
+Why do we have 2 sexes? It's something we take for granted, but is there an evolutionary reason for it? The standard evolutionary arguments of ‘survival of the fittest’ don't seem to easily apply here, but that doesn't necessarily mean it is just an accident of history. There is a story[^1] behind it, and it’s beautiful. <!--more--> (I came across this story in Matt Ridley's book ‘The Red Queen: Sex and the Evolution of Human Nature’ which I highly recommend.)
 
 The story starts in a time when our ancestors are single celled organisms, and sex (i.e. mixing of DNA) has  just been invented. (The story of why sex was invented is for another day). In its most basic form, two cells have sex by fusing[^2] together. This is all fine, except for the fact that the mitochondria[^3] in the two parent cells don't get along very well when they are mixed together - reason being that this situation selects for aggressive mitochondria. So you end up with a war of attrition[^4][^5] when two cells with aggressive mitochondria fuse, and this impoverishes the whole cell. Clearly this is no good for anyone and it is in the nuclear genes’ interests to stop this from happening, so they invent a system whereby only one of the cells in the fusion is allowed to contribute the mitochondria and the other is forced to leave them behind. So you end up with two different types of cell, the ones which donate the mitochondria (the females[^6]) and the ones which don't (the males), and that is the initial asymmetry which is the origin of two sexes![^7] 
 
@@ -20,7 +20,7 @@ At this stage the only difference between the male and female is the sex cells w
 You may be wondering what reason we have to believe this story? We can not go back in time and prove that our ancestors followed this route, but we can still find a lot of evidence pointing to a story like this from the current natural world, for example in the existence of species at all 'stages' of this story currently alive today (see footnotes). The main value of this story to me though is not how historically accurate it is, but rather that it gives a possible explanation and quite a convincing and interesting one too.
 
 
-[^1]: I came across this story in Matt Ridley's book [‘The Red Queen: Sex and the Evolution of Human Nature' which I highly recommend](https://books.google.co.uk/books/about/The_Red_Queen.html?id=CWza0RyG_MwC&source=kp_cover&redir_esc=y).
+[^1]: I came across this story in Matt Ridley's book [‘The Red Queen: Sex and the Evolution of Human Nature’ which I highly recommend](https://books.google.co.uk/books/about/The_Red_Queen.html?id=CWza0RyG_MwC&source=kp_cover&redir_esc=y).
 [^2]: The alternative is sex by conjugation (interchange of DNA), as occurs in bacteria and fungi, which doesn't lead to genders being required.
 [^3]: The same argument applies to all organelles in the cell that have their own DNA - mitochondria, chloroplasts, bacteria etc.
 [^4]: This can be observed today (between chloroplasts) in a species of alga called Chlamydomonas.
