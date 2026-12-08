@@ -54,7 +54,7 @@ a { color: var(--accent); text-underline-offset: 0.15em; }
 /* Header & footer */
 .site-header {
   display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 0.75rem 1.5rem;
-  padding: 2.2rem 0 2rem;
+  padding: 2.2rem 0 1.1rem;
   font-family: var(--sans);
 }
 
@@ -207,7 +207,7 @@ h3 { font-size: 1.15rem; }
 
 /* Post list (home, category and tag pages) */
 /* On the home page the list sits right under the header band: give it extra room there. */
-main > .post-list:first-child { margin-top: 2.5rem; }
+main > .post-list:first-child { margin-top: 1.15rem; }
 .post-summary { margin-bottom: 1.1rem; padding-bottom: 0.6rem; border-bottom: 1px solid var(--rule); }
 .post-summary:last-child { border-bottom: 0; }
 .post-summary h2 { margin: 0 0 0.2rem; font-size: 1.45rem; }
