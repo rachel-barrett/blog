@@ -229,7 +229,9 @@ main > .post-list:first-child { margin-top: 1.15rem; }
 .post-nav a:hover { opacity: 1; }
 .post-nav a:hover { color: var(--accent); }
 .post-nav-next { text-align: right; margin-left: auto; }
-.post-nav-context { font-family: var(--sans); font-size: 0.72rem; color: var(--muted); margin: -1rem 0 0.5rem; }
+/* Prev/next above a post: the same space below the menu as the first post on the home page */
+.post-nav-wrap { margin-top: 1.15rem; }
+.post-nav-context { font-family: var(--sans); font-size: 0.72rem; color: var(--muted); margin: 0 0 0.5rem; }
 .post-nav-context .ctx-name { color: var(--text); font-weight: 600; text-decoration: none; }
 .post-nav-context .ctx-clear { font: inherit; color: var(--accent); background: none; border: 0; padding: 0; cursor: pointer; }
 .post-nav-context .ctx-clear:hover { text-decoration: underline; }
