@@ -192,7 +192,10 @@ a { color: var(--accent); text-underline-offset: 0.15em; }
 
 /* Typography */
 h1, h2, h3, h4 { line-height: 1.25; margin: 2em 0 0.6em; }
-h1 { font-size: 1.5rem; margin-top: 0; }   /* about the same as post titles in the home-page list */
+h1 { font-size: 1.5rem; margin-top: 0; }
+/* Hidden on screen but still read by screen readers and search engines */
+.visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; }   /* about the same as post titles in the home-page list */
 /* On a post, "Posted on …" sits right under the title, as in the home-page list */
 .post > header h1 { margin-bottom: 0.2rem; }
 .post > header .meta { margin-top: 0; }

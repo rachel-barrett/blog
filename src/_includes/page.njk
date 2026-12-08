@@ -2,7 +2,9 @@
 layout: base.njk
 ---
 <article class="page{% if pageClass %} {{ pageClass }}{% endif %}">
-  <h1>{{ title }}</h1>
+  {#- About and Books: the menu already says which page you're on, so the title is only for
+      screen readers and search engines (hideTitle in pages.11tydata.js). #}
+  <h1{% if hideTitle %} class="visually-hidden"{% endif %}>{{ title }}</h1>
   {{ content | safe }}
   {%- if contact %}
   {% include "contact.njk" %}
