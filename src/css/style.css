@@ -83,7 +83,9 @@ a { color: var(--accent); text-underline-offset: 0.15em; }
 @media (max-width: 30rem) {
   .site-title { font-size: 2.15rem; }
 }
-.site-header nav { display: flex; gap: 1.25rem; font-size: 0.9rem; }
+.site-header nav { display: flex; flex: 1; gap: 1.25rem; font-size: 0.9rem; }
+/* Search sits at the right-hand end of the menu */
+.site-header nav .panel-toggle { margin-left: auto; }
 .site-header nav a { color: var(--muted); text-decoration: none; }
 .site-header nav a:hover { color: var(--accent); }
 /* The section you're in */
