@@ -17,10 +17,15 @@ layout: base.njk
     <h1>{{ title }}</h1>
     <p class="meta" data-pagefind-ignore>Posted on <time datetime="{{ page.date | isoDate }}">{{ page.date | readableDate }}</time>
       {%- if pdfUrl %} · <a href="{{ pdfUrl }}" target="_blank" rel="nofollow noopener" class="pdf-link">PDF version</a>{% endif %}
-      {%- if categories and categories.length %}<span class="meta-cats">in {% for slug in categories %}<a href="/category/{{ slug }}/" rel="category tag">{{ slug | categoryName }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</span>{% endif %}</p>
+</p>
   </header>
 
   {{ content | moreAnchor(wpId) | safe }}
+
+  {#- Categories go at the end of a post, once you've read it (the home page lists them under the date) #}
+  {%- if categories and categories.length %}
+  <p class="meta post-cats" data-pagefind-ignore>Posted in {% for slug in categories %}<a href="/category/{{ slug }}/" rel="category tag">{{ slug | categoryName }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</p>
+  {%- endif %}
 
   {% include "post-nav.njk" %}
 

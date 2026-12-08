@@ -208,6 +208,8 @@ h3 { font-size: 1.15rem; }
 .meta a:hover { color: var(--accent); }
 /* Categories on their own line, under the date */
 .meta-cats { display: block; }
+.post .post-cats { margin: 2rem 0 0; }
+.post .post-cats + .post-nav { margin-top: 0.75rem; }
 .meta .pdf-link { color: var(--accent); }
 
 /* Post list (home, category and tag pages) */
