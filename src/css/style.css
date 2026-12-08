@@ -54,13 +54,14 @@ a { color: var(--accent); text-underline-offset: 0.15em; }
 /* Header & footer */
 .site-header {
   display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 0.75rem 1.5rem;
-  padding: 2.2rem 0 1rem;
+  padding: 2.2rem 0 2rem;
   font-family: var(--sans);
 }
 
-/* Decorative band under the header (src/_includes/accent-band.njk): one continuous line
-   drawing, monochrome, as wide as the text column and cut off at both sides. */
-.accent-band { display: flex; justify-content: flex-start; overflow: hidden; margin: 0 0 2.2rem; color: var(--text); line-height: 0; }
+/* Decorative band between the tagline and the menu (src/_includes/accent-band.njk): one
+   continuous line drawing, monochrome, as wide as the text column and cut off at both sides.
+   It takes a whole row of the header, so the menu wraps onto the row below it. */
+.accent-band { flex-basis: 100%; display: flex; justify-content: flex-start; overflow: hidden; margin: 0; color: var(--text); line-height: 0; }
 .accent-band svg { flex-shrink: 0; display: block; max-width: none; width: 945px; height: 20px; }
 /* Sizes are in the drawing's units, which are scaled down to 0.71 on screen. */
 .b-line { fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }

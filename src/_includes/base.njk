@@ -53,6 +53,7 @@
       <a class="site-title" href="/">{{ site.title | replace("'", "’") }}<span class="arrow" aria-hidden="true">→</span></a>
       <p class="tagline">{{ site.tagline }}</p>
     </div>
+    {% include "accent-band.njk" %}
     {#- Which menu item is "current": posts, the post list and category/tag pages all count as Blog. #}
     {%- set url = page.url or "" %}
     {%- if url == "/about/" %}{% set section = "about" %}
@@ -69,7 +70,6 @@
       </button>
     </nav>
   </header>
-  {% include "accent-band.njk" %}
 
   <main>
     {{ content | safe }}
