@@ -154,19 +154,24 @@ a { color: var(--accent); text-underline-offset: 0.15em; }
 }
 .cat-pick svg { display: block; }
 .cat-pick:hover, .cat-pick[aria-expanded="true"] { color: var(--accent); }
-/* The selected category, as a heading (a category page's own heading): "Category: Evolution ×" */
-.cat-current { display: flex; align-items: center; gap: 0.4rem; min-width: 0; margin: 0; font: 700 1.5rem/1.25 var(--serif); color: var(--text); }
+/* The selected category, as a heading (a category page's own heading): "Category: Evolution" */
+.cat-current { display: flex; align-items: center; min-width: 0; margin: 0; font: 700 1.2rem/1.25 var(--serif); color: var(--text); }
 .cat-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .cat-menu {
   position: absolute; top: calc(100% + 0.35rem); left: 0; z-index: 20; min-width: 15rem;
   list-style: none; margin: 0; padding: 0.35rem 0; font-size: 0.9rem;
   background: var(--bg); border: 1px solid var(--rule); border-radius: 8px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
 }
-.cat-menu a { display: flex; justify-content: space-between; gap: 1.5rem; padding: 0.35rem 0.9rem; color: var(--text); text-decoration: none; }
-.cat-menu a:hover, .cat-menu a:focus-visible { background: color-mix(in srgb, var(--accent) 12%, transparent); color: var(--accent); outline: none; }
+.cat-menu a, .cat-menu button { display: flex; justify-content: space-between; gap: 1.5rem; width: 100%; padding: 0.35rem 0.9rem; color: var(--text); text-decoration: none; }
+.cat-menu :is(a, button):hover, .cat-menu :is(a, button):focus-visible { background: color-mix(in srgb, var(--accent) 12%, transparent); color: var(--accent); outline: none; }
+.cat-menu a[aria-current] { font-weight: 600; }   /* the selected category */
+/* "Clear category", above the list (only when there's one to clear) */
+.cat-clear-item { margin-bottom: 0.35rem; padding-bottom: 0.35rem; border-bottom: 1px solid var(--rule); }
+.filter-bar:not(.has-category) .cat-clear-item { display: none; }
+.cat-menu button { font: inherit; text-align: left; color: var(--muted); background: none; border: 0; cursor: pointer; }
 .cat-menu .count { color: var(--muted); font-variant-numeric: tabular-nums; }
 
-/* A small grey ×: clears the category, or the search */
+/* A small grey ×: clears the search */
 .clear-x {
   display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
   width: 1.3rem; height: 1.3rem; padding: 0 0 0.1rem; border: 0; border-radius: 4px;

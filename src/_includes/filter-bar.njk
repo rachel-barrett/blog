@@ -4,8 +4,8 @@
     menu). On a page with a post list it filters that list in place and highlights the words that
     matched; on other pages Enter takes you to the list with the search applied.
   - This bar under the menu: a round button (⊙, a dot in a circle) that opens a menu of
-    all categories, then the selected category (a category page, or a post opened with
-    ?in=<category>) as a heading with an × to clear it; and on the right, how many posts are showing.
+    all categories (and "Clear category"), then the selected category (a category page, or a
+    post opened with ?in=<category>) as a heading; and on the right, how many posts are showing.
   A category is part of the search: a category page or a post opened with ?in= always has the bar
   on. Turning Search off shows all posts again but remembers the search and the category, which
   come back when it's turned on. They're remembered for the browser tab (sessionStorage), so they
@@ -25,13 +25,13 @@
     {%- set tag = "h1" if catPage else "p" %}
     <{{ tag }} class="cat-current">
       <span class="cat-label">Category: <span class="cat-name">{{ category.name if catPage }}</span></span>
-      <button type="button" class="clear-x cat-clear" aria-label="Clear category">×</button>
     </{{ tag }}>
     <ul id="cat-menu" class="cat-menu" hidden>
+      <li class="cat-clear-item"><button type="button" class="cat-clear">Clear category</button></li>
       {%- for c in categoryList %}
       {%- set n = (collections.posts | byCategory(c.slug)).length %}
       {%- if n %}
-      <li><a href="/category/{{ c.slug }}/" data-category="{{ c.slug }}"><span>{{ c.name }}</span> <span class="count">{{ n }}</span></a></li>
+      <li><a href="/category/{{ c.slug }}/" data-category="{{ c.slug }}"{% if c.slug == catPage %} aria-current="true"{% endif %}><span>{{ c.name }}</span> <span class="count">{{ n }}</span></a></li>
       {%- endif %}
       {%- endfor %}
     </ul>
@@ -199,9 +199,10 @@
       store.set("search-cat", category);
       bar.classList.toggle("has-category", !!category);
       catName.textContent = category ? names[category] : "";
+      for (const a of menu.querySelectorAll("[data-category]")) a.toggleAttribute("aria-current", a.dataset.category === category);
       if (ready) { syncAddress({ push }); applyFilter(); }
     }
-    bar.querySelector(".cat-clear").addEventListener("click", () => { setCategory(null, { push: true }); pick.focus(); });
+    menu.querySelector(".cat-clear").addEventListener("click", () => { setMenu(false); setCategory(null, { push: true }); pick.focus(); });
     // Choosing a category: on a list page, in place; elsewhere, go to its page (which opens the bar)
     function chooseCategory(e, slug) {
       if (!list || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
@@ -224,15 +225,17 @@
       menu.hidden = !open;
       pick.setAttribute("aria-expanded", String(open));
     }
+    // The menu's items, without "Clear category" when there's no category to clear
+    const menuItems = () => [...menu.querySelectorAll("a, button")].filter((el) => el.offsetParent);
     pick.addEventListener("click", () => {
       setMenu(menu.hidden);
-      if (!menu.hidden) menu.querySelector("a").focus();
+      if (!menu.hidden) menuItems()[0].focus();
     });
     document.addEventListener("click", (e) => { if (!menu.hidden && !e.target.closest(".filter-cat")) setMenu(false); });
     menu.addEventListener("keydown", (e) => {                       // arrow keys move through the menu
       if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
       e.preventDefault();
-      const links = [...menu.querySelectorAll("a")];
+      const links = menuItems();
       const i = links.indexOf(document.activeElement) + (e.key === "ArrowDown" ? 1 : -1);
       links[(i + links.length) % links.length].focus();
     });
