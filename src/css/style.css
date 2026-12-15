@@ -144,7 +144,7 @@ a { color: var(--accent); text-underline-offset: 0.15em; }
 }
 .cats-expanded .cat-tags { max-height: none; }
 .cat-tags a {
-  display: block; padding: 0 0.45rem; font-size: 0.8rem; line-height: 1.45rem; white-space: nowrap;
+  display: block; padding: 0 0.45rem; font-size: 0.75rem; line-height: 1.45rem; white-space: nowrap;
   color: var(--text); text-decoration: none; border: 1px solid var(--rule); border-radius: 4px;
 }
 .cat-tags .count { margin-left: 0.15rem; color: var(--muted); font-variant-numeric: tabular-nums; }
