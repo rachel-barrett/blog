@@ -195,7 +195,7 @@ a { color: var(--accent); text-underline-offset: 0.15em; }
   color: var(--text); background: var(--bg); border: 1px solid var(--rule); border-radius: 6px;
   -webkit-appearance: none; appearance: none;
 }
-#search-input::placeholder { color: var(--muted); opacity: 0.8; }
+#search-input::placeholder { color: var(--muted); opacity: 0.8; font-size: 0.8rem; }
 /* In the menu, typing starts at the right, next to the Search button (the × sits after the
    text); on its own line under the menu (narrowest phones), it starts at the left as usual. */
 @media (min-width: 22rem) {
