@@ -192,7 +192,7 @@ a { color: var(--accent); text-underline-offset: 0.15em; }
 #search-input::-webkit-search-cancel-button { display: none; }
 #search-input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 20%, transparent); }
 .search-clear { position: absolute; right: 0.45rem; top: 50%; transform: translateY(-50%); }
-.filter-status { flex-shrink: 0; white-space: nowrap; margin: 0 0 0 auto; font-size: 0.72rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); text-align: right; }
+.filter-status { flex-shrink: 0; white-space: nowrap; margin: 0 0 0 auto; font-size: 0.8rem; color: var(--muted); text-align: right; }
 .filter-status:empty { display: none; }
 /* Narrowest phones, where everything is stacked: the count goes under the category */
 @media (max-width: 21.99rem) {
