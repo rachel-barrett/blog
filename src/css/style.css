@@ -155,10 +155,13 @@ a { color: var(--accent); text-underline-offset: 0.15em; }
   font: 400 0.9rem/1.5 var(--sans); color: var(--muted); cursor: pointer;
 }
 .cat-pick svg { display: block; }
-.cat-pick:hover, .cat-pick[aria-expanded="true"] { color: var(--accent); }
+.cat-pick:hover, .cat-pick[aria-expanded="true"], .has-category .cat-pick { color: var(--accent); }   /* blue while a category is chosen */
 /* The selected category, as a heading (a category page's own heading): "Category: Evolution" */
 .cat-current { display: flex; align-items: center; min-width: 0; margin: 0; font: 700 1.05rem/1.3 var(--serif); color: var(--text); }
-.cat-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cat-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: inherit; text-decoration: none; }
+/* On a post it's a link back to the category's page (on a list page you're already there) */
+.filter-bar:not(.has-list) .cat-label:hover { color: var(--accent); }
+.filter-bar.has-list .cat-label { cursor: default; }
 .cat-menu {
   position: absolute; top: calc(100% + 0.35rem); left: 0; z-index: 20; min-width: 15rem;
   list-style: none; margin: 0; padding: 0.35rem 0; font-size: 0.9rem;
