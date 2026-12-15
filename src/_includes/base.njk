@@ -12,6 +12,16 @@
   <link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="{{ site.url }}/feed/">
   <link rel="sitemap" type="application/xml" href="/sitemap.xml">
   <link rel="stylesheet" href="/css/style.css">
+  {#- Restore the search bar (filter-bar.njk) before the page is drawn, so it doesn't flash. #}
+  <script>
+    try {
+      const s = new URLSearchParams(location.search).get("s");
+      if (s || sessionStorage.getItem("search-open")) {
+        document.documentElement.classList.add("filter-open");
+        if (s || sessionStorage.getItem("search-q")) document.documentElement.classList.add("filter-pending");
+      }
+    } catch {}
+  </script>
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -64,12 +74,14 @@
       <a href="/"{% if section == "blog" %} aria-current="page"{% endif %}>Blog</a>
       <a href="/about/"{% if section == "about" %} aria-current="page"{% endif %}>About</a>
       <a href="/books/"{% if section == "books" %} aria-current="page"{% endif %}>Books</a>
-      <button type="button" class="panel-toggle" aria-controls="panel" aria-expanded="false" aria-label="Search and categories">
+      <button type="button" class="search-toggle" aria-controls="filter-bar" aria-expanded="false" aria-label="Search and categories">
         <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
         <span>Search</span>
       </button>
     </nav>
   </header>
+
+  {% include "filter-bar.njk" %}
 
   <main>
     {{ content | safe }}
@@ -79,7 +91,5 @@
     <p>© {{ collections.posts | copyrightYears }} {{ site.author }} · <a href="/feed/">RSS</a> · <a href="{{ site.repo }}">Source &amp; publication history</a></p>
   </footer>
   </div>
-
-  {% include "panel.njk" %}
 </body>
 </html>

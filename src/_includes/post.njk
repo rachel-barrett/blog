@@ -80,10 +80,13 @@ layout: base.njk
       }
     }
 
-    context.querySelector(".ctx-clear").addEventListener("click", () => {
+    // "Show all posts", or the × by the category in the search bar (filter-bar.njk)
+    function leaveCategory() {
       history.replaceState(null, "", location.pathname + location.hash);
       show(null);
-    });
+    }
+    context.querySelector(".ctx-clear").addEventListener("click", leaveCategory);
+    document.addEventListener("category-clear", leaveCategory);
 
     show(new URLSearchParams(location.search).get("in"));
   })();

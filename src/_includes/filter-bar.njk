@@ -1,0 +1,232 @@
+{#-
+  Search & category bar, shown under the menu when the Search button is on.
+  - Left: the selected category (a category page, or a post opened with ?in=<category>) with an ×
+    to clear it; with no category, a button that opens a menu of all categories.
+  - Right: the search box. On a page with a post list it filters that list in place and highlights
+    the words that matched; on other pages Enter takes you to the list with the search applied.
+  On a category page the category title always shows here, as the page heading; the rest of the
+  bar only shows while Search is on. Whether it's on, and the search, are remembered for the
+  browser tab (sessionStorage), so they survive following a link. The head script in base.njk sets
+  the classes on <html> before the page is drawn, so a restored bar doesn't flash.
+  Also opens with the "/" key, and for old WordPress search links (/?s=term).
+#}
+{%- set catPage = category.slug if (category and category.slug) else "" %}
+<div id="filter-bar" class="filter-bar{% if catPage %} cat-page has-category{% endif %}" data-category-page="{{ catPage }}">
+  <div class="filter-cat">
+    {%- set tag = "h1" if catPage else "p" %}
+    <{{ tag }} class="cat-current">
+      <span>Category: <span class="cat-name">{{ category.name if catPage }}</span></span>
+      <button type="button" class="clear-x cat-clear" aria-label="Clear category">×</button>
+    </{{ tag }}>
+    <button type="button" class="cat-pick" aria-expanded="false" aria-controls="cat-menu">
+      Categories
+      <svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <ul id="cat-menu" class="cat-menu" hidden>
+      {%- for c in categoryList %}
+      {%- set n = (collections.posts | byCategory(c.slug)).length %}
+      {%- if n %}
+      <li><a href="/category/{{ c.slug }}/" data-category="{{ c.slug }}"><span>{{ c.name }}</span> <span class="count">{{ n }}</span></a></li>
+      {%- endif %}
+      {%- endfor %}
+    </ul>
+  </div>
+
+  {# Pagefind builds a search index at build time, so no server is needed. This is our own
+     search box, using Pagefind's search API (pagefind.js). #}
+  <form class="search-box" role="search">
+    <svg class="search-icon" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <input type="search" id="search-input" placeholder="Search posts" aria-label="Search posts" autocomplete="off" spellcheck="false">
+    <button type="button" class="clear-x search-clear" aria-label="Clear search" hidden>×</button>
+  </form>
+  <p class="filter-status" aria-live="polite"></p>
+</div>
+
+<script>
+  (() => {
+    const root = document.documentElement;
+    const bar = document.getElementById("filter-bar");
+    const toggle = document.querySelector(".search-toggle");
+    const form = bar.querySelector(".search-box");
+    const input = document.getElementById("search-input");
+    const clearQ = bar.querySelector(".search-clear");
+    const status = bar.querySelector(".filter-status");
+    const catName = bar.querySelector(".cat-name");
+    const pick = bar.querySelector(".cat-pick");
+    const menu = document.getElementById("cat-menu");
+    let list, items = [], ready = false;                // the post list comes after this script
+    const catPage = bar.dataset.categoryPage;
+    const names = Object.fromEntries([...menu.querySelectorAll("[data-category]")]
+      .map((a) => [a.dataset.category, a.firstElementChild.textContent]));
+    let category = catPage || null;
+    let pagefind, latest = 0, timer;
+
+    const store = {
+      get: (k) => { try { return sessionStorage.getItem(k) || ""; } catch { return ""; } },
+      set: (k, v) => { try { v ? sessionStorage.setItem(k, v) : sessionStorage.removeItem(k); } catch {} },
+    };
+    const isOpen = () => root.classList.contains("filter-open");
+    const done = () => root.classList.remove("filter-pending");
+    setTimeout(done, 2500);   // never leave the list hidden if search is slow or fails
+
+    // ---- Highlighting ----------------------------------------------------------------------
+    // Pagefind stems words ("evolve" finds "evolution"), so ask it which words it matched in each
+    // post (its `locations`, word positions in its text of the post) and highlight those.
+    const norm = (w) => (w || "").toLowerCase().replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, "");
+    const WORD = /[\p{L}\p{N}][\p{L}\p{N}'’-]*/gu;
+    function matchedWords(d, q) {
+      const text = d.content.split(/[\r\n\s]+/g);
+      const words = new Set(q.split(/\s+/).map(norm).filter(Boolean));
+      for (const i of d.locations) for (const w of [text[i], ...(text[i] || "").split(/[-'’]/)]) if (norm(w)) words.add(norm(w));
+      return words;
+    }
+    function highlight(el, words) {
+      const isHit = (t) => words.has(norm(t)) || t.split(/[-'’]/).some((p) => words.has(norm(p)));
+      const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, {
+        acceptNode: (n) => n.parentElement.closest("math, svg, script, style, mark") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT,
+      });
+      const nodes = [];
+      while (walker.nextNode()) nodes.push(walker.currentNode);
+      let count = 0;
+      for (const node of nodes) {
+        const frag = document.createDocumentFragment();
+        let last = 0;
+        for (const m of node.data.matchAll(WORD)) {
+          if (!isHit(m[0])) continue;
+          const mark = document.createElement("mark");
+          mark.className = "hit"; mark.textContent = m[0];
+          frag.append(node.data.slice(last, m.index), mark);
+          last = m.index + m[0].length; count++;
+        }
+        if (last) { frag.append(node.data.slice(last)); node.replaceWith(frag); }
+      }
+      return count;
+    }
+    function unhighlight(item) {
+      for (const m of item.querySelectorAll("mark.hit")) m.replaceWith(m.textContent);
+      item.querySelector(".search-excerpt")?.remove();
+      item.normalize();
+    }
+
+    // ---- Filtering the list in place -------------------------------------------------------
+    function showAll() {
+      for (const item of items) { unhighlight(item); item.hidden = false; }
+      status.textContent = "";
+    }
+    async function applyFilter() {
+      const id = ++latest;
+      const q = isOpen() ? input.value.trim() : "";
+      clearQ.hidden = !input.value;
+      if (!list) {
+        status.textContent = q ? `Press Enter to search ${category ? names[category] : "all posts"}` : "";
+        return done();
+      }
+      if (!q) { showAll(); return done(); }
+      try {
+        pagefind ??= await import("/pagefind/pagefind.js");
+        const search = await pagefind.search(q);
+        const results = await Promise.all(search.results.map((r) => r.data()));
+        if (id !== latest) return;                       // a newer search has started
+        const byPath = new Map(results.map((d) => [new URL(d.url, location.href).pathname, d]));
+        let shown = 0;
+        for (const item of items) {
+          const d = byPath.get(item.dataset.url);
+          unhighlight(item);
+          item.hidden = !d;
+          if (!d) continue;
+          shown++;
+          const words = matchedWords(d, q);
+          highlight(item.querySelector("h2"), words);
+          // If the matches are further into the post than the teaser, show where they are
+          const teaser = item.querySelector(".teaser");
+          if (!highlight(teaser, words)) {
+            const p = document.createElement("p");
+            p.className = "search-excerpt"; p.innerHTML = `…${d.excerpt.replaceAll("↩", "")}…`;   // Pagefind's excerpt, with <mark> around matches
+            teaser.before(p);
+          }
+        }
+        status.textContent = shown ? `${shown} post${shown === 1 ? " matches" : "s match"}` : `No posts match “${q}”`;
+      } catch {
+        if (id === latest) { showAll(); status.textContent = "Search isn’t available right now."; }
+      }
+      if (id === latest) done();
+    }
+
+    input.addEventListener("input", () => {
+      store.set("search-q", input.value);
+      clearTimeout(timer); timer = setTimeout(applyFilter, 120);
+    });
+    clearQ.addEventListener("click", () => { input.value = ""; store.set("search-q", ""); applyFilter(); input.focus(); });
+    // There's no list to filter on this page: Enter goes to one (the search is remembered)
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!list && input.value.trim()) location.href = category ? `/category/${category}/` : "/";
+    });
+
+    // ---- Category --------------------------------------------------------------------------
+    function setCategory(slug) {
+      category = slug && names[slug] ? slug : null;
+      bar.classList.toggle("has-category", !!category);
+      catName.textContent = category ? names[category] : "";
+      if (ready && !list) applyFilter();                 // the "Press Enter" hint names the category
+    }
+    // Following a post with ?in=<category>; post.njk announces when it leaves the category
+    document.addEventListener("category-context", (e) => setCategory(e.detail));
+    bar.querySelector(".cat-clear").addEventListener("click", () => {
+      if (catPage) location.href = "/";                  // a category page only lists that category
+      else document.dispatchEvent(new CustomEvent("category-clear"));
+      pick.focus();
+    });
+
+    function setMenu(open) {
+      menu.hidden = !open;
+      pick.setAttribute("aria-expanded", String(open));
+    }
+    pick.addEventListener("click", () => {
+      setMenu(menu.hidden);
+      if (!menu.hidden) menu.querySelector("a").focus();
+    });
+    document.addEventListener("click", (e) => { if (!menu.hidden && !e.target.closest(".filter-cat")) setMenu(false); });
+    menu.addEventListener("keydown", (e) => {                       // arrow keys move through the menu
+      if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+      e.preventDefault();
+      const links = [...menu.querySelectorAll("a")];
+      const i = links.indexOf(document.activeElement) + (e.key === "ArrowDown" ? 1 : -1);
+      links[(i + links.length) % links.length].focus();
+    });
+
+    // ---- Showing and hiding the bar --------------------------------------------------------
+    function setOpen(open, { focus = true } = {}) {
+      root.classList.toggle("filter-open", open);
+      toggle.setAttribute("aria-expanded", String(open));
+      store.set("search-open", open ? "1" : "");
+      if (!open) setMenu(false);
+      applyFilter();
+      if (open && focus) input.focus({ preventScroll: true });
+      else if (!open && bar.contains(document.activeElement)) toggle.focus();
+    }
+    toggle.addEventListener("click", () => setOpen(!isOpen()));
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        if (!menu.hidden) { setMenu(false); pick.focus(); }
+        else if (isOpen() && bar.contains(e.target)) setOpen(false);
+      }
+      const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable;
+      if (e.key === "/" && !typing && !e.metaKey && !e.ctrlKey) { e.preventDefault(); isOpen() ? input.focus() : setOpen(true); }
+    });
+
+    setCategory(category || new URLSearchParams(location.search).get("in"));
+    document.addEventListener("DOMContentLoaded", () => {
+      list = document.querySelector(".post-list");
+      items = list ? [...list.querySelectorAll(".post-summary")] : [];
+      ready = true;
+      // Old WordPress search links looked like /?s=term
+      const s = new URLSearchParams(location.search).get("s");
+      if (s) store.set("search-q", s);
+      input.value = store.get("search-q");
+      if (s) setOpen(true);
+      else if (isOpen()) setOpen(true, { focus: false });  // restored (the head script in base.njk set the class)
+      else done();
+    });
+  })();
+</script>

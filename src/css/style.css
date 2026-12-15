@@ -13,12 +13,6 @@
      line (checked on real posts). Because it's in ch, it stays right at any font size. */
   --measure: 54ch;
   --page: calc(var(--measure) + 2.5rem);   /* text column + side padding */
-  /* The page's width in rem, for sizing the panel beside it (--page is in ch, which only means
-     the right thing inside the page itself). 54ch of Iowan ≈ 30.1rem at any base size, + 2.5rem padding. */
-  --page-rem: 32.6rem;
-  /* Search & categories panel: 20rem when there's room, narrowing smoothly to 16rem with the
-     window, so its width never jumps (including when it switches to an overlay). */
-  --panel: clamp(16rem, calc(100vw - var(--page-rem) - 1.5rem), 20rem);
   --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
   --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
@@ -85,7 +79,7 @@ a { color: var(--accent); text-underline-offset: 0.15em; }
 }
 .site-header nav { display: flex; flex: 1; gap: 1.25rem; font-size: 0.9rem; }
 /* Search sits at the right-hand end of the menu */
-.site-header nav .panel-toggle { margin-left: auto; }
+.site-header nav .search-toggle { margin-left: auto; }
 .site-header nav a { color: var(--muted); text-decoration: none; }
 .site-header nav a:hover { color: var(--accent); }
 /* The section you're in */
@@ -100,97 +94,76 @@ a { color: var(--accent); text-underline-offset: 0.15em; }
 .site-footer p { margin: 0; }
 
 /* A single centred column, like a LaTeX page. */
-.site { max-width: var(--page); margin: 0 auto; padding: 0 1.25rem; transition: transform 0.25s ease; }
+.site { max-width: var(--page); margin: 0 auto; padding: 0 1.25rem; }
 
-/* Header button that opens the panel */
+/* Header button that shows the search bar; blue while it's on */
 .site-header nav { align-items: center; }
-.panel-toggle {
+.search-toggle {
   display: inline-flex; align-items: center; gap: 0.35rem; padding: 0; border: 0; background: none; cursor: pointer;
   font: inherit; color: var(--muted);
 }
-.panel-toggle:hover, .panel-toggle[aria-expanded="true"] { color: var(--accent); }
-
-/* Search & categories panel */
-.panel {
-  position: fixed; top: 0; right: 0; z-index: 20;
-  width: min(var(--panel), 88vw); height: 100vh; height: 100dvh; overflow-y: auto;
-  padding: 1.25rem 1.5rem 2rem; background: var(--bg); border-left: 1px solid var(--rule);
-  font-family: var(--sans); font-size: 0.9rem;
-  transform: translateX(100%); visibility: hidden;
-  transition: transform 0.25s ease, visibility 0s linear 0.25s;
-}
-.panel-open .panel { transform: none; visibility: visible; transition: transform 0.25s ease; }
-.panel-head { display: flex; justify-content: flex-end; margin: -0.25rem -0.5rem 0.25rem 0; }
-.panel-close { border: 0; background: none; font-size: 1.6rem; line-height: 1; color: var(--muted); cursor: pointer; padding: 0 0.25rem; }
-.panel-close:hover { color: var(--accent); }
-.panel-backdrop { display: none; }
-
-/* Room beside the text (from 47rem, about 750px; media queries count rem as 16px): the panel sits
-   alongside the page, which shifts left just enough. Below about 870px the panel narrows smoothly
-   with the window (16–20rem), and at 47rem the page meets the left edge exactly, the same position
-   as in overlay mode below, so nothing jumps when the layout switches. */
-@media (min-width: 47rem) {
-  .panel-open .site {
-    transform: translateX(calc(-1 * max(0px, var(--panel) + 1.5rem - (100vw - var(--page)) / 2)));
-  }
-}
-/* Not enough room: the panel opens in front of the page. */
-@media (max-width: 46.99rem) {
-  .panel { box-shadow: -8px 0 24px rgba(0, 0, 0, 0.12); }
-  .panel-backdrop { display: block; position: fixed; inset: 0; z-index: 10; background: rgba(0, 0, 0, 0.3);
-    opacity: 0; pointer-events: none; transition: opacity 0.25s ease; }
-  .panel-open .panel-backdrop { opacity: 1; pointer-events: auto; }
-  .panel-open { overflow: hidden; }
-  /* …and the page slides fully to the left edge, continuing on from the side-by-side shift */
-  .panel-open .site { transform: translateX(calc(-1 * max(0px, (100vw - var(--page)) / 2))); }
-}
+.search-toggle:hover, .filter-open .search-toggle { color: var(--accent); }
 @media (max-width: 30rem) {
-  .panel-toggle span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .search-toggle span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
 
-.widget { margin-bottom: 2rem; }
-.widget-title { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin: 0 0 0.6rem; }
-.widget ul { list-style: none; margin: 0; padding: 0; }
-.widget li { margin: 0.3rem 0; }
-.widget ul.bulleted { list-style: disc; padding-left: 1.1rem; }
-.widget ul.bulleted li { margin: 0.1rem 0; line-height: 1.45; }
-.widget ul.bulleted li::marker { color: var(--muted); }
-.widget a { text-decoration: none; }
-.widget a:hover { text-decoration: underline; }
-.widget .count { color: var(--muted); font-size: 0.8rem; }
-/* The selected category (its page, or the one being browsed with ?in=) */
-.widget a[aria-current] { color: var(--text); font-weight: 600; }
-.widget li:has(> a[aria-current])::marker { color: var(--accent); }
+/* Search bar (filter-bar.njk): category on the left, search box on the right, under the button.
+   Shown while Search is on; on a category page the category title always shows, as its heading. */
+.filter-bar { display: none; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.25rem; margin: 1.15rem 0 0; font-family: var(--sans); }
+.filter-open .filter-bar, .filter-bar.cat-page { display: flex; }
+.filter-bar:not(.has-category) .cat-current,
+.filter-bar.has-category .cat-pick,
+html:not(.filter-open) .filter-bar :is(.cat-clear, .cat-pick, .search-box, .filter-status) { display: none; }
+/* The bar takes over from the "Browsing …" line above a post */
+.filter-open .post-nav-context { display: none; }
+/* Until a restored search has been applied, so the unfiltered list doesn't flash */
+.filter-pending .post-list { visibility: hidden; }
 
-/* Search (our own UI on Pagefind's search API; see panel.njk) */
-.search-box { position: relative; margin: 0; }
+.filter-cat { position: relative; }
+/* The selected category, as on a category page's heading */
+.cat-current { display: flex; align-items: center; gap: 0.55rem; margin: 0; font: 700 1.5rem/1.25 var(--serif); }
+.cat-pick {
+  display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.45rem 0.75rem; cursor: pointer;
+  font: inherit; font-size: 0.9rem; color: var(--text); background: var(--bg); border: 1px solid var(--rule); border-radius: 6px;
+}
+.cat-pick:hover, .cat-pick[aria-expanded="true"] { border-color: var(--accent); color: var(--accent); }
+.cat-pick svg { color: var(--muted); }
+.cat-menu {
+  position: absolute; top: calc(100% + 0.35rem); left: 0; z-index: 20; min-width: 15rem;
+  list-style: none; margin: 0; padding: 0.35rem 0; font-size: 0.9rem;
+  background: var(--bg); border: 1px solid var(--rule); border-radius: 8px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+.cat-menu a { display: flex; justify-content: space-between; gap: 1.5rem; padding: 0.35rem 0.9rem; color: var(--text); text-decoration: none; }
+.cat-menu a:hover, .cat-menu a:focus-visible { background: color-mix(in srgb, var(--accent) 12%, transparent); color: var(--accent); outline: none; }
+.cat-menu .count { color: var(--muted); font-variant-numeric: tabular-nums; }
+
+/* A small grey ×: clears the category, or the search */
+.clear-x {
+  flex-shrink: 0; width: 1.3rem; height: 1.3rem; padding: 0; border: 0; border-radius: 50%;
+  font: 600 0.9rem/1 var(--sans); color: var(--bg); background: var(--muted); opacity: 0.6; cursor: pointer;
+}
+.clear-x:hover { opacity: 1; }
+
+/* Search box (our own UI on Pagefind's search API) */
+.search-box { position: relative; margin: 0 0 0 auto; flex: 1 1 9rem; max-width: 16rem; }
 .search-icon { position: absolute; left: 0.65rem; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
 #search-input {
-  width: 100%; padding: 0.5rem 2rem 0.5rem 2.1rem; font: inherit; font-size: 0.9rem;
+  width: 100%; padding: 0.45rem 2rem 0.45rem 2.1rem; font: inherit; font-size: 0.9rem;
   color: var(--text); background: var(--bg); border: 1px solid var(--rule); border-radius: 6px;
   -webkit-appearance: none; appearance: none;
 }
 #search-input::placeholder { color: var(--muted); opacity: 0.8; }
 #search-input::-webkit-search-cancel-button { display: none; }
 #search-input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 20%, transparent); }
-.search-clear {
-  position: absolute; right: 0.45rem; top: 50%; transform: translateY(-50%);
-  width: 1.3rem; height: 1.3rem; padding: 0; border: 0; border-radius: 50%;
-  font: 600 0.9rem/1 var(--sans); color: var(--bg); background: var(--muted); opacity: 0.6; cursor: pointer;
-}
-.search-clear:hover { opacity: 1; }
-.search-status { margin: 0.75rem 0 0.25rem; font-size: 0.72rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
-.search-status:empty { display: none; }
-.search-results { list-style: none; margin: 0; padding: 0; }
-.search-results li { padding: 0.6rem 0; border-bottom: 1px solid var(--rule); }
-.search-results li:last-child { border-bottom: 0; }
-.search-title { display: block; font: 600 0.95rem/1.3 var(--serif); color: var(--text); text-decoration: none; }
-.search-title:hover { color: var(--accent); }
-.search-title[aria-current] { color: var(--accent); }   /* the post you're currently reading */
-.panel-restoring .panel, .panel-restoring .site,
-.resizing .panel, .resizing .site, .resizing .panel-backdrop { transition: none !important; }
-.search-excerpt { margin: 0.25rem 0 0; font-size: 0.78rem; line-height: 1.45; color: var(--muted); }
-.search-excerpt mark { background: none; color: var(--text); font-weight: 600; }
+.search-clear { position: absolute; right: 0.45rem; top: 50%; transform: translateY(-50%); }
+@media (max-width: 30rem) { .search-box { flex-basis: 100%; max-width: none; } }
+.filter-status { flex-basis: 100%; margin: -0.1rem 0 0; font-size: 0.72rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); text-align: right; }
+.filter-status:empty { display: none; }
+
+/* Words that matched the search, in the post list */
+mark.hit, .search-excerpt mark { color: inherit; background: color-mix(in srgb, var(--accent) 22%, transparent); border-radius: 2px; padding: 0 0.05em; }
+.search-excerpt { margin: 0 0 0.5rem; font-family: var(--sans); font-size: 0.8rem; line-height: 1.45; color: var(--muted); }
+.search-excerpt mark { color: var(--text); }
 
 /* Typography */
 h1, h2, h3, h4 { line-height: 1.25; margin: 2em 0 0.6em; }
@@ -213,10 +186,11 @@ h3 { font-size: 1.15rem; }
 .meta .pdf-link { color: var(--accent); }
 
 /* Post list (home, category and tag pages) */
-/* On the home page the list sits right under the header band: give it extra room there. */
+/* The list sits right under the header band (or the search bar): give it extra room there. */
 main > .post-list:first-child { margin-top: 1.15rem; }
 .post-summary { margin-bottom: 1.1rem; padding-bottom: 0.6rem; border-bottom: 1px solid var(--rule); }
-.post-summary:last-child { border-bottom: 0; }
+.post-summary[hidden] { display: none; }
+.post-summary:nth-last-child(1 of :not([hidden])) { border-bottom: 0; }
 .post-summary h2 { margin: 0 0 0.2rem; font-size: 1.45rem; }
 .post-summary h2 a { color: var(--text); text-decoration: none; }
 .post-summary h2 a:hover { color: var(--accent); }

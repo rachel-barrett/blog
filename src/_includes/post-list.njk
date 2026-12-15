@@ -1,7 +1,7 @@
 {#- List of posts with their teaser (the part before <!--more-->), like the WordPress home page. Expects `postList`. #}
 <div class="post-list">
   {%- for post in postList %}
-  <article class="post-summary">
+  <article class="post-summary" data-url="{{ post.url }}">
     <h2><a href="{{ post.url }}{{ linkSuffix }}">{{ post.data.title }}</a></h2>
     <p class="meta">Posted on <time datetime="{{ post.date | isoDate }}">{{ post.date | readableDate }}</time>
 
