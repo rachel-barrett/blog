@@ -65,12 +65,22 @@ jobs:
           for f in timestamps/*.ots; do ots upgrade "$f" || true; done
           rm -f timestamps/*.bak
 
-      - name: Commit any new proofs
+      - name: Check whether any proofs are new or upgraded
+        id: proofs
+        run: |
+          if [ -n "$(git status --porcelain timestamps)" ]; then
+            git status --short timestamps
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "No new or upgraded proofs; nothing to commit."
+          fi
+
+      - name: Commit new proofs
+        if: steps.proofs.outputs.changed == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add timestamps
-          git diff --cached --quiet && exit 0
           git commit -m "Update OpenTimestamps proofs"
           git pull --rebase
           git push
