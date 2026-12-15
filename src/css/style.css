@@ -139,13 +139,15 @@ a { color: var(--accent); text-underline-offset: 0.15em; }
 .filter-inner { min-height: 0; overflow: hidden; }
 .filter-settled .filter-inner { overflow: visible; }
 @media (prefers-reduced-motion: reduce) { .filter-bar, .filter-open .filter-bar, .search-box, .filter-open .search-box { transition: none; } }
-.filter-inner { display: flex; align-items: center; gap: 1rem; min-width: 0; }   /* a long category name is cut short (…) */
+/* "Showing N posts" goes onto its own line when it doesn't fit beside the category (the category
+   is only cut short (…) if it's too long for a line by itself) */
+.filter-inner { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 1rem; min-width: 0; }
 .filter-bar:not(.has-category) .cat-current,
 .filter-bar.has-category .cat-pick-label { display: none; }
 /* Until a restored search has been applied, so the unfiltered list doesn't flash */
 .filter-pending .post-list { visibility: hidden; }
 
-.filter-cat { position: relative; display: flex; align-items: center; gap: 0.5rem; min-width: 0; }
+.filter-cat { position: relative; display: flex; align-items: center; gap: 0.5rem; min-width: 0; max-width: 100%; }
 /* The round button that opens the category menu (⊙: a dot in a circle), labelled
    "Categories" when none is chosen */
 .cat-pick {
@@ -200,7 +202,6 @@ a { color: var(--accent); text-underline-offset: 0.15em; }
 .filter-status:empty { display: none; }
 /* Narrowest phones, where everything is stacked: the count goes under the category */
 @media (max-width: 21.99rem) {
-  .filter-inner { flex-wrap: wrap; row-gap: 0.4rem; }
   .filter-status { flex-basis: 100%; margin: 0; text-align: left; }
 }
 
