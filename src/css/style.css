@@ -103,6 +103,10 @@ a { color: var(--accent); text-underline-offset: 0.15em; }
   font: inherit; color: var(--muted);
 }
 .search-toggle:hover, .filter-open .search-toggle { color: var(--accent); }
+/* Points down to open the drawer, and turns to point up while it's open */
+.search-chevron { margin-left: -0.1rem; transition: transform 0.25s ease; }
+.filter-open .search-chevron { transform: rotate(180deg); }
+@media (prefers-reduced-motion: reduce) { .search-chevron { transition: none; } }
 @media (max-width: 30rem) {
   .search-toggle span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
