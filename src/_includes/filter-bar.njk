@@ -1,7 +1,7 @@
 {#-
   Search & category bar, shown under the menu when the Search button is on.
-  - Left: the selected category (a category page, or a post opened with ?in=<category>) with an ×
-    to clear it; with no category, a button that opens a menu of all categories.
+  - Left: the selected category (a category page, or a post opened with ?in=<category>), in a box
+    with an × to clear it; with no category, a button that opens a menu of all categories.
   - Right: the search box. On a page with a post list it filters that list in place and highlights
     the words that matched; on other pages Enter takes you to the list with the search applied.
   On a category page the category title always shows here, as the page heading; the rest of the
@@ -12,10 +12,11 @@
 #}
 {%- set catPage = category.slug if (category and category.slug) else "" %}
 <div id="filter-bar" class="filter-bar{% if catPage %} cat-page has-category{% endif %}" data-category-page="{{ catPage }}">
+  <div class="filter-row">
   <div class="filter-cat">
     {%- set tag = "h1" if catPage else "p" %}
     <{{ tag }} class="cat-current">
-      <span>Category: <span class="cat-name">{{ category.name if catPage }}</span></span>
+      <span class="visually-hidden">Category: </span><span class="cat-name">{{ category.name if catPage }}</span>
       <button type="button" class="clear-x cat-clear" aria-label="Clear category">×</button>
     </{{ tag }}>
     <button type="button" class="cat-pick" aria-expanded="false" aria-controls="cat-menu">
@@ -39,6 +40,7 @@
     <input type="search" id="search-input" placeholder="Search posts" aria-label="Search posts" autocomplete="off" spellcheck="false">
     <button type="button" class="clear-x search-clear" aria-label="Clear search" hidden>×</button>
   </form>
+  </div>
   <p class="filter-status" aria-live="polite"></p>
 </div>
 

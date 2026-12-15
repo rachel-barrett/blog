@@ -109,8 +109,10 @@ a { color: var(--accent); text-underline-offset: 0.15em; }
 
 /* Search bar (filter-bar.njk): category on the left, search box on the right, under the button.
    Shown while Search is on; on a category page the category title always shows, as its heading. */
-.filter-bar { display: none; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.25rem; margin: 1.15rem 0 0; font-family: var(--sans); }
-.filter-open .filter-bar, .filter-bar.cat-page { display: flex; }
+.filter-bar { display: none; margin: 1.15rem 0 0; font-family: var(--sans); }
+.filter-open .filter-bar, .filter-bar.cat-page { display: block; }
+/* Category and search always share one line: a long category name is cut short (…) instead */
+.filter-row { display: flex; align-items: center; gap: 1rem; }
 .filter-bar:not(.has-category) .cat-current,
 .filter-bar.has-category .cat-pick,
 html:not(.filter-open) .filter-bar :is(.cat-clear, .cat-pick, .search-box, .filter-status) { display: none; }
@@ -119,13 +121,17 @@ html:not(.filter-open) .filter-bar :is(.cat-clear, .cat-pick, .search-box, .filt
 /* Until a restored search has been applied, so the unfiltered list doesn't flash */
 .filter-pending .post-list { visibility: hidden; }
 
-.filter-cat { position: relative; }
-/* The selected category, as on a category page's heading */
-.cat-current { display: flex; align-items: center; gap: 0.55rem; margin: 0; font: 700 1.5rem/1.25 var(--serif); }
-.cat-pick {
-  display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.45rem 0.75rem; cursor: pointer;
-  font: inherit; font-size: 0.9rem; color: var(--text); background: var(--bg); border: 1px solid var(--rule); border-radius: 6px;
+.filter-cat { position: relative; display: flex; min-width: 0; }
+/* The selected category (a category page's heading), and the button to pick one: boxes the
+   same height as the search box */
+.cat-current, .cat-pick {
+  display: inline-flex; align-items: center; gap: 0.45rem; min-width: 0; margin: 0; padding: 0.45rem 0.75rem;
+  font: 600 0.9rem/1.5 var(--sans); color: var(--text); background: var(--bg); border: 1px solid var(--rule); border-radius: 6px;
 }
+.filter-open .cat-current { padding-right: 0.45rem; }   /* room for the × */
+.cat-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cat-current .clear-x { width: 1.1rem; height: 1.1rem; font-size: 0.8rem; }
+.cat-pick { font-weight: 400; cursor: pointer; }
 .cat-pick:hover, .cat-pick[aria-expanded="true"] { border-color: var(--accent); color: var(--accent); }
 .cat-pick svg { color: var(--muted); }
 .cat-menu {
@@ -145,7 +151,7 @@ html:not(.filter-open) .filter-bar :is(.cat-clear, .cat-pick, .search-box, .filt
 .clear-x:hover { opacity: 1; }
 
 /* Search box (our own UI on Pagefind's search API) */
-.search-box { position: relative; margin: 0 0 0 auto; flex: 1 1 9rem; max-width: 16rem; }
+.search-box { position: relative; margin: 0 0 0 auto; flex: 0 1 12rem; min-width: 7.5rem; }
 .search-icon { position: absolute; left: 0.65rem; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
 #search-input {
   width: 100%; padding: 0.45rem 2rem 0.45rem 2.1rem; font: inherit; font-size: 0.9rem;
@@ -156,8 +162,7 @@ html:not(.filter-open) .filter-bar :is(.cat-clear, .cat-pick, .search-box, .filt
 #search-input::-webkit-search-cancel-button { display: none; }
 #search-input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 20%, transparent); }
 .search-clear { position: absolute; right: 0.45rem; top: 50%; transform: translateY(-50%); }
-@media (max-width: 30rem) { .search-box { flex-basis: 100%; max-width: none; } }
-.filter-status { flex-basis: 100%; margin: -0.1rem 0 0; font-size: 0.72rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); text-align: right; }
+.filter-status { margin: 0.5rem 0 0; font-size: 0.72rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); text-align: right; }
 .filter-status:empty { display: none; }
 
 /* Words that matched the search, in the post list */
