@@ -156,7 +156,11 @@ a { color: var(--accent); text-underline-offset: 0.15em; }
 /* Under the tags: "See more" on the left, how many posts are showing on the right */
 .cat-foot { display: flex; align-items: baseline; gap: 1rem; }
 .cat-more, .filter-status { margin: 0.5rem 0 0; font-size: 0.8rem; }
-.cat-more { padding: 0; border: 0; background: none; font-family: inherit; color: var(--muted); cursor: pointer; }
+.cat-more { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0; border: 0; background: none; font-family: inherit; color: var(--muted); cursor: pointer; }
+/* Its chevron points down for "See more" and turns to point up for "See less" */
+.cat-more svg { transition: transform 0.2s ease; }
+.cat-more[aria-expanded="true"] svg { transform: rotate(180deg); }
+@media (prefers-reduced-motion: reduce) { .cat-more svg { transition: none; } }
 .cat-more:hover { color: var(--accent); }
 .cat-more[hidden] { display: none; }
 

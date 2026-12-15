@@ -34,7 +34,10 @@
     </ul>
   </nav>
   <div class="cat-foot">
-    <button type="button" class="cat-more" aria-expanded="false" hidden>See more</button>
+    <button type="button" class="cat-more" aria-expanded="false" hidden>
+      <span>See more</span>
+      <svg viewBox="0 0 12 12" width="9" height="9" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
     <p class="filter-status" aria-live="polite"></p>
   </div>
 </div>
@@ -224,7 +227,7 @@
       if (overflows && selected && selected.offsetTop >= tags.clientHeight) expanded = true;
       bar.classList.toggle("cats-expanded", overflows && expanded);
       more.hidden = !overflows;
-      more.textContent = expanded ? "See less" : "See more";
+      more.firstElementChild.textContent = expanded ? "See less" : "See more";
       more.setAttribute("aria-expanded", String(expanded));
     }
     more.addEventListener("click", () => { expanded = !expanded; checkMore(); });
