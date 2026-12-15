@@ -128,7 +128,7 @@ a { color: var(--accent); text-underline-offset: 0.15em; }
 }
 .cat-current { padding-right: 0.45rem; }   /* room for the × */
 .cat-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.cat-current .clear-x { width: 1.1rem; height: 1.1rem; font-size: 0.8rem; }
+.cat-current .clear-x { width: 1.1rem; height: 1.1rem; font-size: 1.15rem; }
 .cat-pick { font-weight: 400; cursor: pointer; }
 .cat-pick:hover, .cat-pick[aria-expanded="true"] { border-color: var(--accent); color: var(--accent); }
 .cat-pick svg { color: var(--muted); }
@@ -143,10 +143,11 @@ a { color: var(--accent); text-underline-offset: 0.15em; }
 
 /* A small grey ×: clears the category, or the search */
 .clear-x {
-  flex-shrink: 0; width: 1.3rem; height: 1.3rem; padding: 0; border: 0; border-radius: 50%;
-  font: 600 0.9rem/1 var(--sans); color: var(--bg); background: var(--muted); opacity: 0.6; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  width: 1.3rem; height: 1.3rem; padding: 0 0 0.1rem; border: 0; border-radius: 4px;
+  font: 400 1.25rem/1 var(--sans); color: var(--muted); background: none; cursor: pointer;
 }
-.clear-x:hover { opacity: 1; }
+.clear-x:hover { color: var(--text); }
 
 /* Search box (our own UI on Pagefind's search API) */
 .search-box { position: relative; margin: 0 0 0 auto; flex: 0 1 12rem; min-width: 7.5rem; }
