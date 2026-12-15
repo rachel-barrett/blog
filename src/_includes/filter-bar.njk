@@ -164,9 +164,9 @@
         status.textContent = q ? `Press Enter to search ${cat ? names[cat] : "all posts"}` : "";
         return done();
       }
-      // How many posts are showing (in the category, and matching the search if it's on)
+      // How many posts are showing: only when they're narrowed down, by a category or a search
       const count = (n) => n ? `Showing ${n} post${n === 1 ? "" : "s"}` : "No posts found";
-      if (!q) { status.textContent = count(showPosts(cat, null)); return done(); }
+      if (!q) { const n = showPosts(cat, null); status.textContent = cat ? count(n) : ""; return done(); }
       try {
         pagefind ??= await import("/pagefind/pagefind.js");
         const search = await pagefind.search(q);
