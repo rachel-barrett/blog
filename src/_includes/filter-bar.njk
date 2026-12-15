@@ -1,9 +1,11 @@
 {#-
-  Search & category bar, shown under the menu when the Search button is on.
-  - Left: the selected category (a category page, or a post opened with ?in=<category>), in a box
-    with an × to clear it; with no category, a button that opens a menu of all categories.
-  - Right: the search box. On a page with a post list it filters that list in place and highlights
-    the words that matched; on other pages Enter takes you to the list with the search applied.
+  Search & categories, shown when the Search button is on:
+  - The search box (#search-form, in the menu in base.njk; on phones on its own line under the
+    menu). On a page with a post list it filters that list in place and highlights the words that
+    matched; on other pages Enter takes you to the list with the search applied.
+  - This bar under the menu: the selected category (a category page, or a post opened with
+    ?in=<category>) in a box with an × to clear it, or with no category a button that opens a menu
+    of all categories; and on the right, how many posts match.
   A category is part of the search: a category page or a post opened with ?in= always has the bar
   on. Turning Search off shows all posts again but remembers the search and the category, which
   come back when it's turned on. They're remembered for the browser tab (sessionStorage), so they
@@ -15,7 +17,6 @@
 {%- set catPage = category.slug if (category and category.slug) else "" %}
 <div id="filter-bar" class="filter-bar{% if catPage %} has-category{% endif %}" data-category-page="{{ catPage }}" data-site-title="{{ site.title }}">
   <div class="filter-inner">
-  <div class="filter-row">
   <div class="filter-cat">
     {%- set tag = "h1" if catPage else "p" %}
     <{{ tag }} class="cat-current">
@@ -35,14 +36,6 @@
       {%- endfor %}
     </ul>
   </div>
-
-  {# Pagefind builds a search index at build time, so no server is needed. This is our own
-     search box, using Pagefind's search API (pagefind.js). #}
-  <form class="search-box" role="search">
-    <input type="search" id="search-input" placeholder="Search posts" aria-label="Search posts" autocomplete="off" spellcheck="false">
-    <button type="button" class="clear-x search-clear" aria-label="Clear search" hidden>×</button>
-  </form>
-  </div>
   <p class="filter-status" aria-live="polite"></p>
   </div>
 </div>
@@ -52,9 +45,12 @@
     const root = document.documentElement;
     const bar = document.getElementById("filter-bar");
     const toggle = document.querySelector(".search-toggle");
-    const form = bar.querySelector(".search-box");
+    // Pagefind builds a search index at build time, so no server is needed. This is our own
+    // search box, using Pagefind's search API (pagefind.js).
+    const form = document.getElementById("search-form");
     const input = document.getElementById("search-input");
-    const clearQ = bar.querySelector(".search-clear");
+    const clearQ = form.querySelector(".search-clear");
+    const inBar = (el) => bar.contains(el) || form.contains(el);
     const status = bar.querySelector(".filter-status");
     const catName = bar.querySelector(".cat-name");
     const pick = bar.querySelector(".cat-pick");
@@ -159,7 +155,7 @@
         const results = await Promise.all(search.results.map((r) => r.data()));
         if (id !== latest) return;                       // a newer search has started
         const shown = showPosts(cat, new Map(results.map((d) => [new URL(d.url, location.href).pathname, d])));
-        status.textContent = shown ? `${shown} post${shown === 1 ? " matches" : "s match"}` : `No posts match “${q}”${cat ? ` in ${names[cat]}` : ""}`;
+        status.textContent = shown ? `${shown} match${shown === 1 ? "" : "es"}` : "No matches";
       } catch {
         if (id === latest) { showPosts(cat, null); status.textContent = "Search isn’t available right now."; }
       }
@@ -254,13 +250,13 @@
       if (!open) setMenu(false);
       if (ready) { syncAddress(); applyFilter(); }
       if (open && focus) input.focus({ preventScroll: true });
-      else if (!open && bar.contains(document.activeElement)) toggle.focus();
+      else if (!open && inBar(document.activeElement)) toggle.focus();
     }
     toggle.addEventListener("click", () => setOpen(!isOpen()));
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
         if (!menu.hidden) { setMenu(false); pick.focus(); }
-        else if (isOpen() && bar.contains(e.target)) setOpen(false);
+        else if (isOpen() && inBar(e.target)) setOpen(false);
       }
       const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable;
       if (e.key === "/" && !typing && !e.metaKey && !e.ctrlKey) { e.preventDefault(); isOpen() ? input.focus() : setOpen(true); }

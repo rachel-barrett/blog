@@ -77,9 +77,7 @@ a { color: var(--accent); text-underline-offset: 0.15em; }
 @media (max-width: 30rem) {
   .site-title { font-size: 2.15rem; }
 }
-.site-header nav { display: flex; flex: 1; gap: 1.25rem; font-size: 0.9rem; }
-/* Search sits at the right-hand end of the menu */
-.site-header nav .search-toggle { margin-left: auto; }
+.site-header nav { display: flex; flex: 1; flex-wrap: wrap; gap: 0 1.25rem; font-size: 0.9rem; }
 .site-header nav a { color: var(--muted); text-decoration: none; }
 .site-header nav a:hover { color: var(--accent); }
 /* The section you're in */
@@ -111,12 +109,27 @@ a { color: var(--accent); text-underline-offset: 0.15em; }
   .search-toggle span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
 
-/* Search bar (filter-bar.njk): category on the left, search box on the right, under the button.
-   Shown while Search is on; on a category page the category title always shows, as its heading. */
-/* Closer to the menu than to the posts: it belongs with the menu */
-/* It slides open like a drawer: its height animates from 0 (grid rows 0fr → 1fr), pushing the
-   posts down. While moving its contents are clipped; once open (.filter-settled) they aren't, so
-   the category menu can hang below it. */
+/* Search (filter-bar.njk), shown while the Search button is on. The search box sits in the menu,
+   just before the button, and grows out of it; on phones it slides open on its own line under the
+   menu. Under the menu, the category bar (category on the left, how many posts match on the right)
+   slides open like a drawer: its height animates from 0 (grid rows 0fr → 1fr), pushing the posts
+   down. While they move, both are clipped; once open (.filter-settled) they aren't, so the
+   category menu can hang below and the search box's focus ring shows. */
+.search-box {
+  position: relative; flex: 0 1 9rem; max-width: 0; margin: -0.4rem 0 -0.4rem auto; overflow: hidden;
+  opacity: 0; visibility: hidden;
+  transition: max-width 0.25s ease, opacity 0.2s ease, visibility 0s linear 0.25s;
+}
+.filter-open .search-box {
+  max-width: 9rem; opacity: 1; visibility: visible;
+  transition: max-width 0.25s ease, opacity 0.2s ease 0.05s;
+}
+@media (max-width: 30rem) {
+  .site-header nav .search-toggle { margin-left: auto; }
+  .search-box { order: 1; flex-basis: 100%; max-width: none; max-height: 0; margin: 0; transition: max-height 0.25s ease, margin 0.25s ease, opacity 0.2s ease, visibility 0s linear 0.25s; }
+  .filter-open .search-box { max-width: none; max-height: 3rem; margin-top: 0.75rem; transition: max-height 0.25s ease, margin 0.25s ease, opacity 0.2s ease 0.05s; }
+}
+.filter-settled .search-box { overflow: visible; }
 .filter-bar {
   display: grid; grid-template-rows: 0fr; margin: 0; opacity: 0; visibility: hidden; font-family: var(--sans);
   transition: grid-template-rows 0.25s ease, margin 0.25s ease, opacity 0.2s ease, visibility 0s linear 0.25s;
@@ -127,9 +140,8 @@ a { color: var(--accent); text-underline-offset: 0.15em; }
 }
 .filter-inner { min-height: 0; overflow: hidden; }
 .filter-settled .filter-inner { overflow: visible; }
-@media (prefers-reduced-motion: reduce) { .filter-bar, .filter-open .filter-bar { transition: none; } }
-/* Category and search always share one line: a long category name is cut short (…) instead */
-.filter-row { display: flex; align-items: center; gap: 1rem; }
+@media (prefers-reduced-motion: reduce) { .filter-bar, .filter-open .filter-bar, .search-box, .filter-open .search-box { transition: none; } }
+.filter-inner { display: flex; align-items: center; gap: 1rem; }   /* a long category name is cut short (…) */
 .filter-bar:not(.has-category) .cat-current,
 .filter-bar.has-category .cat-pick { display: none; }
 /* Until a restored search has been applied, so the unfiltered list doesn't flash */
@@ -167,7 +179,6 @@ a { color: var(--accent); text-underline-offset: 0.15em; }
 .clear-x[hidden] { display: none; }
 
 /* Search box (our own UI on Pagefind's search API) */
-.search-box { position: relative; margin: 0 0 0 auto; flex: 0 1 9rem; min-width: 6.5rem; }
 #search-input {
   width: 100%; padding: 0.25rem 1.9rem 0.25rem 0.7rem; font: inherit; font-size: 0.9rem;
   color: var(--text); background: var(--bg); border: 1px solid var(--rule); border-radius: 6px;
@@ -177,7 +188,7 @@ a { color: var(--accent); text-underline-offset: 0.15em; }
 #search-input::-webkit-search-cancel-button { display: none; }
 #search-input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 20%, transparent); }
 .search-clear { position: absolute; right: 0.45rem; top: 50%; transform: translateY(-50%); }
-.filter-status { margin: 0.5rem 0 0; font-size: 0.72rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); text-align: right; }
+.filter-status { flex-shrink: 0; white-space: nowrap; margin: 0 0 0 auto; font-size: 0.72rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); text-align: right; }
 .filter-status:empty { display: none; }
 
 /* Words that matched the search, in the post list */
