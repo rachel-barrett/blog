@@ -182,10 +182,13 @@ a { color: var(--accent); text-underline-offset: 0.15em; }
   color: var(--text); background: var(--bg); border: 1px solid var(--rule); border-radius: 6px;
   -webkit-appearance: none; appearance: none;
 }
-/* Typing starts at the right, next to the Search button; the × sits after the text */
-#search-input { text-align: right; }
-#search-input:placeholder-shown { padding-right: 0.7rem; }
-#search-input::placeholder { color: var(--muted); opacity: 0.8; text-align: right; }
+#search-input::placeholder { color: var(--muted); opacity: 0.8; }
+/* In the menu, typing starts at the right, next to the Search button (the × sits after the
+   text); on its own line under the menu (narrowest phones), it starts at the left as usual. */
+@media (min-width: 22rem) {
+  #search-input, #search-input::placeholder { text-align: right; }
+  #search-input:placeholder-shown { padding-right: 0.7rem; }
+}
 #search-input::-webkit-search-cancel-button { display: none; }
 #search-input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 20%, transparent); }
 .search-clear { position: absolute; right: 0.45rem; top: 50%; transform: translateY(-50%); }
