@@ -4,15 +4,16 @@
     with an × to clear it; with no category, a button that opens a menu of all categories.
   - Right: the search box. On a page with a post list it filters that list in place and highlights
     the words that matched; on other pages Enter takes you to the list with the search applied.
-  A category is part of the search: while one is selected the bar is always on, and turning
-  Search off clears it. On a category page the category is the page heading. Whether Search is
-  on, and the search, are remembered for the browser tab (sessionStorage), so they survive
-  following a link. The head script in base.njk sets
-  the classes on <html> before the page is drawn, so a restored bar doesn't flash.
+  A category is part of the search: a category page or a post opened with ?in= always has the bar
+  on. Turning Search off shows all posts again but remembers the search and the category, which
+  come back when it's turned on. They're remembered for the browser tab (sessionStorage), so they
+  also survive following a link. On a list page the address follows the category (/category/<slug>/
+  or /), changed in place: a category page has every post, with the others hidden. The head script
+  in base.njk sets the classes on <html> before the page is drawn, so a restored bar doesn't flash.
   Also opens with the "/" key, and for old WordPress search links (/?s=term).
 #}
 {%- set catPage = category.slug if (category and category.slug) else "" %}
-<div id="filter-bar" class="filter-bar{% if catPage %} has-category{% endif %}" data-category-page="{{ catPage }}">
+<div id="filter-bar" class="filter-bar{% if catPage %} has-category{% endif %}" data-category-page="{{ catPage }}" data-site-title="{{ site.title }}">
   <div class="filter-row">
   <div class="filter-cat">
     {%- set tag = "h1" if catPage else "p" %}
@@ -57,11 +58,10 @@
     const catName = bar.querySelector(".cat-name");
     const pick = bar.querySelector(".cat-pick");
     const menu = document.getElementById("cat-menu");
-    let list, items = [], ready = false;                // the post list comes after this script
-    const catPage = bar.dataset.categoryPage;
     const names = Object.fromEntries([...menu.querySelectorAll("[data-category]")]
       .map((a) => [a.dataset.category, a.firstElementChild.textContent]));
-    let category = catPage || null;
+    let list, items = [], ready = false;                // the post list comes after this script
+    let category = null;                                // the selected category (applies while Search is on)
     let pagefind, latest = 0, timer;
 
     const store = {
@@ -69,6 +69,7 @@
       set: (k, v) => { try { v ? sessionStorage.setItem(k, v) : sessionStorage.removeItem(k); } catch {} },
     };
     const isOpen = () => root.classList.contains("filter-open");
+    const activeCategory = () => isOpen() ? category : null;
     const done = () => root.classList.remove("filter-pending");
     setTimeout(done, 2500);   // never leave the list hidden if search is slow or fails
 
@@ -112,45 +113,54 @@
     }
 
     // ---- Filtering the list in place -------------------------------------------------------
-    function showAll() {
-      for (const item of items) { unhighlight(item); item.hidden = false; }
-      status.textContent = "";
+    // Shows the posts in the category that match the search, and points their links at the
+    // category, so a post's previous/next stay within it (see post.njk).
+    function showPosts(cat, matches) {
+      let shown = 0;
+      for (const item of items) {
+        unhighlight(item);
+        const inCat = !cat || item.dataset.categories.split(" ").includes(cat);
+        const d = matches ? matches.get(item.dataset.url) : true;
+        item.hidden = !(inCat && d);
+        for (const a of item.querySelectorAll("h2 a, .more a")) {
+          const u = new URL(a.href);
+          u.search = cat ? `?in=${encodeURIComponent(cat)}` : "";
+          a.href = u.href;
+        }
+        if (item.hidden) continue;
+        shown++;
+        if (d === true) continue;
+        const words = matchedWords(d, input.value.trim());
+        highlight(item.querySelector("h2"), words);
+        // If the matches are further into the post than the teaser, show where they are
+        const teaser = item.querySelector(".teaser");
+        if (!highlight(teaser, words)) {
+          const p = document.createElement("p");
+          p.className = "search-excerpt"; p.innerHTML = `…${d.excerpt.replaceAll("↩", "")}…`;   // Pagefind's excerpt, with <mark> around matches
+          teaser.before(p);
+        }
+      }
+      return shown;
     }
     async function applyFilter() {
       const id = ++latest;
       const q = isOpen() ? input.value.trim() : "";
+      const cat = activeCategory();
       clearQ.hidden = !input.value;
       if (!list) {
-        status.textContent = q ? `Press Enter to search ${category ? names[category] : "all posts"}` : "";
+        status.textContent = q ? `Press Enter to search ${cat ? names[cat] : "all posts"}` : "";
         return done();
       }
-      if (!q) { showAll(); return done(); }
+      if (!q) { showPosts(cat, null); status.textContent = ""; return done(); }
       try {
         pagefind ??= await import("/pagefind/pagefind.js");
         const search = await pagefind.search(q);
         const results = await Promise.all(search.results.map((r) => r.data()));
         if (id !== latest) return;                       // a newer search has started
-        const byPath = new Map(results.map((d) => [new URL(d.url, location.href).pathname, d]));
-        let shown = 0;
-        for (const item of items) {
-          const d = byPath.get(item.dataset.url);
-          unhighlight(item);
-          item.hidden = !d;
-          if (!d) continue;
-          shown++;
-          const words = matchedWords(d, q);
-          highlight(item.querySelector("h2"), words);
-          // If the matches are further into the post than the teaser, show where they are
-          const teaser = item.querySelector(".teaser");
-          if (!highlight(teaser, words)) {
-            const p = document.createElement("p");
-            p.className = "search-excerpt"; p.innerHTML = `…${d.excerpt.replaceAll("↩", "")}…`;   // Pagefind's excerpt, with <mark> around matches
-            teaser.before(p);
-          }
-        }
-        status.textContent = shown ? `${shown} post${shown === 1 ? " matches" : "s match"}` : `No posts match “${q}”`;
+        const shown = showPosts(cat, new Map(results.map((d) => [new URL(d.url, location.href).pathname, d])));
+        status.textContent = shown ? `${shown} post${shown === 1 ? " matches" : "s match"}` : `No posts match “${q}”${cat ? ` in ${names[cat]}` : ""}`;
       } catch {
-        if (id === latest) { showAll(); status.textContent = "Search isn’t available right now."; }
+        if (id === latest) { showPosts(cat, null); status.textContent = "Search isn’t available right now."; }
       }
       if (id === latest) done();
     }
@@ -166,23 +176,50 @@
       if (!list && input.value.trim()) location.href = category ? `/category/${category}/` : "/";
     });
 
+    // ---- The page's address ----------------------------------------------------------------
+    // On a list page the address is the category's page (or the home page); on a post it's
+    // ?in=<category> when the post is in the category (post.njk decides).
+    function syncAddress({ push = false } = {}) {
+      const cat = activeCategory();
+      if (!list) { document.dispatchEvent(new CustomEvent("category-set", { detail: cat })); return; }
+      const path = cat ? `/category/${cat}/` : "/";
+      if (path !== location.pathname) history[push ? "pushState" : "replaceState"](null, "", path);
+      const siteTitle = bar.dataset.siteTitle;
+      document.title = cat ? `${names[cat]} « ${siteTitle}` : siteTitle;
+    }
+    // Back and forward between categories changed in place
+    addEventListener("popstate", () => {
+      const m = location.pathname.match(/^\/category\/([^/]+)\/$/);
+      if (m) { setCategory(m[1]); if (!isOpen()) setOpen(true, { focus: false }); }
+      else if (list) setCategory(null);
+    });
+
     // ---- Category --------------------------------------------------------------------------
-    function setCategory(slug) {
+    function setCategory(slug, { push = false } = {}) {
       category = slug && names[slug] ? slug : null;
+      store.set("search-cat", category);
       bar.classList.toggle("has-category", !!category);
       catName.textContent = category ? names[category] : "";
-      if (ready && !list) applyFilter();                 // the "Press Enter" hint names the category
+      if (ready) { syncAddress({ push }); applyFilter(); }
     }
-    // Following a post with ?in=<category>; post.njk announces when it leaves the category
-    document.addEventListener("category-context", (e) => setCategory(e.detail));
-    // Leave the category: a category page only lists that category, so go to the full list;
-    // on a post opened with ?in=, post.njk drops it.
-    function clearCategory() {
-      if (catPage) { location.href = "/"; return true; }
-      document.dispatchEvent(new CustomEvent("category-clear"));
-      return false;
+    bar.querySelector(".cat-clear").addEventListener("click", () => { setCategory(null, { push: true }); pick.focus(); });
+    // Choosing a category: on a list page, in place; elsewhere, go to its page (which opens the bar)
+    function chooseCategory(e, slug) {
+      if (!list || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+      e.preventDefault();
+      setMenu(false);
+      if (!isOpen()) setOpen(true, { focus: false });
+      setCategory(slug, { push: true });
     }
-    bar.querySelector(".cat-clear").addEventListener("click", () => { if (!clearCategory()) pick.focus(); });
+    menu.addEventListener("click", (e) => {
+      const a = e.target.closest("[data-category]");
+      if (a) chooseCategory(e, a.dataset.category);
+    });
+    // The category links under each post in the list do the same
+    document.addEventListener("click", (e) => {
+      const a = e.target.closest(".post-list a[rel~=category]");
+      if (a) chooseCategory(e, a.pathname.split("/")[2]);
+    });
 
     function setMenu(open) {
       menu.hidden = !open;
@@ -202,42 +239,40 @@
     });
 
     // ---- Showing and hiding the bar --------------------------------------------------------
+    // Off shows all posts; the search and category are kept for when it's turned back on.
     function setOpen(open, { focus = true } = {}) {
       root.classList.toggle("filter-open", open);
       toggle.setAttribute("aria-expanded", String(open));
       store.set("search-open", open ? "1" : "");
       if (!open) setMenu(false);
-      applyFilter();
+      if (ready) { syncAddress(); applyFilter(); }
       if (open && focus) input.focus({ preventScroll: true });
       else if (!open && bar.contains(document.activeElement)) toggle.focus();
     }
-    // Turning Search off also clears the category
-    function turnOff() {
-      if (category) { store.set("search-open", ""); if (clearCategory()) return; }
-      setOpen(false);
-    }
-    toggle.addEventListener("click", () => isOpen() ? turnOff() : setOpen(true));
+    toggle.addEventListener("click", () => setOpen(!isOpen()));
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
         if (!menu.hidden) { setMenu(false); pick.focus(); }
-        else if (isOpen() && bar.contains(e.target)) turnOff();
+        else if (isOpen() && bar.contains(e.target)) setOpen(false);
       }
       const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable;
       if (e.key === "/" && !typing && !e.metaKey && !e.ctrlKey) { e.preventDefault(); isOpen() ? input.focus() : setOpen(true); }
     });
 
-    setCategory(category || new URLSearchParams(location.search).get("in"));
+    // ---- Starting up -----------------------------------------------------------------------
+    // The category in the address (a category page, or ?in= on a post, which post.njk has already
+    // dropped if the post isn't in it) turns Search on; otherwise restore the tab's last state.
     document.addEventListener("DOMContentLoaded", () => {
       list = document.querySelector(".post-list");
       items = list ? [...list.querySelectorAll(".post-summary")] : [];
-      ready = true;
-      // Old WordPress search links looked like /?s=term
-      const s = new URLSearchParams(location.search).get("s");
+      const params = new URLSearchParams(location.search);
+      const s = params.get("s");                        // old WordPress search links: /?s=term
       if (s) store.set("search-q", s);
       input.value = store.get("search-q");
-      if (s) setOpen(true);
-      else if (isOpen() || category) setOpen(true, { focus: false });  // restored, or a category (see the head script in base.njk)
-      else done();
+      const fromAddress = bar.dataset.categoryPage || params.get("in");
+      setCategory(fromAddress || store.get("search-cat"));
+      ready = true;
+      setOpen(!!(s || fromAddress || store.get("search-open")), { focus: !!s });
     });
   })();
 </script>

@@ -14,7 +14,8 @@
   <link rel="stylesheet" href="/css/style.css">
   {#- Show the search bar (filter-bar.njk) before the page is drawn, so it doesn't flash: when
       it was on, for an old /?s= search link, and always with a category (a category page, or a
-      post opened with ?in=), since a category is part of the search. #}
+      post opened with ?in=), since a category is part of the search. While a restored search or
+      category is applied to the post list, the list is hidden (filter-pending). #}
   <script>
     (() => {
       const params = new URLSearchParams(location.search), s = params.get("s");
@@ -22,7 +23,7 @@
       const category = location.pathname.startsWith("/category/") || params.has("in");
       if (s || category || store("search-open")) {
         document.documentElement.classList.add("filter-open");
-        if (s || store("search-q")) document.documentElement.classList.add("filter-pending");
+        if (s || store("search-q") || store("search-cat")) document.documentElement.classList.add("filter-pending");
       }
     })();
   </script>

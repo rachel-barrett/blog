@@ -8,7 +8,10 @@ permalink: "/category/{{ category.slug }}/"
 eleventyComputed:
   title: "{{ category.name }}"
 ---
-{#- The heading, "Category: …", is in the search bar (filter-bar.njk), where it can be cleared. #}
-{% set postList = collections.posts | byCategory(category.slug) %}
+{#- The heading, "Category: …", is in the search bar (filter-bar.njk), where it can be cleared.
+    The page has every post, with the other categories' hidden, so the search bar can change or
+    clear the category in place. #}
+{% set postList = collections.posts %}
+{% set onlyCategory = category.slug %}
 {% set linkSuffix = "?in=" + category.slug %}
 {% include "post-list.njk" %}

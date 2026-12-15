@@ -41,7 +41,7 @@ layout: base.njk
 
 <script>
   // Browse within one category: /some-post/?in=evolution keeps previous/next inside "evolution".
-  // The category shows in the search bar (filter-bar.njk), whose × clears it.
+  // The category is chosen in the search bar (filter-bar.njk), which tells us with "category-set".
   (() => {
     const wrap = document.querySelector(".post-nav-wrap");
     const all = JSON.parse(wrap.dataset.all);
@@ -67,14 +67,18 @@ layout: base.njk
       const suffix = cat ? `?in=${encodeURIComponent(slug)}` : "";
       setLink(null, nav.prev, "prev", suffix);
       setLink(null, nav.next, "next", suffix);
-      document.dispatchEvent(new CustomEvent("category-context", { detail: cat ? slug : null }));
     }
 
-    document.addEventListener("category-clear", () => {
-      history.replaceState(null, "", location.pathname + location.hash);
-      show(null);
-    });
+    // Browse within a category only if this post is in it
+    function setCategory(slug) {
+      const cat = byCategory[slug] ? slug : null;
+      history.replaceState(history.state, "", location.pathname + (cat ? `?in=${encodeURIComponent(cat)}` : "") + location.hash);
+      show(cat);
+    }
+    document.addEventListener("category-set", (e) => setCategory(e.detail));
 
-    show(new URLSearchParams(location.search).get("in"));
+    const param = new URLSearchParams(location.search).get("in");
+    if (param && !byCategory[param]) setCategory(null);   // drop a category this post isn't in
+    else show(param);
   })();
 </script>
