@@ -5,7 +5,7 @@
     matched; on other pages Enter takes you to the list with the search applied.
   - This bar under the menu: the selected category (a category page, or a post opened with
     ?in=<category>) in a box with an × to clear it, or with no category a button that opens a menu
-    of all categories; and on the right, how many posts match.
+    of all categories; and on the right, how many posts are showing.
   A category is part of the search: a category page or a post opened with ?in= always has the bar
   on. Turning Search off shows all posts again but remembers the search and the category, which
   come back when it's turned on. They're remembered for the browser tab (sessionStorage), so they
@@ -148,14 +148,16 @@
         status.textContent = q ? `Press Enter to search ${cat ? names[cat] : "all posts"}` : "";
         return done();
       }
-      if (!q) { showPosts(cat, null); status.textContent = ""; return done(); }
+      // How many posts are showing, for the category alone too (only while the bar is open)
+      const count = (n) => !isOpen() ? "" : n ? `Showing ${n} post${n === 1 ? "" : "s"}` : "No posts found";
+      if (!q) { status.textContent = count(showPosts(cat, null)); return done(); }
       try {
         pagefind ??= await import("/pagefind/pagefind.js");
         const search = await pagefind.search(q);
         const results = await Promise.all(search.results.map((r) => r.data()));
         if (id !== latest) return;                       // a newer search has started
         const shown = showPosts(cat, new Map(results.map((d) => [new URL(d.url, location.href).pathname, d])));
-        status.textContent = shown ? `Showing ${shown} post${shown === 1 ? "" : "s"}` : "No posts found";
+        status.textContent = count(shown);
       } catch {
         if (id === latest) { showPosts(cat, null); status.textContent = "Search isn’t available right now."; }
       }

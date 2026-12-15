@@ -108,7 +108,7 @@ a { color: var(--accent); text-underline-offset: 0.15em; }
 
 /* Search (filter-bar.njk), shown while the Search button is on. The search box sits in the menu,
    just before the button, and grows out of it; on the narrowest phones, where it wouldn't fit (the
-   menu needs about 200px plus 7rem for the box), it slides open on its own line under the menu. Under the menu, the category bar (category on the left, how many posts match on the right)
+   menu needs about 200px plus 7rem for the box), it slides open on its own line under the menu. Under the menu, the category bar (category on the left, how many posts are showing on the right)
    slides open like a drawer: its height animates from 0 (grid rows 0fr → 1fr), pushing the posts
    down. While they move, both are clipped; once open (.filter-settled) they aren't, so the
    category menu can hang below and the search box's focus ring shows. */
