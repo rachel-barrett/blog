@@ -194,6 +194,11 @@ a { color: var(--accent); text-underline-offset: 0.15em; }
 .search-clear { position: absolute; right: 0.45rem; top: 50%; transform: translateY(-50%); }
 .filter-status { flex-shrink: 0; white-space: nowrap; margin: 0 0 0 auto; font-size: 0.72rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); text-align: right; }
 .filter-status:empty { display: none; }
+/* Narrowest phones, where everything is stacked: the count goes under the category */
+@media (max-width: 21.99rem) {
+  .filter-inner { flex-wrap: wrap; row-gap: 0.4rem; }
+  .filter-status { flex-basis: 100%; margin: 0; text-align: left; }
+}
 
 /* Words that matched the search, in the post list */
 mark.hit, .search-excerpt mark { color: inherit; background: color-mix(in srgb, var(--accent) 22%, transparent); border-radius: 2px; padding: 0 0.05em; }
