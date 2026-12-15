@@ -78,7 +78,7 @@
     </div>
     {% include "accent-band.njk" %}
     <nav>
-      <a href="/"{% if section == "blog" %} aria-current="page"{% endif %}>Blog</a>
+      <a href="/" class="blog-link"{% if section == "blog" %} aria-current="page"{% endif %}>Blog</a>
       <a href="/about/"{% if section == "about" %} aria-current="page"{% endif %}>About</a>
       <a href="/books/"{% if section == "books" %} aria-current="page"{% endif %}>Books</a>
       {%- if search %}
@@ -107,5 +107,12 @@
     <p>© {{ collections.posts | copyrightYears }} {{ site.author }} · <a href="/feed/">RSS</a> · <a href="{{ site.repo }}">Source &amp; publication history</a></p>
   </footer>
   </div>
+  <script>
+    // "Blog" starts afresh: all posts, with the search (filter-bar.njk) cleared and hidden
+    document.querySelector(".blog-link").addEventListener("click", (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;   // opening it elsewhere
+      try { sessionStorage.removeItem("search-q"); sessionStorage.removeItem("search-open"); } catch {}
+    });
+  </script>
 </body>
 </html>

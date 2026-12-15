@@ -66,7 +66,8 @@
     const input = document.getElementById("search-input");
     const clearQ = form.querySelector(".search-clear");
     // How many posts are showing: by the category heading, or under the tags (style.css shows one)
-    // With "(clear)" after it when a category or search narrows the list, to show all posts again
+    // With "(clear)" after it when a category or search narrows the list: it clears both and hides
+    // the search box, to show all posts again (as the "Blog" menu item does, base.njk)
     const statusEls = bar.querySelectorAll(".filter-status");
     function setStatus(text, clearable = false) {
       for (const el of statusEls) {
@@ -78,8 +79,9 @@
     bar.addEventListener("click", (e) => {
       if (!e.target.closest(".status-clear button")) return;
       input.value = ""; store.set("search-q", "");
+      setOpen(false, { focus: false });
       if (category) setCategory(null, { push: true }); else applyFilter();
-      (isOpen() ? input : toggle).focus();
+      toggle.focus();
     });
     const catName = bar.querySelector(".cat-name");
     const catLink = bar.querySelector(".cat-label");
