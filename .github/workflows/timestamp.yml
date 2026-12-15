@@ -25,18 +25,20 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
 
-      # Compares with the newest manifest rather than with the previous commit, so
-      # nothing is missed if a run is cancelled in the queue or fails to push.
-      - name: Check whether posts changed since the last manifest
+      - name: Check whether posts changed in this push
         id: posts
+        if: github.event_name == 'push'
+        env:
+          BEFORE: ${{ github.event.before }}
         run: |
-          find src/posts -type f ! -name '*.11tydata.js' | LC_ALL=C sort | xargs sha256sum > "$RUNNER_TEMP/hashes.txt"
-          latest=$(ls timestamps/[0-9]*.txt 2>/dev/null | tail -n 1)
-          if [ -n "$latest" ] && diff -q <(grep -v '^#' "$latest") "$RUNNER_TEMP/hashes.txt" >/dev/null; then
-            echo "Posts match the newest manifest ($latest); only upgrading pending proofs."
+          # Stamp if we can't compare with the previous commit, to be safe.
+          if [ -n "$BEFORE" ] && git cat-file -e "$BEFORE" 2>/dev/null \
+             && git diff --quiet "$BEFORE" HEAD -- src/posts; then
+            echo "No changes to src/posts/; only upgrading pending proofs."
           else
-            echo "Posts differ from the newest manifest${latest:+ ($latest)}; stamping a new one."
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
 
@@ -53,7 +55,7 @@ jobs:
           {
             echo "# Manifest of blog post files at commit ${GITHUB_SHA}"
             echo "# Verify a file:  sha256sum <file>  and compare with the line below."
-            cat "$RUNNER_TEMP/hashes.txt"
+            find src/posts -type f ! -name '*.11tydata.js' | LC_ALL=C sort | xargs sha256sum
           } > "$name"
           ots stamp "$name"
 
