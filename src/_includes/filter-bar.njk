@@ -23,7 +23,7 @@
 #}
 {%- set catPage = category.slug if (category and category.slug) else "" %}
 {%- set onPost = layout == "post.njk" %}
-<div id="filter-bar" class="filter-bar{% if catPage %} has-category{% endif %}{% if onPost %} on-post{% endif %}" data-category-page="{{ catPage }}" data-site-title="{{ site.title }}">
+<div id="filter-bar" class="filter-bar{% if catPage %} has-category{% endif %}" data-category-page="{{ catPage }}" data-site-title="{{ site.title }}">
   <div class="cat-head">
     <button type="button" class="cat-pick" aria-expanded="false" aria-controls="cat-list" aria-label="{{ "Show this post's categories" if onPost else "Show all categories" }}">
       <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle class="cat-ring" cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="3.2" fill="currentColor"/></svg>
@@ -95,6 +95,7 @@
     const names = Object.fromEntries([...tags.querySelectorAll("[data-name]")].map((a) => [a.dataset.category, a.dataset.name]));
     let list, items = [], ready = false;                // the post list comes after this script
     let category = null;                                // the selected category
+    const listUrl = (cat) => cat ? `/category/${cat}/` : "/";   // the list of posts in it, or all of them
     let pagefind, latest = 0, timer;
 
     const store = {
@@ -205,7 +206,7 @@
     // There's no list to filter on this page: Enter goes to one (the search is remembered)
     form.addEventListener("submit", (e) => {
       e.preventDefault();
-      if (!list && input.value.trim()) location.href = category ? `/category/${category}/` : "/";
+      if (!list && input.value.trim()) location.href = listUrl(category);
     });
 
     // ---- The page's address ----------------------------------------------------------------
@@ -214,7 +215,7 @@
     function syncAddress({ push = false } = {}) {
       const cat = category;
       if (!list) { document.dispatchEvent(new CustomEvent("category-set", { detail: cat })); return; }
-      const path = cat ? `/category/${cat}/` : "/";
+      const path = listUrl(cat);
       if (path !== location.pathname) history[push ? "pushState" : "replaceState"](null, "", path);
       const siteTitle = bar.dataset.siteTitle;
       document.title = cat ? `${names[cat]} « ${siteTitle}` : siteTitle;
@@ -231,10 +232,10 @@
       category = slug && names[slug] ? slug : null;
       bar.classList.toggle("has-category", !!category);
       catName.textContent = category ? names[category] : "";
-      catLink.href = category ? `/category/${category}/` : "";
+      catLink.href = listUrl(category);
       for (const a of tags.querySelectorAll("[data-category]")) a.toggleAttribute("aria-current", a.dataset.category === category);
       // On a post, "Blog" goes back to the list in this category (base.njk)
-      if (!list) document.querySelector(".blog-link").href = category ? `/category/${category}/` : "/";
+      if (!list) document.querySelector(".blog-link").href = listUrl(category);
       setAllShown(false);
       if (ready) { syncAddress({ push }); applyFilter(); }
     }
