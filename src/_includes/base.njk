@@ -6,6 +6,14 @@
   {%- set pageTitle = (title + " « " + site.title) if title else site.title %}
   {%- set pageDescription = description or site.description %}
   {%- set canonical = site.url + page.url %}
+  {#- Which menu item is "current": posts, the post list and category/tag pages all count as Blog.
+      Search (filter-bar.njk) is only for the Blog section: the other pages have no search box. #}
+  {%- set url = page.url or "" %}
+  {%- if url == "/about/" %}{% set section = "about" %}
+  {%- elif url == "/books/" %}{% set section = "books" %}
+  {%- elif url == "/" or layout == "post.njk" or url.startsWith("/category/") or url.startsWith("/tag/") %}{% set section = "blog" %}
+  {%- else %}{% set section = "" %}{% endif %}
+  {%- set search = section == "blog" %}
   <title>{{ pageTitle }}</title>
   <meta name="description" content="{{ pageDescription }}">
   <link rel="canonical" href="{{ canonical }}">
@@ -16,6 +24,7 @@
       it was on, for an old /?s= search link, and always with a category (a category page, or a
       post opened with ?in=), since a category is part of the search. While a restored search or
       category is applied to the post list, the list is hidden (filter-pending). #}
+  {%- if search %}
   <script>
     (() => {
       const params = new URLSearchParams(location.search), s = params.get("s");
@@ -27,6 +36,7 @@
       }
     })();
   </script>
+  {%- endif %}
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -69,16 +79,11 @@
       <p class="tagline">{{ site.tagline }}</p>
     </div>
     {% include "accent-band.njk" %}
-    {#- Which menu item is "current": posts, the post list and category/tag pages all count as Blog. #}
-    {%- set url = page.url or "" %}
-    {%- if url == "/about/" %}{% set section = "about" %}
-    {%- elif url == "/books/" %}{% set section = "books" %}
-    {%- elif url == "/" or layout == "post.njk" or url.startsWith("/category/") or url.startsWith("/tag/") %}{% set section = "blog" %}
-    {%- else %}{% set section = "" %}{% endif %}
     <nav>
       <a href="/"{% if section == "blog" %} aria-current="page"{% endif %}>Blog</a>
       <a href="/about/"{% if section == "about" %} aria-current="page"{% endif %}>About</a>
       <a href="/books/"{% if section == "books" %} aria-current="page"{% endif %}>Books</a>
+      {%- if search %}
       {#- The search box: in the menu, or on phones on its own line under it (filter-bar.njk) #}
       <form id="search-form" class="search-box" role="search">
         <input type="search" id="search-input" placeholder="Search posts" aria-label="Search posts" autocomplete="off" spellcheck="false">
@@ -88,10 +93,13 @@
         <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
         <svg class="search-chevron" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
+      {%- endif %}
     </nav>
   </header>
 
+  {%- if search %}
   {% include "filter-bar.njk" %}
+  {%- endif %}
 
   <main>
     {{ content | safe }}
