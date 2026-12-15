@@ -3,9 +3,9 @@
   - The search box (#search-form, in the menu in base.njk; on phones on its own line under the
     menu). On a page with a post list it filters that list in place and highlights the words that
     matched; on other pages Enter takes you to the list with the search applied.
-  - This bar under the menu: the selected category (a category page, or a post opened with
-    ?in=<category>) in a box with an × to clear it, or with no category a button that opens a menu
-    of all categories; and on the right, how many posts are showing.
+  - This bar under the menu: a round button (⊙, a dot in a circle) that opens a menu of
+    all categories, then the selected category (a category page, or a post opened with
+    ?in=<category>) as a heading with an × to clear it; and on the right, how many posts are showing.
   A category is part of the search: a category page or a post opened with ?in= always has the bar
   on. Turning Search off shows all posts again but remembers the search and the category, which
   come back when it's turned on. They're remembered for the browser tab (sessionStorage), so they
@@ -18,15 +18,15 @@
 <div id="filter-bar" class="filter-bar{% if catPage %} has-category{% endif %}" data-category-page="{{ catPage }}" data-site-title="{{ site.title }}">
   <div class="filter-inner">
   <div class="filter-cat">
+    <button type="button" class="cat-pick" aria-expanded="false" aria-controls="cat-menu" aria-label="Choose a category">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="3.2" fill="currentColor"/></svg>
+      <span class="cat-pick-label">Categories</span>
+    </button>
     {%- set tag = "h1" if catPage else "p" %}
     <{{ tag }} class="cat-current">
-      <span class="visually-hidden">Category: </span><span class="cat-name">{{ category.name if catPage }}</span>
+      <span class="cat-label">Category: <span class="cat-name">{{ category.name if catPage }}</span></span>
       <button type="button" class="clear-x cat-clear" aria-label="Clear category">×</button>
     </{{ tag }}>
-    <button type="button" class="cat-pick" aria-expanded="false" aria-controls="cat-menu">
-      Categories
-      <svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </button>
     <ul id="cat-menu" class="cat-menu" hidden>
       {%- for c in categoryList %}
       {%- set n = (collections.posts | byCategory(c.slug)).length %}

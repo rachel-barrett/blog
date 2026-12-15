@@ -139,25 +139,24 @@ a { color: var(--accent); text-underline-offset: 0.15em; }
 .filter-inner { min-height: 0; overflow: hidden; }
 .filter-settled .filter-inner { overflow: visible; }
 @media (prefers-reduced-motion: reduce) { .filter-bar, .filter-open .filter-bar, .search-box, .filter-open .search-box { transition: none; } }
-.filter-inner { display: flex; align-items: center; gap: 1rem; }   /* a long category name is cut short (…) */
+.filter-inner { display: flex; align-items: center; gap: 1rem; min-width: 0; }   /* a long category name is cut short (…) */
 .filter-bar:not(.has-category) .cat-current,
-.filter-bar.has-category .cat-pick { display: none; }
+.filter-bar.has-category .cat-pick-label { display: none; }
 /* Until a restored search has been applied, so the unfiltered list doesn't flash */
 .filter-pending .post-list { visibility: hidden; }
 
-.filter-cat { position: relative; display: flex; min-width: 0; }
-/* The selected category (a category page's heading), and the button to pick one: boxes the
-   same height as the search box */
-.cat-current, .cat-pick {
-  display: inline-flex; align-items: center; gap: 0.45rem; min-width: 0; margin: 0; padding: 0.25rem 0.7rem;
-  font: 600 0.9rem/1.5 var(--sans); color: var(--text); background: var(--bg); border: 1px solid var(--rule); border-radius: 6px;
+.filter-cat { position: relative; display: flex; align-items: center; gap: 0.5rem; min-width: 0; }
+/* The round button that opens the category menu (⊙: a dot in a circle), labelled
+   "Categories" when none is chosen */
+.cat-pick {
+  display: inline-flex; align-items: center; gap: 0.4rem; flex-shrink: 0; padding: 0; border: 0; background: none;
+  font: 400 0.9rem/1.5 var(--sans); color: var(--muted); cursor: pointer;
 }
-.cat-current { padding-right: 0.45rem; }   /* room for the × */
-.cat-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.cat-current .clear-x { width: 1.1rem; height: 1.1rem; font-size: 1.15rem; }
-.cat-pick { font-weight: 400; cursor: pointer; }
-.cat-pick:hover, .cat-pick[aria-expanded="true"] { border-color: var(--accent); color: var(--accent); }
-.cat-pick svg { color: var(--muted); }
+.cat-pick svg { display: block; }
+.cat-pick:hover, .cat-pick[aria-expanded="true"] { color: var(--accent); }
+/* The selected category, as a heading (a category page's own heading): "Category: Evolution ×" */
+.cat-current { display: flex; align-items: center; gap: 0.4rem; min-width: 0; margin: 0; font: 700 1.5rem/1.25 var(--serif); color: var(--text); }
+.cat-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .cat-menu {
   position: absolute; top: calc(100% + 0.35rem); left: 0; z-index: 20; min-width: 15rem;
   list-style: none; margin: 0; padding: 0.35rem 0; font-size: 0.9rem;
