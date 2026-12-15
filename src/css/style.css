@@ -205,6 +205,8 @@ button.cat-pick:hover .cat-ring, .cat-pick[aria-expanded="true"] .cat-ring { tra
   -webkit-appearance: none; appearance: none;
 }
 #search-input::placeholder { color: var(--muted); opacity: 0.8; font-size: 0.8rem; }
+/* No placeholder while the box is closing (e.g. after "(clear)" has emptied it) */
+html:not(.filter-open) #search-input::placeholder { color: transparent; }
 /* In the menu, typing starts at the right, next to the Search button (the × sits after the
    text); on its own line under the menu (narrowest phones), it starts at the left as usual. */
 @media (min-width: 22rem) {
