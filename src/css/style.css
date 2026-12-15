@@ -105,9 +105,6 @@ a { color: var(--accent); text-underline-offset: 0.15em; }
 .search-chevron { margin-left: -0.1rem; transition: transform 0.25s ease; }
 .filter-open .search-chevron { transform: rotate(180deg); }
 @media (prefers-reduced-motion: reduce) { .search-chevron { transition: none; } }
-@media (max-width: 30rem) {
-  .search-toggle span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-}
 
 /* Search (filter-bar.njk), shown while the Search button is on. The search box sits in the menu,
    just before the button, and grows out of it; on phones it slides open on its own line under the
@@ -116,7 +113,7 @@ a { color: var(--accent); text-underline-offset: 0.15em; }
    down. While they move, both are clipped; once open (.filter-settled) they aren't, so the
    category menu can hang below and the search box's focus ring shows. */
 .search-box {
-  position: relative; flex: 0 1 9rem; max-width: 0; margin: -0.4rem 0 -0.4rem auto; overflow: hidden;
+  position: relative; flex: 0 1 9rem; max-width: 0; margin: -0.4rem -0.65rem -0.4rem auto; overflow: hidden;   /* close to the button */
   opacity: 0; visibility: hidden;
   transition: max-width 0.25s ease, opacity 0.2s ease, visibility 0s linear 0.25s;
 }
@@ -184,7 +181,10 @@ a { color: var(--accent); text-underline-offset: 0.15em; }
   color: var(--text); background: var(--bg); border: 1px solid var(--rule); border-radius: 6px;
   -webkit-appearance: none; appearance: none;
 }
-#search-input::placeholder { color: var(--muted); opacity: 0.8; }
+/* Typing starts at the right, next to the Search button; the × sits after the text */
+#search-input { text-align: right; }
+#search-input:placeholder-shown { padding-right: 0.7rem; }
+#search-input::placeholder { color: var(--muted); opacity: 0.8; text-align: right; }
 #search-input::-webkit-search-cancel-button { display: none; }
 #search-input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 20%, transparent); }
 .search-clear { position: absolute; right: 0.45rem; top: 50%; transform: translateY(-50%); }
