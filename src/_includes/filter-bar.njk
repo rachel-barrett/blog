@@ -34,7 +34,7 @@
       <a class="cat-label" href="{{ ('/category/' + catPage + '/') if catPage }}">Category: <span class="cat-name">{{ category.name if catPage }}</span></a>
       <button type="button" class="clear-x cat-clear" aria-label="Clear category">×</button>
     </{{ tag }}>
-    <p class="filter-status" aria-live="polite"></p>
+    <p class="filter-status" aria-live="polite" hidden><span class="status-text"></span><span class="status-clear"> (<button type="button">clear</button>)</span></p>
   </div>
   <nav id="cat-list" class="cat-list" aria-label="Categories">
     <ul class="cat-tags">
@@ -51,7 +51,7 @@
       <span>See more</span>
       <svg viewBox="0 0 12 12" width="9" height="9" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
-    <p class="filter-status"></p>
+    <p class="filter-status" hidden><span class="status-text"></span><span class="status-clear"> (<button type="button">clear</button>)</span></p>
   </div>
 </div>
 
@@ -66,8 +66,21 @@
     const input = document.getElementById("search-input");
     const clearQ = form.querySelector(".search-clear");
     // How many posts are showing: by the category heading, or under the tags (style.css shows one)
+    // With "(clear)" after it when a category or search narrows the list, to show all posts again
     const statusEls = bar.querySelectorAll(".filter-status");
-    const status = { set textContent(t) { for (const el of statusEls) el.textContent = t; } };
+    function setStatus(text, clearable = false) {
+      for (const el of statusEls) {
+        el.hidden = !text;
+        el.querySelector(".status-text").textContent = text;
+        el.querySelector(".status-clear").hidden = !clearable;
+      }
+    }
+    bar.addEventListener("click", (e) => {
+      if (!e.target.closest(".status-clear button")) return;
+      input.value = ""; store.set("search-q", "");
+      if (category) setCategory(null, { push: true }); else applyFilter();
+      (isOpen() ? input : toggle).focus();
+    });
     const catName = bar.querySelector(".cat-name");
     const catLink = bar.querySelector(".cat-label");
     const pick = bar.querySelector(".cat-pick");
@@ -161,21 +174,21 @@
       const cat = category;
       clearQ.hidden = !input.value;
       if (!list) {
-        status.textContent = q ? `Press Enter to search ${cat ? names[cat] : "all posts"}` : "";
+        setStatus(q ? `Press Enter to search ${cat ? names[cat] : "all posts"}` : "");
         return done();
       }
       // How many posts are showing: only when they're narrowed down, by a category or a search
       const count = (n) => n ? `Showing ${n} post${n === 1 ? "" : "s"}` : "No posts found";
-      if (!q) { const n = showPosts(cat, null); status.textContent = cat ? count(n) : ""; return done(); }
+      if (!q) { const n = showPosts(cat, null); setStatus(cat ? count(n) : "", !!cat); return done(); }
       try {
         pagefind ??= await import("/pagefind/pagefind.js");
         const search = await pagefind.search(q);
         const results = await Promise.all(search.results.map((r) => r.data()));
         if (id !== latest) return;                       // a newer search has started
         const shown = showPosts(cat, new Map(results.map((d) => [new URL(d.url, location.href).pathname, d])));
-        status.textContent = count(shown);
+        setStatus(count(shown), true);
       } catch {
-        if (id === latest) { showPosts(cat, null); status.textContent = "Search isn’t available right now."; }
+        if (id === latest) { showPosts(cat, null); setStatus("Search isn’t available right now."); }
       }
       if (id === latest) done();
     }
