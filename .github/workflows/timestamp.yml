@@ -59,13 +59,13 @@ jobs:
           } > "$name"
           ots stamp "$name"
 
-      - name: Upgrade pending proofs
+      - name: Upgrade any pending proofs
         run: |
           shopt -s nullglob
           for f in timestamps/*.ots; do ots upgrade "$f" || true; done
           rm -f timestamps/*.bak
 
-      - name: Commit proofs
+      - name: Commit any new proofs
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
