@@ -68,20 +68,28 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Save new or changed posts and their PDFs to the Wayback Machine
+      - name: Find new or changed posts and PDFs
+        id: changed
         env:
           BEFORE: ${{ github.event.before }}
           ARCHIVE_ALL: ${{ inputs.archive_all }}
         run: |
-          site="https://blog.rachelbarrett.co.uk"
           if [ "$ARCHIVE_ALL" = "true" ]; then
             files=$(git ls-files 'src/posts/*/index.md' 'src/posts/*/*.pdf')
           elif [ -n "$BEFORE" ] && git cat-file -e "$BEFORE" 2>/dev/null; then
             files=$(git diff --name-only --diff-filter=AM "$BEFORE" HEAD -- 'src/posts/*/index.md' 'src/posts/*/*.pdf')
           else
-            echo "No previous commit to compare with; skipping. (Run this workflow manually with 'archive all' to archive everything.)"; exit 0
+            echo "No previous commit to compare with; skipping. (Run this workflow manually with 'archive all' to archive everything.)"
+            files=""
           fi
-          for f in $files; do
+          echo "$files" > "$RUNNER_TEMP/changed-posts.txt"
+          if [ -n "$files" ]; then echo "any=true" >> "$GITHUB_OUTPUT"; else echo "No posts changed; nothing to archive."; fi
+
+      - name: Save new or changed posts and their PDFs to the Wayback Machine
+        if: steps.changed.outputs.any == 'true'
+        run: |
+          site="https://blog.rachelbarrett.co.uk"
+          for f in $(cat "$RUNNER_TEMP/changed-posts.txt"); do
             slug=$(echo "$f" | cut -d/ -f3)
             case "$f" in
               *.pdf) url="$site/pdf/$slug.pdf" ;;   # PDFs are published at /pdf/<slug>.pdf
@@ -93,6 +101,7 @@ jobs:
           done
 
       - name: Ask Software Heritage to archive this repository
+        if: steps.changed.outputs.any == 'true'
         run: |
           curl -sS -X POST --max-time 60 \
             "https://archive.softwareheritage.org/api/1/origin/save/git/url/https://github.com/${GITHUB_REPOSITORY}/" || true
