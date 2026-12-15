@@ -128,6 +128,10 @@ a { color: var(--accent); text-underline-offset: 0.15em; }
   .filter-open .search-box { max-width: none; max-height: 3rem; margin-top: 0.75rem; transition: max-height 0.25s ease, margin 0.25s ease, opacity 0.2s ease 0.05s; }
 }
 .filter-settled .search-box { overflow: visible; }
+/* On a post, under the search (box and button): "Press Enter to search all posts" */
+.search-hint { flex-basis: 100%; margin: -0.4rem 0 -0.35rem; font: 0.75rem var(--sans); color: var(--muted); text-align: right; }
+.search-hint[hidden] { display: none; }
+@media (max-width: 21.99rem) { .search-hint { text-align: left; } }   /* under the box on its own line */
 @media (prefers-reduced-motion: reduce) { .search-box, .filter-open .search-box { transition: none; } }
 /* Margins: top, the space under the menu; bottom, the space before the posts */
 .filter-bar { margin: 0.4rem 0 2rem; font-family: var(--sans); }

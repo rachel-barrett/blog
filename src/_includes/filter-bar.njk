@@ -82,6 +82,11 @@
       if (category) setCategory(null, { push: true }); else applyFilter();
       toggle.focus();
     });
+    // On a post there's no list to filter: once the search is changed here, a hint under the
+    // search box that Enter goes to one (not for a search carried over from the list)
+    const hint = document.querySelector(".search-hint");
+    let edited = false;
+    function setHint(text) { hint.textContent = text; hint.hidden = !text; }
     const catName = bar.querySelector(".cat-name");
     const catLink = bar.querySelector(".cat-label");
     const pick = bar.querySelector(".cat-pick");
@@ -174,10 +179,7 @@
       const q = isOpen() ? input.value.trim() : "";
       const cat = category;
       clearQ.hidden = !input.value;
-      if (!list) {
-        setStatus(q ? `Press Enter to search ${cat ? names[cat] : "all posts"}` : "");
-        return done();
-      }
+      if (!list) { setHint(q && edited ? `Press Enter to search ${cat ? names[cat] : "all posts"}` : ""); return done(); }
       // How many posts are showing: only when they're narrowed down, by a category or a search
       const count = (n) => n ? `Showing ${n} post${n === 1 ? "" : "s"}` : "No posts found";
       if (!q) { const n = showPosts(cat, null); setStatus(cat ? count(n) : "", !!cat); return done(); }
@@ -195,6 +197,7 @@
     }
 
     input.addEventListener("input", () => {
+      edited = true;
       store.set("search-q", input.value);
       clearTimeout(timer); timer = setTimeout(applyFilter, 120);
     });

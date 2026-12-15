@@ -93,6 +93,10 @@
       </button>
       {%- endif %}
     </nav>
+    {%- if search %}
+    {#- On a post, under the search box: "Press Enter to search all posts" (filter-bar.njk) #}
+    <p class="search-hint" aria-live="polite" hidden></p>
+    {%- endif %}
   </header>
 
   {%- if search %}
