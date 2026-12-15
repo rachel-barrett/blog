@@ -112,9 +112,12 @@
   </footer>
   </div>
   <script>
-    // "Blog" starts afresh: all posts, with the search (filter-bar.njk) cleared and hidden
+    // On the list of posts, "Blog" starts afresh: all posts, with the search (filter-bar.njk)
+    // cleared and hidden. From anywhere else it goes back to the list as it was left: the search
+    // is remembered, and from a post with a category it goes to that category (filter-bar.njk).
     document.querySelector(".blog-link").addEventListener("click", (e) => {
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;   // opening it elsewhere
+      if (!document.querySelector(".post-list")) return;
       try { sessionStorage.removeItem("search-q"); sessionStorage.removeItem("search-open"); } catch {}
     });
   </script>

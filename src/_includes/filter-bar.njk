@@ -233,6 +233,8 @@
       catName.textContent = category ? names[category] : "";
       catLink.href = category ? `/category/${category}/` : "";
       for (const a of tags.querySelectorAll("[data-category]")) a.toggleAttribute("aria-current", a.dataset.category === category);
+      // On a post, "Blog" goes back to the list in this category (base.njk)
+      if (!list) document.querySelector(".blog-link").href = category ? `/category/${category}/` : "/";
       setAllShown(false);
       if (ready) { syncAddress({ push }); applyFilter(); }
     }
