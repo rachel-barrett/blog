@@ -1,18 +1,20 @@
 {#-
-  Search & categories, shown when the Search button is on:
-  - The search box (#search-form, in the menu in base.njk; on phones on its own line under the
-    menu). On a page with a post list it filters that list in place and highlights the words that
-    matched; on other pages Enter takes you to the list with the search applied.
-  - This bar under the menu: a round button (⊙, a dot in a circle) that opens a menu of
-    all categories (and "Clear category"), then the selected category (a category page, or a
-    post opened with ?in=<category>) as a heading, which links to the category's page; and on the right, how many posts are showing.
-  A category is part of the search: a category page or a post opened with ?in= always has the bar
-  on. Turning Search off shows all posts again but remembers the search and the category, which
-  come back when it's turned on. They're remembered for the browser tab (sessionStorage), so they
-  also survive following a link. On a list page the address follows the category (/category/<slug>/
-  or /), changed in place: a category page has every post, with the others hidden. The head script
-  in base.njk sets the classes on <html> before the page is drawn, so a restored bar doesn't flash.
-  Also opens with the "/" key, and for old WordPress search links (/?s=term).
+  Search & categories on Blog pages:
+  - This bar under the menu, always shown: a round button (⊙, a dot in a circle) that opens a menu
+    of all categories (and "Clear category"), then the selected category (a category page, or a
+    post opened with ?in=<category>) as a heading, which links to the category's page; and on the
+    right, how many posts are showing.
+  - The search box (#search-form, in the menu in base.njk; on the narrowest phones on its own line
+    under it), shown and hidden by the Search button. On a page with a post list it filters that
+    list in place and highlights the words that matched; on other pages Enter takes you to the
+    list with the search applied. Hiding it stops the search filtering the list, but keeps the
+    search for when it's shown again.
+  The category is the page's: on a list page it changes in place, and the address follows it
+  (/category/<slug>/ or /); a category page has every post, with the others hidden. Whether the
+  search box is shown, and the search, are remembered for the browser tab (sessionStorage), so
+  they survive following a link; the head script in base.njk shows the box before the page is
+  drawn, so it doesn't flash. Also opens with the "/" key, and for old WordPress search links
+  (/?s=term).
 #}
 {%- set catPage = category.slug if (category and category.slug) else "" %}
 <div id="filter-bar" class="filter-bar{% if catPage %} has-category{% endif %}" data-category-page="{{ catPage }}" data-site-title="{{ site.title }}">
@@ -50,7 +52,6 @@
     const form = document.getElementById("search-form");
     const input = document.getElementById("search-input");
     const clearQ = form.querySelector(".search-clear");
-    const inBar = (el) => bar.contains(el) || form.contains(el);
     const status = bar.querySelector(".filter-status");
     const catName = bar.querySelector(".cat-name");
     const catLink = bar.querySelector(".cat-label");
@@ -59,7 +60,7 @@
     const names = Object.fromEntries([...menu.querySelectorAll("[data-category]")]
       .map((a) => [a.dataset.category, a.firstElementChild.textContent]));
     let list, items = [], ready = false;                // the post list comes after this script
-    let category = null;                                // the selected category (applies while Search is on)
+    let category = null;                                // the selected category
     let pagefind, latest = 0, timer;
 
     const store = {
@@ -67,7 +68,6 @@
       set: (k, v) => { try { v ? sessionStorage.setItem(k, v) : sessionStorage.removeItem(k); } catch {} },
     };
     const isOpen = () => root.classList.contains("filter-open");
-    const activeCategory = () => isOpen() ? category : null;
     const done = () => root.classList.remove("filter-pending");
     setTimeout(done, 2500);   // never leave the list hidden if search is slow or fails
 
@@ -143,14 +143,14 @@
     async function applyFilter() {
       const id = ++latest;
       const q = isOpen() ? input.value.trim() : "";
-      const cat = activeCategory();
+      const cat = category;
       clearQ.hidden = !input.value;
       if (!list) {
         status.textContent = q ? `Press Enter to search ${cat ? names[cat] : "all posts"}` : "";
         return done();
       }
-      // How many posts are showing, for the category alone too (only while the bar is open)
-      const count = (n) => !isOpen() ? "" : n ? `Showing ${n} post${n === 1 ? "" : "s"}` : "No posts found";
+      // How many posts are showing (in the category, and matching the search if it's on)
+      const count = (n) => n ? `Showing ${n} post${n === 1 ? "" : "s"}` : "No posts found";
       if (!q) { status.textContent = count(showPosts(cat, null)); return done(); }
       try {
         pagefind ??= await import("/pagefind/pagefind.js");
@@ -180,7 +180,7 @@
     // On a list page the address is the category's page (or the home page); on a post it's
     // ?in=<category> when the post is in the category (post.njk decides).
     function syncAddress({ push = false } = {}) {
-      const cat = activeCategory();
+      const cat = category;
       if (!list) { document.dispatchEvent(new CustomEvent("category-set", { detail: cat })); return; }
       const path = cat ? `/category/${cat}/` : "/";
       if (path !== location.pathname) history[push ? "pushState" : "replaceState"](null, "", path);
@@ -190,14 +190,13 @@
     // Back and forward between categories changed in place
     addEventListener("popstate", () => {
       const m = location.pathname.match(/^\/category\/([^/]+)\/$/);
-      if (m) { setCategory(m[1]); if (!isOpen()) setOpen(true, { focus: false }); }
+      if (m) setCategory(m[1]);
       else if (list) setCategory(null);
     });
 
     // ---- Category --------------------------------------------------------------------------
     function setCategory(slug, { push = false } = {}) {
       category = slug && names[slug] ? slug : null;
-      store.set("search-cat", category);
       bar.classList.toggle("has-category", !!category);
       catName.textContent = category ? names[category] : "";
       catLink.href = category ? `/category/${category}/` : "";
@@ -207,12 +206,11 @@
     menu.querySelector(".cat-clear").addEventListener("click", () => { setMenu(false); setCategory(null, { push: true }); pick.focus(); });
     // The heading links to the category's page; on a list page that's where you are already
     catLink.addEventListener("click", (e) => { if (list) e.preventDefault(); });
-    // Choosing a category: on a list page, in place; elsewhere, go to its page (which opens the bar)
+    // Choosing a category: on a list page, in place; elsewhere, go to its page
     function chooseCategory(e, slug) {
       if (!list || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
       e.preventDefault();
       setMenu(false);
-      if (!isOpen()) setOpen(true, { focus: false });
       setCategory(slug, { push: true });
     }
     menu.addEventListener("click", (e) => {
@@ -244,10 +242,10 @@
       links[(i + links.length) % links.length].focus();
     });
 
-    // ---- Showing and hiding the bar --------------------------------------------------------
-    // Off shows all posts; the search and category are kept for when it's turned back on.
-    // It slides open and shut like a drawer; once open, "filter-settled" stops it clipping the
-    // category menu (style.css).
+    // ---- Showing and hiding the search box ------------------------------------------------
+    // Hidden, the search doesn't filter the list, but it's kept for when the box is shown again.
+    // The box grows out of the menu (or slides down under it); once open, "filter-settled" stops
+    // it clipping its focus ring (style.css).
     let settleTimer;
     function setOpen(open, { focus = true, animate = true } = {}) {
       clearTimeout(settleTimer);
@@ -256,24 +254,23 @@
       root.classList.toggle("filter-open", open);
       toggle.setAttribute("aria-expanded", String(open));
       store.set("search-open", open ? "1" : "");
-      if (!open) setMenu(false);
-      if (ready) { syncAddress(); applyFilter(); }
+      if (ready) applyFilter();
       if (open && focus) input.focus({ preventScroll: true });
-      else if (!open && inBar(document.activeElement)) toggle.focus();
+      else if (!open && form.contains(document.activeElement)) toggle.focus();
     }
     toggle.addEventListener("click", () => setOpen(!isOpen()));
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
         if (!menu.hidden) { setMenu(false); pick.focus(); }
-        else if (isOpen() && inBar(e.target)) setOpen(false);
+        else if (isOpen() && form.contains(e.target)) setOpen(false);
       }
       const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable;
       if (e.key === "/" && !typing && !e.metaKey && !e.ctrlKey) { e.preventDefault(); isOpen() ? input.focus() : setOpen(true); }
     });
 
     // ---- Starting up -----------------------------------------------------------------------
-    // The category in the address (a category page, or ?in= on a post, which post.njk has already
-    // dropped if the post isn't in it) turns Search on; otherwise restore the tab's last state.
+    // The category is the address's (a category page, or ?in= on a post, which post.njk has
+    // already dropped if the post isn't in it); the search box is as it was left in this tab.
     document.addEventListener("DOMContentLoaded", () => {
       list = document.querySelector(".post-list");
       bar.classList.toggle("has-list", !!list);
@@ -282,10 +279,9 @@
       const s = params.get("s");                        // old WordPress search links: /?s=term
       if (s) store.set("search-q", s);
       input.value = store.get("search-q");
-      const fromAddress = bar.dataset.categoryPage || params.get("in");
-      setCategory(fromAddress || store.get("search-cat"));
+      setCategory(bar.dataset.categoryPage || params.get("in"));
       ready = true;
-      setOpen(!!(s || fromAddress || store.get("search-open")), { focus: !!s, animate: false });
+      setOpen(!!(s || store.get("search-open")), { focus: !!s, animate: false });
     });
   })();
 </script>

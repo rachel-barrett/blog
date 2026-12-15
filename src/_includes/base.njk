@@ -20,19 +20,17 @@
   <link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="{{ site.url }}/feed/">
   <link rel="sitemap" type="application/xml" href="/sitemap.xml">
   <link rel="stylesheet" href="/css/style.css">
-  {#- Show the search bar (filter-bar.njk) before the page is drawn, so it doesn't flash: when
-      it was on, for an old /?s= search link, and always with a category (a category page, or a
-      post opened with ?in=), since a category is part of the search. While a restored search or
-      category is applied to the post list, the list is hidden (filter-pending). #}
+  {#- Show the search box (filter-bar.njk) before the page is drawn, so it doesn't flash: when it
+      was left open, or for an old /?s= search link. While a restored search is applied to the
+      post list, the list is hidden (filter-pending). #}
   {%- if search %}
   <script>
     (() => {
-      const params = new URLSearchParams(location.search), s = params.get("s");
+      const s = new URLSearchParams(location.search).get("s");
       const store = (k) => { try { return sessionStorage.getItem(k); } catch { return null; } };
-      const category = location.pathname.startsWith("/category/") || params.has("in");
-      if (s || category || store("search-open")) {
+      if (s || store("search-open")) {
         document.documentElement.classList.add("filter-open");
-        if (s || store("search-q") || store("search-cat")) document.documentElement.classList.add("filter-pending");
+        if (s || store("search-q")) document.documentElement.classList.add("filter-pending");
       }
     })();
   </script>
@@ -89,9 +87,9 @@
         <input type="search" id="search-input" placeholder="Search posts" aria-label="Search posts" autocomplete="off" spellcheck="false">
         <button type="button" class="clear-x search-clear" aria-label="Clear search" hidden>×</button>
       </form>
-      <button type="button" class="search-toggle" aria-controls="search-form filter-bar" aria-expanded="false" aria-label="Search and categories">
+      <button type="button" class="search-toggle" aria-controls="search-form" aria-expanded="false" aria-label="Search">
         <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-        <svg class="search-chevron" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Search</span>
       </button>
       {%- endif %}
     </nav>

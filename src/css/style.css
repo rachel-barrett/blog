@@ -94,24 +94,24 @@ a { color: var(--accent); text-underline-offset: 0.15em; }
 /* A single centred column, like a LaTeX page. */
 .site { max-width: var(--page); margin: 0 auto; padding: 0 1.25rem; }
 
-/* Header button that shows the search bar; blue while it's on */
+/* Header button that shows the search box; blue while it's shown */
 .site-header nav { align-items: center; }
 .search-toggle {
   display: inline-flex; align-items: center; gap: 0.35rem; padding: 0; border: 0; background: none; cursor: pointer;
   font: inherit; color: var(--muted);
 }
 .search-toggle:hover, .filter-open .search-toggle { color: var(--accent); }
-/* Points down to open the drawer, and turns to point up while it's open */
-.search-chevron { margin-left: -0.1rem; transition: transform 0.25s ease; }
-.filter-open .search-chevron { transform: rotate(180deg); }
-@media (prefers-reduced-motion: reduce) { .search-chevron { transition: none; } }
+/* On phones just the icon, so the search box still fits in the menu */
+@media (max-width: 30rem) {
+  .search-toggle span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
 
-/* Search (filter-bar.njk), shown while the Search button is on. The search box sits in the menu,
-   just before the button, and grows out of it; on the narrowest phones, where it wouldn't fit (the
-   menu needs about 200px plus 7rem for the box), it slides open on its own line under the menu. Under the menu, the category bar (category on the left, how many posts are showing on the right)
-   slides open like a drawer: its height animates from 0 (grid rows 0fr → 1fr), pushing the posts
-   down. While they move, both are clipped; once open (.filter-settled) they aren't, so the
-   category menu can hang below and the search box's focus ring shows. */
+/* Search & categories (filter-bar.njk). The search box, shown while the Search button is on, sits
+   in the menu just before the button and grows out of it; on the narrowest phones, where it
+   wouldn't fit (the menu needs about 200px plus 7rem for the box), it slides open on its own line
+   under the menu. While it moves it's clipped; once open (.filter-settled) it isn't, so its focus
+   ring shows. Under the menu, always: the category bar (category on the left, how many posts are
+   showing on the right). */
 .search-box {
   position: relative; flex: 0 1 9rem; max-width: 0; margin: -0.4rem -0.65rem -0.4rem auto; overflow: hidden;   /* close to the button */
   opacity: 0; visibility: hidden;
@@ -128,17 +128,9 @@ a { color: var(--accent); text-underline-offset: 0.15em; }
   .filter-open .search-box { max-width: none; max-height: 3rem; margin-top: 0.75rem; transition: max-height 0.25s ease, margin 0.25s ease, opacity 0.2s ease 0.05s; }
 }
 .filter-settled .search-box { overflow: visible; }
-.filter-bar {
-  display: grid; grid-template-rows: 0fr; margin: 0; opacity: 0; visibility: hidden; font-family: var(--sans);
-  transition: grid-template-rows 0.25s ease, margin 0.25s ease, opacity 0.2s ease, visibility 0s linear 0.25s;
-}
-.filter-open .filter-bar {
-  grid-template-rows: 1fr; margin: -0.35rem 0 2rem; opacity: 1; visibility: visible;
-  transition: grid-template-rows 0.25s ease, margin 0.25s ease, opacity 0.2s ease 0.05s;
-}
-.filter-inner { min-height: 0; overflow: hidden; }
-.filter-settled .filter-inner { overflow: visible; }
-@media (prefers-reduced-motion: reduce) { .filter-bar, .filter-open .filter-bar, .search-box, .filter-open .search-box { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .search-box, .filter-open .search-box { transition: none; } }
+/* Margins: top, the space under the menu; bottom, the space before the posts */
+.filter-bar { margin: -0.35rem 0 2rem; font-family: var(--sans); }
 /* "Showing N posts" goes onto its own line when it doesn't fit beside the category (the category
    is only cut short (…) if it's too long for a line by itself) */
 .filter-inner { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 1rem; min-width: 0; }
