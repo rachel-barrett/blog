@@ -109,7 +109,8 @@ a { color: var(--accent); text-underline-offset: 0.15em; }
 
 /* Search bar (filter-bar.njk): category on the left, search box on the right, under the button.
    Shown while Search is on; on a category page the category title always shows, as its heading. */
-.filter-bar { display: none; margin: 1.15rem 0 0; font-family: var(--sans); }
+/* Closer to the menu than to the posts: it belongs with the menu */
+.filter-bar { display: none; margin: -0.35rem 0 0.35rem; font-family: var(--sans); }
 .filter-open .filter-bar, .filter-bar.cat-page { display: block; }
 /* Category and search always share one line: a long category name is cut short (…) instead */
 .filter-row { display: flex; align-items: center; gap: 1rem; }
