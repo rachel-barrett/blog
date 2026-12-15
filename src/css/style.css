@@ -170,7 +170,7 @@ button.cat-pick:hover .cat-ring, .cat-pick[aria-expanded="true"] .cat-ring { tra
 .cats-expanded .cat-tags { max-height: none; }
 .cat-tags a {
   display: block; padding: 0 0.45rem; font-size: 0.75rem; line-height: 1.45rem; white-space: nowrap;
-  color: var(--text); text-decoration: none; border: 1px solid var(--rule); border-radius: 4px;
+  color: var(--text); text-decoration: none; border: 1px solid color-mix(in srgb, var(--text) 18%, var(--rule)); border-radius: 4px;
 }
 .cat-tags .count { margin-left: 0.15rem; color: var(--muted); font-variant-numeric: tabular-nums; }
 .cat-tags a:hover { border-color: var(--accent); color: var(--accent); }
