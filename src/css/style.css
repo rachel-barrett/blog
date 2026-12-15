@@ -135,16 +135,17 @@ a { color: var(--accent); text-underline-offset: 0.15em; }
 .filter-pending .post-list { visibility: hidden; }
 
 /* Category tags: "Evolution 6". Two lines show; the rest are behind "See more" (.cats-expanded).
-   A tag is 1.45rem + its border tall, with 0.4rem between lines. The 2px padding (taken back by
-   the margin) keeps focus rings from being cut off. */
+   A tag is 1.45rem + its border tall, with --gap between tags and lines. The 2px padding (taken
+   back by the margin) keeps focus rings from being cut off. */
 .cat-tags {
-  position: relative; display: flex; flex-wrap: wrap; gap: 0.4rem; list-style: none; margin: -2px; padding: 2px;
-  max-height: calc(2 * (1.45rem + 2px) + 0.4rem + 4px); overflow: hidden;
+  --gap: 0.3rem;
+  position: relative; display: flex; flex-wrap: wrap; gap: var(--gap); list-style: none; margin: -2px; padding: 2px;
+  max-height: calc(2 * (1.45rem + 2px) + var(--gap) + 4px); overflow: hidden;
 }
 .cats-expanded .cat-tags { max-height: none; }
 .cat-tags a {
-  display: block; padding: 0 0.6rem; font-size: 0.8rem; line-height: 1.45rem; white-space: nowrap;
-  color: var(--text); text-decoration: none; border: 1px solid var(--rule); border-radius: 999px;
+  display: block; padding: 0 0.45rem; font-size: 0.8rem; line-height: 1.45rem; white-space: nowrap;
+  color: var(--text); text-decoration: none; border: 1px solid var(--rule); border-radius: 4px;
 }
 .cat-tags .count { margin-left: 0.15rem; color: var(--muted); font-variant-numeric: tabular-nums; }
 .cat-tags a:hover { border-color: var(--accent); color: var(--accent); }
