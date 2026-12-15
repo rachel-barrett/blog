@@ -130,7 +130,7 @@ a { color: var(--accent); text-underline-offset: 0.15em; }
 .filter-settled .search-box { overflow: visible; }
 @media (prefers-reduced-motion: reduce) { .search-box, .filter-open .search-box { transition: none; } }
 /* Margins: top, the space under the menu; bottom, the space before the posts */
-.filter-bar { margin: -0.35rem 0 2rem; font-family: var(--sans); }
+.filter-bar { margin: 0 0 2rem; font-family: var(--sans); }
 /* Until a restored search has been applied, so the unfiltered list doesn't flash */
 .filter-pending .post-list { visibility: hidden; }
 
