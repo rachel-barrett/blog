@@ -110,8 +110,20 @@ a { color: var(--accent); text-underline-offset: 0.15em; }
 /* Search bar (filter-bar.njk): category on the left, search box on the right, under the button.
    Shown while Search is on; on a category page the category title always shows, as its heading. */
 /* Closer to the menu than to the posts: it belongs with the menu */
-.filter-bar { display: none; margin: -0.35rem 0 0.35rem; font-family: var(--sans); }
-.filter-open .filter-bar { display: block; }
+/* It slides open like a drawer: its height animates from 0 (grid rows 0fr → 1fr), pushing the
+   posts down. While moving its contents are clipped; once open (.filter-settled) they aren't, so
+   the category menu can hang below it. */
+.filter-bar {
+  display: grid; grid-template-rows: 0fr; margin: 0; opacity: 0; visibility: hidden; font-family: var(--sans);
+  transition: grid-template-rows 0.25s ease, margin 0.25s ease, opacity 0.2s ease, visibility 0s linear 0.25s;
+}
+.filter-open .filter-bar {
+  grid-template-rows: 1fr; margin: -0.35rem 0 0.35rem; opacity: 1; visibility: visible;
+  transition: grid-template-rows 0.25s ease, margin 0.25s ease, opacity 0.2s ease 0.05s;
+}
+.filter-inner { min-height: 0; overflow: hidden; }
+.filter-settled .filter-inner { overflow: visible; }
+@media (prefers-reduced-motion: reduce) { .filter-bar, .filter-open .filter-bar { transition: none; } }
 /* Category and search always share one line: a long category name is cut short (…) instead */
 .filter-row { display: flex; align-items: center; gap: 1rem; }
 .filter-bar:not(.has-category) .cat-current,
@@ -148,6 +160,7 @@ a { color: var(--accent); text-underline-offset: 0.15em; }
   font: 400 1.25rem/1 var(--sans); color: var(--muted); background: none; cursor: pointer;
 }
 .clear-x:hover { color: var(--text); }
+.clear-x[hidden] { display: none; }
 
 /* Search box (our own UI on Pagefind's search API) */
 .search-box { position: relative; margin: 0 0 0 auto; flex: 0 1 12rem; min-width: 7.5rem; }

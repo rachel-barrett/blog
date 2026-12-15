@@ -14,6 +14,7 @@
 #}
 {%- set catPage = category.slug if (category and category.slug) else "" %}
 <div id="filter-bar" class="filter-bar{% if catPage %} has-category{% endif %}" data-category-page="{{ catPage }}" data-site-title="{{ site.title }}">
+  <div class="filter-inner">
   <div class="filter-row">
   <div class="filter-cat">
     {%- set tag = "h1" if catPage else "p" %}
@@ -44,6 +45,7 @@
   </form>
   </div>
   <p class="filter-status" aria-live="polite"></p>
+  </div>
 </div>
 
 <script>
@@ -240,7 +242,13 @@
 
     // ---- Showing and hiding the bar --------------------------------------------------------
     // Off shows all posts; the search and category are kept for when it's turned back on.
-    function setOpen(open, { focus = true } = {}) {
+    // It slides open and shut like a drawer; once open, "filter-settled" stops it clipping the
+    // category menu (style.css).
+    let settleTimer;
+    function setOpen(open, { focus = true, animate = true } = {}) {
+      clearTimeout(settleTimer);
+      root.classList.toggle("filter-settled", open && !animate);
+      if (open && animate) settleTimer = setTimeout(() => root.classList.add("filter-settled"), 300);
       root.classList.toggle("filter-open", open);
       toggle.setAttribute("aria-expanded", String(open));
       store.set("search-open", open ? "1" : "");
@@ -272,7 +280,7 @@
       const fromAddress = bar.dataset.categoryPage || params.get("in");
       setCategory(fromAddress || store.get("search-cat"));
       ready = true;
-      setOpen(!!(s || fromAddress || store.get("search-open")), { focus: !!s });
+      setOpen(!!(s || fromAddress || store.get("search-open")), { focus: !!s, animate: false });
     });
   })();
 </script>
