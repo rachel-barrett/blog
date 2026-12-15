@@ -60,14 +60,11 @@ jobs:
           ots stamp "$name"
 
       - name: Upgrade any pending proofs
+        id: proofs
         run: |
           shopt -s nullglob
           for f in timestamps/*.ots; do ots upgrade "$f" || true; done
           rm -f timestamps/*.bak
-
-      - name: Check whether any proofs are new or upgraded
-        id: proofs
-        run: |
           if [ -n "$(git status --porcelain timestamps)" ]; then
             git status --short timestamps
             echo "changed=true" >> "$GITHUB_OUTPUT"
