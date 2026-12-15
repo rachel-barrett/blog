@@ -1,9 +1,9 @@
 {#-
   Search & categories on Blog pages:
-  - This bar under the menu, always shown: a round button (⊙, a dot in a circle) that opens a menu
-    of all categories (and "Clear category"), then the selected category (a category page, or a
-    post opened with ?in=<category>) as a heading, which links to the category's page; and on the
-    right, how many posts are showing.
+  - This bar under the menu, always shown: every category as a tag with its number of posts,
+    starting with "All"; the selected one (a category page, or a post opened with ?in=<category>)
+    is highlighted, and clicking it again clears it. Over two lines, the rest are hidden behind
+    "See more". Under them, how many posts are showing.
   - The search box (#search-form, in the menu in base.njk; on the narrowest phones on its own line
     under it), shown and hidden by the Search button. On a page with a post list it filters that
     list in place and highlights the words that matched; on other pages Enter takes you to the
@@ -18,27 +18,24 @@
 #}
 {%- set catPage = category.slug if (category and category.slug) else "" %}
 <div id="filter-bar" class="filter-bar{% if catPage %} has-category{% endif %}" data-category-page="{{ catPage }}" data-site-title="{{ site.title }}">
-  <div class="filter-inner">
-  <div class="filter-cat">
-    <button type="button" class="cat-pick" aria-expanded="false" aria-controls="cat-menu" aria-label="Choose a category">
-      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle class="cat-ring" cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="3.2" fill="currentColor"/></svg>
-      <span class="cat-pick-label">Categories</span>
-    </button>
-    {%- set tag = "h1" if catPage else "p" %}
-    <{{ tag }} class="cat-current">
-      <a class="cat-label" href="{{ ('/category/' + catPage + '/') if catPage }}">Category: <span class="cat-name">{{ category.name if catPage }}</span></a>
-    </{{ tag }}>
-    <ul id="cat-menu" class="cat-menu" hidden>
-      <li class="cat-clear-item"><button type="button" class="cat-clear">Clear category</button></li>
+  {#- A category page's heading, for screen readers and search engines (the tags show the category) #}
+  {%- if catPage %}
+  <h1 class="visually-hidden">Category: <span class="cat-name">{{ category.name }}</span></h1>
+  {%- endif %}
+  <nav aria-label="Categories">
+    <ul class="cat-tags">
+      <li><a href="/" data-category=""{% if not catPage %} aria-current="true"{% endif %}>All <span class="count">{{ collections.posts.length }}</span></a></li>
       {%- for c in categoryList %}
       {%- set n = (collections.posts | byCategory(c.slug)).length %}
       {%- if n %}
-      <li><a href="/category/{{ c.slug }}/" data-category="{{ c.slug }}"{% if c.slug == catPage %} aria-current="true"{% endif %}><span>{{ c.name }}</span> <span class="count">{{ n }}</span></a></li>
+      <li><a href="/category/{{ c.slug }}/" data-category="{{ c.slug }}" data-name="{{ c.name }}"{% if c.slug == catPage %} aria-current="true"{% endif %}>{{ c.name }} <span class="count">{{ n }}</span></a></li>
       {%- endif %}
       {%- endfor %}
     </ul>
-  </div>
-  <p class="filter-status" aria-live="polite"></p>
+  </nav>
+  <div class="cat-foot">
+    <button type="button" class="cat-more" aria-expanded="false" hidden>See more</button>
+    <p class="filter-status" aria-live="polite"></p>
   </div>
 </div>
 
@@ -53,12 +50,10 @@
     const input = document.getElementById("search-input");
     const clearQ = form.querySelector(".search-clear");
     const status = bar.querySelector(".filter-status");
-    const catName = bar.querySelector(".cat-name");
-    const catLink = bar.querySelector(".cat-label");
-    const pick = bar.querySelector(".cat-pick");
-    const menu = document.getElementById("cat-menu");
-    const names = Object.fromEntries([...menu.querySelectorAll("[data-category]")]
-      .map((a) => [a.dataset.category, a.firstElementChild.textContent]));
+    const catName = bar.querySelector(".cat-name");      // a category page's heading
+    const tags = bar.querySelector(".cat-tags");
+    const more = bar.querySelector(".cat-more");
+    const names = Object.fromEntries([...tags.querySelectorAll("[data-name]")].map((a) => [a.dataset.category, a.dataset.name]));
     let list, items = [], ready = false;                // the post list comes after this script
     let category = null;                                // the selected category
     let pagefind, latest = 0, timer;
@@ -198,49 +193,43 @@
     function setCategory(slug, { push = false } = {}) {
       category = slug && names[slug] ? slug : null;
       bar.classList.toggle("has-category", !!category);
-      catName.textContent = category ? names[category] : "";
-      catLink.href = category ? `/category/${category}/` : "";
-      for (const a of menu.querySelectorAll("[data-category]")) a.toggleAttribute("aria-current", a.dataset.category === category);
+      if (catName) catName.textContent = category ? names[category] : "all posts";
+      for (const a of tags.querySelectorAll("[data-category]")) a.toggleAttribute("aria-current", a.dataset.category === (category || ""));
+      checkMore();
       if (ready) { syncAddress({ push }); applyFilter(); }
     }
-    menu.querySelector(".cat-clear").addEventListener("click", () => { setMenu(false); setCategory(null, { push: true }); pick.focus(); });
-    // The heading links to the category's page; on a list page that's where you are already
-    catLink.addEventListener("click", (e) => { if (list) e.preventDefault(); });
     // Choosing a category: on a list page, in place; elsewhere, go to its page
     function chooseCategory(e, slug) {
       if (!list || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
       e.preventDefault();
-      setMenu(false);
       setCategory(slug, { push: true });
     }
-    menu.addEventListener("click", (e) => {
+    // Clicking the selected tag again clears it
+    tags.addEventListener("click", (e) => {
       const a = e.target.closest("[data-category]");
-      if (a) chooseCategory(e, a.dataset.category);
+      if (a) chooseCategory(e, a.dataset.category === category ? null : a.dataset.category);
     });
-    // The category links under each post in the list do the same
+    // The category links under each post in the list choose that category too
     document.addEventListener("click", (e) => {
       const a = e.target.closest(".post-list a[rel~=category]");
       if (a) chooseCategory(e, a.pathname.split("/")[2]);
     });
 
-    function setMenu(open) {
-      menu.hidden = !open;
-      pick.setAttribute("aria-expanded", String(open));
+    // Two lines of tags, and "See more" for the rest; opened anyway if the selected one is hidden
+    let expanded = false;
+    function checkMore() {
+      bar.classList.remove("cats-expanded");               // measure the two lines
+      const overflows = tags.scrollHeight > tags.clientHeight + 1;
+      const selected = tags.querySelector("[aria-current]");
+      if (overflows && selected && selected.offsetTop >= tags.clientHeight) expanded = true;
+      bar.classList.toggle("cats-expanded", overflows && expanded);
+      more.hidden = !overflows;
+      more.textContent = expanded ? "See less" : "See more";
+      more.setAttribute("aria-expanded", String(expanded));
     }
-    // The menu's items, without "Clear category" when there's no category to clear
-    const menuItems = () => [...menu.querySelectorAll("a, button")].filter((el) => el.offsetParent);
-    pick.addEventListener("click", () => {
-      setMenu(menu.hidden);
-      if (!menu.hidden) menuItems()[0].focus();
-    });
-    document.addEventListener("click", (e) => { if (!menu.hidden && !e.target.closest(".filter-cat")) setMenu(false); });
-    menu.addEventListener("keydown", (e) => {                       // arrow keys move through the menu
-      if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
-      e.preventDefault();
-      const links = menuItems();
-      const i = links.indexOf(document.activeElement) + (e.key === "ArrowDown" ? 1 : -1);
-      links[(i + links.length) % links.length].focus();
-    });
+    more.addEventListener("click", () => { expanded = !expanded; checkMore(); });
+    addEventListener("resize", checkMore);
+    addEventListener("load", checkMore);                  // once the fonts are in
 
     // ---- Showing and hiding the search box ------------------------------------------------
     // Hidden, the search doesn't filter the list, but it's kept for when the box is shown again.
@@ -261,8 +250,7 @@
     toggle.addEventListener("click", () => setOpen(!isOpen()));
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
-        if (!menu.hidden) { setMenu(false); pick.focus(); }
-        else if (isOpen() && form.contains(e.target)) setOpen(false);
+        if (isOpen() && form.contains(e.target)) setOpen(false);
       }
       const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable;
       if (e.key === "/" && !typing && !e.metaKey && !e.ctrlKey) { e.preventDefault(); isOpen() ? input.focus() : setOpen(true); }
@@ -273,7 +261,6 @@
     // already dropped if the post isn't in it); the search box is as it was left in this tab.
     document.addEventListener("DOMContentLoaded", () => {
       list = document.querySelector(".post-list");
-      bar.classList.toggle("has-list", !!list);
       items = list ? [...list.querySelectorAll(".post-summary")] : [];
       const params = new URLSearchParams(location.search);
       const s = params.get("s");                        // old WordPress search links: /?s=term

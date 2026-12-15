@@ -131,46 +131,33 @@ a { color: var(--accent); text-underline-offset: 0.15em; }
 @media (prefers-reduced-motion: reduce) { .search-box, .filter-open .search-box { transition: none; } }
 /* Margins: top, the space under the menu; bottom, the space before the posts */
 .filter-bar { margin: -0.35rem 0 2rem; font-family: var(--sans); }
-/* "Showing N posts" goes onto its own line when it doesn't fit beside the category (the category
-   is only cut short (…) if it's too long for a line by itself) */
-.filter-inner { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 1rem; min-width: 0; }
-.filter-bar:not(.has-category) .cat-current,
-.filter-bar.has-category .cat-pick-label { display: none; }
 /* Until a restored search has been applied, so the unfiltered list doesn't flash */
 .filter-pending .post-list { visibility: hidden; }
 
-.filter-cat { position: relative; display: flex; align-items: center; gap: 0.5rem; min-width: 0; max-width: 100%; }
-/* The round button that opens the category menu (⊙: a dot in a circle), labelled
-   "Categories" when none is chosen */
-.cat-pick {
-  display: inline-flex; align-items: center; gap: 0.4rem; flex-shrink: 0; padding: 0; border: 0; background: none;
-  font: 400 0.9rem/1.5 var(--sans); color: var(--muted); cursor: pointer;
+/* Category tags: "Evolution 6". Two lines show; the rest are behind "See more" (.cats-expanded).
+   A tag is 1.45rem + its border tall, with 0.4rem between lines. The 2px padding (taken back by
+   the margin) keeps focus rings from being cut off. */
+.cat-tags {
+  position: relative; display: flex; flex-wrap: wrap; gap: 0.4rem; list-style: none; margin: -2px; padding: 2px;
+  max-height: calc(2 * (1.45rem + 2px) + 0.4rem + 4px); overflow: hidden;
 }
-.cat-pick svg { display: block; }
-/* On hover (and while the menu is open) the ring closes in a little around the dot */
-.cat-ring { transform-box: fill-box; transform-origin: center; transition: transform 0.2s ease; }
-.cat-pick:hover .cat-ring, .cat-pick[aria-expanded="true"] .cat-ring { transform: scale(0.8); }
-@media (prefers-reduced-motion: reduce) { .cat-ring { transition: none; } }
-.cat-pick:hover, .cat-pick[aria-expanded="true"], .has-category .cat-pick { color: var(--accent); }   /* blue while a category is chosen */
-/* The selected category, as a heading (a category page's own heading): "Category: Evolution" */
-.cat-current { display: flex; align-items: center; min-width: 0; margin: 0; font: 700 1.05rem/1.3 var(--serif); color: var(--text); }
-.cat-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: inherit; text-decoration: none; }
-/* On a post it's a link back to the category's page, shown only by the pointer (on a list page
-   you're already there, so it isn't a link there) */
-.filter-bar.has-list .cat-label { cursor: default; }
-.cat-menu {
-  position: absolute; top: calc(100% + 0.35rem); left: 0; z-index: 20; min-width: 15rem;
-  list-style: none; margin: 0; padding: 0.35rem 0; font-size: 0.9rem;
-  background: var(--bg); border: 1px solid var(--rule); border-radius: 8px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+.cats-expanded .cat-tags { max-height: none; }
+.cat-tags a {
+  display: block; padding: 0 0.6rem; font-size: 0.8rem; line-height: 1.45rem; white-space: nowrap;
+  color: var(--text); text-decoration: none; border: 1px solid var(--rule); border-radius: 999px;
 }
-.cat-menu a, .cat-menu button { display: flex; justify-content: space-between; gap: 1.5rem; width: 100%; padding: 0.35rem 0.9rem; color: var(--text); text-decoration: none; }
-.cat-menu :is(a, button):hover, .cat-menu :is(a, button):focus-visible { background: color-mix(in srgb, var(--accent) 12%, transparent); color: var(--accent); outline: none; }
-.cat-menu a[aria-current] { font-weight: 600; }   /* the selected category */
-/* "Clear category", above the list (only when there's one to clear) */
-.cat-clear-item { margin-bottom: 0.35rem; padding-bottom: 0.35rem; border-bottom: 1px solid var(--rule); }
-.filter-bar:not(.has-category) .cat-clear-item { display: none; }
-.cat-menu button { font: inherit; text-align: left; color: var(--muted); background: none; border: 0; cursor: pointer; }
-.cat-menu .count { color: var(--muted); font-variant-numeric: tabular-nums; }
+.cat-tags .count { margin-left: 0.15rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.cat-tags a:hover { border-color: var(--accent); color: var(--accent); }
+/* The selected category (or "All") */
+.cat-tags a[aria-current] { color: var(--accent); border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.cat-tags a[aria-current] .count { color: inherit; }
+
+/* Under the tags: "See more" on the left, how many posts are showing on the right */
+.cat-foot { display: flex; align-items: baseline; gap: 1rem; }
+.cat-more, .filter-status { margin: 0.5rem 0 0; font-size: 0.8rem; }
+.cat-more { padding: 0; border: 0; background: none; font-family: inherit; color: var(--muted); cursor: pointer; }
+.cat-more:hover { color: var(--accent); }
+.cat-more[hidden] { display: none; }
 
 /* A small grey ×: clears the search */
 .clear-x {
@@ -197,12 +184,8 @@ a { color: var(--accent); text-underline-offset: 0.15em; }
 #search-input::-webkit-search-cancel-button { display: none; }
 #search-input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 20%, transparent); }
 .search-clear { position: absolute; right: 0.45rem; top: 50%; transform: translateY(-50%); }
-.filter-status { flex-shrink: 0; white-space: nowrap; margin: 0 0 0 auto; font-size: 0.8rem; color: var(--muted); text-align: right; }
+.filter-status { margin-left: auto; white-space: nowrap; color: var(--muted); }
 .filter-status:empty { display: none; }
-/* Narrowest phones, where everything is stacked: the count goes under the category */
-@media (max-width: 21.99rem) {
-  .filter-status { flex-basis: 100%; margin: 0; text-align: left; }
-}
 
 /* Words that matched the search, in the post list */
 mark.hit, .search-excerpt mark { color: inherit; background: color-mix(in srgb, var(--accent) 22%, transparent); border-radius: 2px; padding: 0 0.05em; }
