@@ -13,12 +13,6 @@
      line (checked on real posts). Because it's in ch, it stays right at any font size. */
   --measure: 54ch;
   --page: calc(var(--measure) + 2.5rem);   /* text column + side padding */
-  /* The page's width in rem, for sizing the panel beside it (--page is in ch, which only means
-     the right thing inside the page itself). 54ch of Iowan ≈ 30.1rem at any base size, + 2.5rem padding. */
-  --page-rem: 32.6rem;
-  /* Search & categories panel: 20rem when there's room, narrowing smoothly to 16rem with the
-     window, so its width never jumps (including when it switches to an overlay). */
-  --panel: clamp(16rem, calc(100vw - var(--page-rem) - 1.5rem), 20rem);
   --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
   --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
@@ -83,9 +77,7 @@ a { color: var(--accent); text-underline-offset: 0.15em; }
 @media (max-width: 30rem) {
   .site-title { font-size: 2.15rem; }
 }
-.site-header nav { display: flex; flex: 1; gap: 1.25rem; font-size: 0.9rem; }
-/* Search sits at the right-hand end of the menu */
-.site-header nav .panel-toggle { margin-left: auto; }
+.site-header nav { display: flex; flex: 1; gap: 0 1.25rem; font-size: 0.9rem; }
 .site-header nav a { color: var(--muted); text-decoration: none; }
 .site-header nav a:hover { color: var(--accent); }
 /* The section you're in */
@@ -100,97 +92,143 @@ a { color: var(--accent); text-underline-offset: 0.15em; }
 .site-footer p { margin: 0; }
 
 /* A single centred column, like a LaTeX page. */
-.site { max-width: var(--page); margin: 0 auto; padding: 0 1.25rem; transition: transform 0.25s ease; }
+.site { max-width: var(--page); margin: 0 auto; padding: 0 1.25rem; }
 
-/* Header button that opens the panel */
+/* Header button that shows the search box; blue while it's shown */
 .site-header nav { align-items: center; }
-.panel-toggle {
+.search-toggle {
   display: inline-flex; align-items: center; gap: 0.35rem; padding: 0; border: 0; background: none; cursor: pointer;
   font: inherit; color: var(--muted);
 }
-.panel-toggle:hover, .panel-toggle[aria-expanded="true"] { color: var(--accent); }
-
-/* Search & categories panel */
-.panel {
-  position: fixed; top: 0; right: 0; z-index: 20;
-  width: min(var(--panel), 88vw); height: 100vh; height: 100dvh; overflow-y: auto;
-  padding: 1.25rem 1.5rem 2rem; background: var(--bg); border-left: 1px solid var(--rule);
-  font-family: var(--sans); font-size: 0.9rem;
-  transform: translateX(100%); visibility: hidden;
-  transition: transform 0.25s ease, visibility 0s linear 0.25s;
-}
-.panel-open .panel { transform: none; visibility: visible; transition: transform 0.25s ease; }
-.panel-head { display: flex; justify-content: flex-end; margin: -0.25rem -0.5rem 0.25rem 0; }
-.panel-close { border: 0; background: none; font-size: 1.6rem; line-height: 1; color: var(--muted); cursor: pointer; padding: 0 0.25rem; }
-.panel-close:hover { color: var(--accent); }
-.panel-backdrop { display: none; }
-
-/* Room beside the text (from 47rem, about 750px; media queries count rem as 16px): the panel sits
-   alongside the page, which shifts left just enough. Below about 870px the panel narrows smoothly
-   with the window (16–20rem), and at 47rem the page meets the left edge exactly, the same position
-   as in overlay mode below, so nothing jumps when the layout switches. */
-@media (min-width: 47rem) {
-  .panel-open .site {
-    transform: translateX(calc(-1 * max(0px, var(--panel) + 1.5rem - (100vw - var(--page)) / 2)));
-  }
-}
-/* Not enough room: the panel opens in front of the page. */
-@media (max-width: 46.99rem) {
-  .panel { box-shadow: -8px 0 24px rgba(0, 0, 0, 0.12); }
-  .panel-backdrop { display: block; position: fixed; inset: 0; z-index: 10; background: rgba(0, 0, 0, 0.3);
-    opacity: 0; pointer-events: none; transition: opacity 0.25s ease; }
-  .panel-open .panel-backdrop { opacity: 1; pointer-events: auto; }
-  .panel-open { overflow: hidden; }
-  /* …and the page slides fully to the left edge, continuing on from the side-by-side shift */
-  .panel-open .site { transform: translateX(calc(-1 * max(0px, (100vw - var(--page)) / 2))); }
-}
+.search-toggle:hover, .filter-open .search-toggle { color: var(--accent); }
+/* On phones just the icon, so the search box still fits in the menu */
 @media (max-width: 30rem) {
-  .panel-toggle span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .search-toggle span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
 
-.widget { margin-bottom: 2rem; }
-.widget-title { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin: 0 0 0.6rem; }
-.widget ul { list-style: none; margin: 0; padding: 0; }
-.widget li { margin: 0.3rem 0; }
-.widget ul.bulleted { list-style: disc; padding-left: 1.1rem; }
-.widget ul.bulleted li { margin: 0.1rem 0; line-height: 1.45; }
-.widget ul.bulleted li::marker { color: var(--muted); }
-.widget a { text-decoration: none; }
-.widget a:hover { text-decoration: underline; }
-.widget .count { color: var(--muted); font-size: 0.8rem; }
-/* The selected category (its page, or the one being browsed with ?in=) */
-.widget a[aria-current] { color: var(--text); font-weight: 600; }
-.widget li:has(> a[aria-current])::marker { color: var(--accent); }
+/* Search & categories (filter-bar.njk). The search box, shown while the Search button is on, sits
+   in the menu just before the button and grows out of it; on the narrowest phones, where it
+   wouldn't fit (the menu needs about 200px plus 7rem for the box), it slides open on its own line
+   under the menu. While it moves it's clipped; once open (.filter-settled) it isn't, so its focus
+   ring shows. Under the menu, always: the category bar (category on the left, how many posts are
+   showing on the right). */
+.search-box {
+  position: relative; flex: 0 1 9rem; max-width: 0; margin: -0.4rem -0.65rem -0.4rem auto; overflow: hidden;   /* close to the button */
+  opacity: 0; visibility: hidden;
+  transition: max-width 0.25s ease, opacity 0.2s ease, visibility 0s linear 0.25s;
+}
+.filter-open .search-box {
+  max-width: 9rem; opacity: 1; visibility: visible;
+  transition: max-width 0.25s ease, opacity 0.2s ease 0.05s;
+}
+@media (max-width: 21.99rem) {
+  .site-header nav { flex-wrap: wrap; }
+  .site-header nav .search-toggle { margin-left: auto; }
+  .search-box { order: 1; flex-basis: 100%; max-width: none; max-height: 0; margin: 0; transition: max-height 0.25s ease, margin 0.25s ease, opacity 0.2s ease, visibility 0s linear 0.25s; }
+  .filter-open .search-box { max-width: none; max-height: 3rem; margin-top: 0.75rem; transition: max-height 0.25s ease, margin 0.25s ease, opacity 0.2s ease 0.05s; }
+}
+.filter-settled .search-box { overflow: visible; }
+/* On a post, under the search (box and button): "Press Enter to search all posts" */
+.search-hint { flex-basis: 100%; margin: -0.4rem 0 -0.35rem; font: 0.75rem var(--sans); color: var(--muted); text-align: right; }
+.search-hint[hidden] { display: none; }
+@media (max-width: 21.99rem) { .search-hint { text-align: left; } }   /* under the box on its own line */
+@media (prefers-reduced-motion: reduce) { .search-box, .filter-open .search-box { transition: none; } }
+/* Margins: top, the space under the menu; bottom, the space before the posts */
+.filter-bar { margin: 0.4rem 0 2rem; font-family: var(--sans); }
+/* Until a restored search has been applied, so the unfiltered list doesn't flash */
+.filter-pending .post-list { visibility: hidden; }
 
-/* Search (our own UI on Pagefind's search API; see panel.njk) */
-.search-box { position: relative; margin: 0; }
-.search-icon { position: absolute; left: 0.65rem; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
+/* With a category: "⊙ Category: Evolution", and how many posts are showing on the right (it goes
+   onto the next line if it doesn't fit). ⊙ shows all the tags underneath (.cats-open), and an ×
+   that clears the category. With no category, just the tags. */
+.cat-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.5rem; }
+.filter-bar:not(.has-category) .cat-head,
+.filter-bar.has-category:not(.cats-open) .cat-list,
+.filter-bar:not(.cats-open) .cat-clear,
+.filter-bar.has-category .cat-foot { display: none; }
+.has-category .cat-list { margin-top: 0.6rem; }
+.has-category .cat-tags { max-height: none; }   /* all of them, under the heading */
+.cat-head .filter-status { margin: 0 0 0 auto; }
+/* The ⊙ button: blue, and on hover (and while the tags are shown) the ring closes in around the dot */
+.cat-pick { display: inline-flex; flex-shrink: 0; padding: 0; border: 0; background: none; color: var(--accent); cursor: pointer; }
+.cat-pick svg { display: block; }
+.cat-ring { transform-box: fill-box; transform-origin: center; transition: transform 0.2s ease; }
+button.cat-pick:hover .cat-ring, .cat-pick[aria-expanded="true"] .cat-ring { transform: scale(0.8); }
+@media (prefers-reduced-motion: reduce) { .cat-ring { transition: none; } }
+/* The selected category, as a heading (a category page's own heading) */
+.cat-current { display: flex; align-items: center; gap: 0.3rem; min-width: 0; max-width: calc(100% - 1.7rem); margin: 0; font: 700 1.05rem/1.3 var(--serif); color: var(--text); }
+.cat-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: inherit; text-decoration: none; }
+.filter-bar.has-list .cat-label { cursor: default; }   /* on a list page it's where you are already */
+.cat-current .clear-x { width: 1.1rem; height: 1.1rem; font-size: 1.15rem; }
+
+/* Category tags: "Evolution 6". Two lines show; the rest are behind "See more" (.cats-expanded).
+   A tag is 1.45rem + its border tall, with --gap between tags and lines. The 2px padding (taken
+   back by the margin) keeps focus rings from being cut off. */
+.cat-tags {
+  --gap: 0.3rem;
+  position: relative; display: flex; flex-wrap: wrap; gap: var(--gap); list-style: none; margin: -2px; padding: 2px;
+  max-height: calc(2 * (1.45rem + 2px) + var(--gap) + 4px); overflow: hidden;
+}
+.cats-expanded .cat-tags { max-height: none; }
+.cat-tags a {
+  display: block; padding: 0 0.45rem; font-size: 0.75rem; line-height: 1.45rem; white-space: nowrap;
+  color: var(--text); text-decoration: none; border: 1px solid color-mix(in srgb, var(--text) 18%, var(--rule)); border-radius: 4px;
+}
+.cat-tags .count { margin-left: 0.15rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.cat-tags a:hover { border-color: var(--accent); color: var(--accent); }
+/* The selected category */
+.cat-tags a[aria-current] { color: var(--accent); border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.cat-tags a[aria-current] .count { color: inherit; }
+
+/* Under the tags: "See more" on the left, how many posts are showing on the right */
+.cat-foot { display: flex; align-items: baseline; gap: 1rem; }
+.cat-more, .filter-status { margin: 0.5rem 0 0; font-size: 0.8rem; }
+.cat-more { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0; border: 0; background: none; font-family: inherit; color: var(--muted); cursor: pointer; }
+/* Its chevron points down for "See more" and turns to point up for "See less" */
+.cat-more svg { transition: transform 0.2s ease; }
+.cat-more[aria-expanded="true"] svg { transform: rotate(180deg); }
+@media (prefers-reduced-motion: reduce) { .cat-more svg { transition: none; } }
+.cat-more:hover { color: var(--accent); }
+.cat-more[hidden] { display: none; }
+
+/* A small grey ×: clears the search, or the category */
+.clear-x {
+  display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  width: 1.3rem; height: 1.3rem; padding: 0 0 0.1rem; border: 0; border-radius: 4px;
+  font: 400 1.25rem/1 var(--sans); color: var(--muted); background: none; cursor: pointer;
+}
+.clear-x:hover { color: var(--text); }
+.clear-x[hidden] { display: none; }
+
+/* Search box (our own UI on Pagefind's search API) */
 #search-input {
-  width: 100%; padding: 0.5rem 2rem 0.5rem 2.1rem; font: inherit; font-size: 0.9rem;
+  width: 100%; padding: 0.25rem 1.9rem 0.25rem 0.7rem; font: inherit; font-size: 0.9rem;
   color: var(--text); background: var(--bg); border: 1px solid var(--rule); border-radius: 6px;
   -webkit-appearance: none; appearance: none;
 }
-#search-input::placeholder { color: var(--muted); opacity: 0.8; }
+#search-input::placeholder { color: var(--muted); opacity: 0.8; font-size: 0.8rem; }
+/* No placeholder while the box is closing (e.g. after "(clear)" has emptied it) */
+html:not(.filter-open) #search-input::placeholder { color: transparent; }
+/* In the menu, typing starts at the right, next to the Search button (the × sits after the
+   text); on its own line under the menu (narrowest phones), it starts at the left as usual. */
+@media (min-width: 22rem) {
+  #search-input, #search-input::placeholder { text-align: right; }
+  #search-input:placeholder-shown { padding-right: 0.7rem; }
+}
 #search-input::-webkit-search-cancel-button { display: none; }
 #search-input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 20%, transparent); }
-.search-clear {
-  position: absolute; right: 0.45rem; top: 50%; transform: translateY(-50%);
-  width: 1.3rem; height: 1.3rem; padding: 0; border: 0; border-radius: 50%;
-  font: 600 0.9rem/1 var(--sans); color: var(--bg); background: var(--muted); opacity: 0.6; cursor: pointer;
-}
-.search-clear:hover { opacity: 1; }
-.search-status { margin: 0.75rem 0 0.25rem; font-size: 0.72rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
-.search-status:empty { display: none; }
-.search-results { list-style: none; margin: 0; padding: 0; }
-.search-results li { padding: 0.6rem 0; border-bottom: 1px solid var(--rule); }
-.search-results li:last-child { border-bottom: 0; }
-.search-title { display: block; font: 600 0.95rem/1.3 var(--serif); color: var(--text); text-decoration: none; }
-.search-title:hover { color: var(--accent); }
-.search-title[aria-current] { color: var(--accent); }   /* the post you're currently reading */
-.panel-restoring .panel, .panel-restoring .site,
-.resizing .panel, .resizing .site, .resizing .panel-backdrop { transition: none !important; }
-.search-excerpt { margin: 0.25rem 0 0; font-size: 0.78rem; line-height: 1.45; color: var(--muted); }
-.search-excerpt mark { background: none; color: var(--text); font-weight: 600; }
+.search-clear { position: absolute; right: 0.45rem; top: 50%; transform: translateY(-50%); }
+/* Gone the moment the box is empty, as the text moves into its space (not after the search runs) */
+#search-input:placeholder-shown + .search-clear { display: none; }
+.filter-status { margin-left: auto; white-space: nowrap; color: var(--muted); }
+.filter-status[hidden], .status-clear[hidden] { display: none; }
+.status-clear button { padding: 0; border: 0; background: none; font: inherit; color: inherit; text-decoration: underline; text-underline-offset: 0.15em; cursor: pointer; }
+.status-clear button:hover { color: var(--accent); }
+
+/* Words that matched the search, in the post list */
+mark.hit, .search-excerpt mark { color: inherit; background: color-mix(in srgb, var(--accent) 22%, transparent); border-radius: 2px; padding: 0 0.05em; }
+.search-excerpt { margin: 0 0 0.5rem; font-family: var(--sans); font-size: 0.8rem; line-height: 1.45; color: var(--muted); }
+.search-excerpt mark { color: var(--text); }
 
 /* Typography */
 h1, h2, h3, h4 { line-height: 1.25; margin: 2em 0 0.6em; }
@@ -213,10 +251,11 @@ h3 { font-size: 1.15rem; }
 .meta .pdf-link { color: var(--accent); }
 
 /* Post list (home, category and tag pages) */
-/* On the home page the list sits right under the header band: give it extra room there. */
+/* The list sits right under the header band (or the search bar): give it extra room there. */
 main > .post-list:first-child { margin-top: 1.15rem; }
 .post-summary { margin-bottom: 1.1rem; padding-bottom: 0.6rem; border-bottom: 1px solid var(--rule); }
-.post-summary:last-child { border-bottom: 0; }
+.post-summary[hidden] { display: none; }
+.post-summary:nth-last-child(1 of :not([hidden])) { border-bottom: 0; }
 .post-summary h2 { margin: 0 0 0.2rem; font-size: 1.45rem; }
 .post-summary h2 a { color: var(--text); text-decoration: none; }
 .post-summary h2 a:hover { color: var(--accent); }
@@ -233,10 +272,6 @@ main > .post-list:first-child { margin-top: 1.15rem; }
 .post-nav-next { text-align: right; margin-left: auto; }
 /* Prev/next above a post: the same space below the menu as the first post on the home page */
 .post-nav-wrap { margin-top: 1.15rem; }
-.post-nav-context { font-family: var(--sans); font-size: 0.72rem; color: var(--muted); margin: 0 0 0.5rem; }
-.post-nav-context .ctx-name { color: var(--text); font-weight: 600; text-decoration: none; }
-.post-nav-context .ctx-clear { font: inherit; color: var(--accent); background: none; border: 0; padding: 0; cursor: pointer; }
-.post-nav-context .ctx-clear:hover { text-decoration: underline; }
 
 /* "Posted in … | Tagged …" */
 

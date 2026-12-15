@@ -5,10 +5,6 @@ layout: base.njk
 <div class="post-nav-wrap"
      data-all="{{ nav | json }}"
      data-categories="{{ collections.posts | categoryNeighbours(page.url, categories) | json }}">
-  <p class="post-nav-context" hidden>
-    Browsing <a class="ctx-name" href="#"></a> <span aria-hidden="true">·</span>
-    <button type="button" class="ctx-clear">Show all posts <span aria-hidden="true">×</span></button>
-  </p>
   {% include "post-nav.njk" %}
 </div>
 
@@ -45,11 +41,11 @@ layout: base.njk
 
 <script>
   // Browse within one category: /some-post/?in=evolution keeps previous/next inside "evolution".
+  // The category is chosen in the search bar (filter-bar.njk), which tells us with "category-set".
   (() => {
     const wrap = document.querySelector(".post-nav-wrap");
     const all = JSON.parse(wrap.dataset.all);
     const byCategory = JSON.parse(wrap.dataset.categories);
-    const context = wrap.querySelector(".post-nav-context");
 
     function setLink(slot, post, rel, suffix) {
       for (const el of document.querySelectorAll(`.post-nav-${rel}`)) {
@@ -71,20 +67,18 @@ layout: base.njk
       const suffix = cat ? `?in=${encodeURIComponent(slug)}` : "";
       setLink(null, nav.prev, "prev", suffix);
       setLink(null, nav.next, "next", suffix);
-      context.hidden = !cat;
-      document.dispatchEvent(new CustomEvent("category-context", { detail: cat ? slug : null }));
-      if (cat) {
-        const name = context.querySelector(".ctx-name");
-        name.textContent = cat.name;
-        name.href = `/category/${slug}/`;
-      }
     }
 
-    context.querySelector(".ctx-clear").addEventListener("click", () => {
-      history.replaceState(null, "", location.pathname + location.hash);
-      show(null);
-    });
+    // Browse within a category only if this post is in it
+    function setCategory(slug) {
+      const cat = byCategory[slug] ? slug : null;
+      history.replaceState(history.state, "", location.pathname + (cat ? `?in=${encodeURIComponent(cat)}` : "") + location.hash);
+      show(cat);
+    }
+    document.addEventListener("category-set", (e) => setCategory(e.detail));
 
-    show(new URLSearchParams(location.search).get("in"));
+    const param = new URLSearchParams(location.search).get("in");
+    if (param && !byCategory[param]) setCategory(null);   // drop a category this post isn't in
+    else show(param);
   })();
 </script>

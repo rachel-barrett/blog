@@ -48,7 +48,7 @@ Pushing to `main` deploys the site. The push is the publication event.
 |---|---|
 | `src/posts/` | Posts, one folder each |
 | `src/pages/` | About, Books, Contact |
-| `src/_includes/` | Layouts (`base.njk`, `post.njk`, `panel.njk`, …) |
+| `src/_includes/` | Layouts (`base.njk`, `post.njk`, `filter-bar.njk`, …) |
 | `src/css/style.css` | All styling |
 | `src/_data/` | Site metadata, categories, redirects for renamed URLs |
 | `src/static/` | Copied to the site root unchanged (CNAME, robots.txt, old `/wp-content/` images) |

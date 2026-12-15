@@ -1,7 +1,9 @@
-{#- List of posts with their teaser (the part before <!--more-->), like the WordPress home page. Expects `postList`. #}
+{#- List of posts with their teaser (the part before <!--more-->), like the WordPress home page. Expects `postList`;
+    with `onlyCategory`, posts in other categories are hidden (the search bar can show them). #}
 <div class="post-list">
   {%- for post in postList %}
-  <article class="post-summary">
+  {%- set cats = post.data.categories or [] %}
+  <article class="post-summary" data-url="{{ post.url }}" data-categories="{{ cats | join(' ') }}"{% if onlyCategory and not cats.includes(onlyCategory) %} hidden{% endif %}>
     <h2><a href="{{ post.url }}{{ linkSuffix }}">{{ post.data.title }}</a></h2>
     <p class="meta">Posted on <time datetime="{{ post.date | isoDate }}">{{ post.date | readableDate }}</time>
 

@@ -1,0 +1,329 @@
+{#-
+  Search & categories on Blog pages:
+  - This bar under the menu, always shown, with how many posts are showing:
+    - With no category: every category as a tag with its number of posts. Over two lines, the
+      rest are hidden behind "See more".
+    - With a category (a category page, or a post opened with ?in=<category>): "⊙ Category: …",
+      a heading that links to the category's page. The ⊙ button opens all the tags underneath
+      (the selected one highlighted; clicking it again clears it) and an × that clears the
+      category.
+    On a post, the tags are only the post's own categories, so you stay on the post: choosing
+    one changes which category its previous/next links step through.
+  - The search box (#search-form, in the menu in base.njk; on the narrowest phones on its own line
+    under it), shown and hidden by the Search button. On a page with a post list it filters that
+    list in place and highlights the words that matched; on other pages Enter takes you to the
+    list with the search applied. Hiding it stops the search filtering the list, but keeps the
+    search for when it's shown again.
+  The category is the page's: on a list page it changes in place, and the address follows it
+  (/category/<slug>/ or /); a category page has every post, with the others hidden. Whether the
+  search box is shown, and the search, are remembered for the browser tab (sessionStorage), so
+  they survive following a link; the head script in base.njk shows the box before the page is
+  drawn, so it doesn't flash. Also opens with the "/" key, and for old WordPress search links
+  (/?s=term).
+#}
+{%- set catPage = category.slug if (category and category.slug) else "" %}
+{%- set onPost = layout == "post.njk" %}
+<div id="filter-bar" class="filter-bar{% if catPage %} has-category{% endif %}" data-category-page="{{ catPage }}" data-site-title="{{ site.title }}">
+  <div class="cat-head">
+    <button type="button" class="cat-pick" aria-expanded="false" aria-controls="cat-list" aria-label="{{ "Show this post's categories" if onPost else "Show all categories" }}">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle class="cat-ring" cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="3.2" fill="currentColor"/></svg>
+    </button>
+    {%- set tag = "h1" if catPage else "p" %}
+    <{{ tag }} class="cat-current">
+      <a class="cat-label" href="{{ ('/category/' + catPage + '/') if catPage }}">Category: <span class="cat-name">{{ category.name if catPage }}</span></a>
+      <button type="button" class="clear-x cat-clear" aria-label="Clear category">×</button>
+    </{{ tag }}>
+    <p class="filter-status" aria-live="polite" hidden><span class="status-text"></span><span class="status-clear"> (<button type="button">clear</button>)</span></p>
+  </div>
+  <nav id="cat-list" class="cat-list" aria-label="Categories">
+    <ul class="cat-tags">
+      {%- for c in categoryList %}
+      {%- set n = (collections.posts | byCategory(c.slug)).length %}
+      {%- if n and (not onPost or c.slug in (categories or [])) %}
+      <li><a href="/category/{{ c.slug }}/" data-category="{{ c.slug }}" data-name="{{ c.name }}"{% if c.slug == catPage %} aria-current="true"{% endif %}>{{ c.name }} <span class="count">{{ n }}</span></a></li>
+      {%- endif %}
+      {%- endfor %}
+    </ul>
+  </nav>
+  <div class="cat-foot">
+    <button type="button" class="cat-more" aria-expanded="false" hidden>
+      <span>See more</span>
+      <svg viewBox="0 0 12 12" width="9" height="9" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <p class="filter-status" hidden><span class="status-text"></span><span class="status-clear"> (<button type="button">clear</button>)</span></p>
+  </div>
+</div>
+
+<script>
+  (() => {
+    const root = document.documentElement;
+    const bar = document.getElementById("filter-bar");
+    const toggle = document.querySelector(".search-toggle");
+    // Pagefind builds a search index at build time, so no server is needed. This is our own
+    // search box, using Pagefind's search API (pagefind.js).
+    const form = document.getElementById("search-form");
+    const input = document.getElementById("search-input");
+    const clearQ = form.querySelector(".search-clear");
+    // How many posts are showing: by the category heading, or under the tags (style.css shows one)
+    // With "(clear)" after it when a category or search narrows the list: it clears both and hides
+    // the search box, to show all posts again (as the "Blog" menu item does, base.njk)
+    const statusEls = bar.querySelectorAll(".filter-status");
+    function setStatus(text, clearable = false) {
+      for (const el of statusEls) {
+        el.hidden = !text;
+        el.querySelector(".status-text").textContent = text;
+        el.querySelector(".status-clear").hidden = !clearable;
+      }
+    }
+    bar.addEventListener("click", (e) => {
+      if (!e.target.closest(".status-clear button")) return;
+      input.value = ""; store.set("search-q", "");
+      setOpen(false, { focus: false });
+      if (category) setCategory(null, { push: true }); else applyFilter();
+      toggle.focus();
+    });
+    // On a post there's no list to filter: once the search is changed here, a hint under the
+    // search box that Enter goes to one (not for a search carried over from the list)
+    const hint = document.querySelector(".search-hint");
+    let edited = false;
+    function setHint(text) { hint.textContent = text; hint.hidden = !text; }
+    const catName = bar.querySelector(".cat-name");
+    const catLink = bar.querySelector(".cat-label");
+    const pick = bar.querySelector(".cat-pick");
+    const tags = bar.querySelector(".cat-tags");
+    const more = bar.querySelector(".cat-more");
+    const names = Object.fromEntries([...tags.querySelectorAll("[data-name]")].map((a) => [a.dataset.category, a.dataset.name]));
+    let list, items = [], ready = false;                // the post list comes after this script
+    let category = null;                                // the selected category
+    const listUrl = (cat) => cat ? `/category/${cat}/` : "/";   // the list of posts in it, or all of them
+    let pagefind, latest = 0, timer;
+
+    const store = {
+      get: (k) => { try { return sessionStorage.getItem(k) || ""; } catch { return ""; } },
+      set: (k, v) => { try { v ? sessionStorage.setItem(k, v) : sessionStorage.removeItem(k); } catch {} },
+    };
+    const isOpen = () => root.classList.contains("filter-open");
+    const done = () => root.classList.remove("filter-pending");
+    setTimeout(done, 2500);   // never leave the list hidden if search is slow or fails
+
+    // ---- Highlighting ----------------------------------------------------------------------
+    // Pagefind stems words ("evolve" finds "evolution"), so ask it which words it matched in each
+    // post (its `locations`, word positions in its text of the post) and highlight those.
+    const norm = (w) => (w || "").toLowerCase().replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, "");
+    const WORD = /[\p{L}\p{N}][\p{L}\p{N}'’-]*/gu;
+    function matchedWords(d, q) {
+      const text = d.content.split(/[\r\n\s]+/g);
+      const words = new Set(q.split(/\s+/).map(norm).filter(Boolean));
+      for (const i of d.locations) for (const w of [text[i], ...(text[i] || "").split(/[-'’]/)]) if (norm(w)) words.add(norm(w));
+      return words;
+    }
+    function highlight(el, words) {
+      const isHit = (t) => words.has(norm(t)) || t.split(/[-'’]/).some((p) => words.has(norm(p)));
+      const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, {
+        acceptNode: (n) => n.parentElement.closest("math, svg, script, style, mark") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT,
+      });
+      const nodes = [];
+      while (walker.nextNode()) nodes.push(walker.currentNode);
+      let count = 0;
+      for (const node of nodes) {
+        const frag = document.createDocumentFragment();
+        let last = 0;
+        for (const m of node.data.matchAll(WORD)) {
+          if (!isHit(m[0])) continue;
+          const mark = document.createElement("mark");
+          mark.className = "hit"; mark.textContent = m[0];
+          frag.append(node.data.slice(last, m.index), mark);
+          last = m.index + m[0].length; count++;
+        }
+        if (last) { frag.append(node.data.slice(last)); node.replaceWith(frag); }
+      }
+      return count;
+    }
+    function unhighlight(item) {
+      for (const m of item.querySelectorAll("mark.hit")) m.replaceWith(m.textContent);
+      item.querySelector(".search-excerpt")?.remove();
+      item.normalize();
+    }
+
+    // ---- Filtering the list in place -------------------------------------------------------
+    // Shows the posts in the category that match the search, and points their links at the
+    // category, so a post's previous/next stay within it (see post.njk).
+    function showPosts(cat, matches) {
+      let shown = 0;
+      for (const item of items) {
+        unhighlight(item);
+        const inCat = !cat || item.dataset.categories.split(" ").includes(cat);
+        const d = matches ? matches.get(item.dataset.url) : true;
+        item.hidden = !(inCat && d);
+        for (const a of item.querySelectorAll("h2 a, .more a")) {
+          const u = new URL(a.href);
+          u.search = cat ? `?in=${encodeURIComponent(cat)}` : "";
+          a.href = u.href;
+        }
+        if (item.hidden) continue;
+        shown++;
+        if (d === true) continue;
+        const words = matchedWords(d, input.value.trim());
+        highlight(item.querySelector("h2"), words);
+        // If the matches are further into the post than the teaser, show where they are
+        const teaser = item.querySelector(".teaser");
+        if (!highlight(teaser, words)) {
+          const p = document.createElement("p");
+          p.className = "search-excerpt"; p.innerHTML = `…${d.excerpt.replaceAll("↩", "")}…`;   // Pagefind's excerpt, with <mark> around matches
+          teaser.before(p);
+        }
+      }
+      return shown;
+    }
+    async function applyFilter() {
+      const id = ++latest;
+      const q = isOpen() ? input.value.trim() : "";
+      const cat = category;
+      clearQ.hidden = !input.value;
+      if (!list) { setHint(q && edited ? `Press Enter to search ${cat ? names[cat] : "all posts"}` : ""); return done(); }
+      // How many posts are showing: only when they're narrowed down, by a category or a search
+      const count = (n) => n ? `Showing ${n} post${n === 1 ? "" : "s"}` : "No posts found";
+      if (!q) { const n = showPosts(cat, null); setStatus(cat ? count(n) : "", !!cat); return done(); }
+      try {
+        pagefind ??= await import("/pagefind/pagefind.js");
+        const search = await pagefind.search(q);
+        const results = await Promise.all(search.results.map((r) => r.data()));
+        if (id !== latest) return;                       // a newer search has started
+        const shown = showPosts(cat, new Map(results.map((d) => [new URL(d.url, location.href).pathname, d])));
+        setStatus(count(shown), true);
+      } catch {
+        if (id === latest) { showPosts(cat, null); setStatus("Search isn’t available right now."); }
+      }
+      if (id === latest) done();
+    }
+
+    input.addEventListener("input", () => {
+      edited = true;
+      store.set("search-q", input.value);
+      clearTimeout(timer); timer = setTimeout(applyFilter, 120);
+    });
+    clearQ.addEventListener("click", () => { input.value = ""; store.set("search-q", ""); applyFilter(); input.focus(); });
+    // There's no list to filter on this page: Enter goes to one (the search is remembered)
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!list && input.value.trim()) location.href = listUrl(category);
+    });
+
+    // ---- The page's address ----------------------------------------------------------------
+    // On a list page the address is the category's page (or the home page); on a post it's
+    // ?in=<category> when the post is in the category (post.njk decides).
+    function syncAddress({ push = false } = {}) {
+      const cat = category;
+      if (!list) { document.dispatchEvent(new CustomEvent("category-set", { detail: cat })); return; }
+      const path = listUrl(cat);
+      if (path !== location.pathname) history[push ? "pushState" : "replaceState"](null, "", path);
+      const siteTitle = bar.dataset.siteTitle;
+      document.title = cat ? `${names[cat]} « ${siteTitle}` : siteTitle;
+    }
+    // Back and forward between categories changed in place
+    addEventListener("popstate", () => {
+      const m = location.pathname.match(/^\/category\/([^/]+)\/$/);
+      if (m) setCategory(m[1]);
+      else if (list) setCategory(null);
+    });
+
+    // ---- Category --------------------------------------------------------------------------
+    function setCategory(slug, { push = false } = {}) {
+      category = slug && names[slug] ? slug : null;
+      bar.classList.toggle("has-category", !!category);
+      catName.textContent = category ? names[category] : "";
+      catLink.href = listUrl(category);
+      for (const a of tags.querySelectorAll("[data-category]")) a.toggleAttribute("aria-current", a.dataset.category === category);
+      // On a post, "Blog" goes back to the list in this category (base.njk)
+      if (!list) document.querySelector(".blog-link").href = listUrl(category);
+      setAllShown(false);
+      if (ready) { syncAddress({ push }); applyFilter(); }
+    }
+    // Choosing a category, in place (on a post, among its own categories: see post.njk)
+    function chooseCategory(e, slug) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+      e.preventDefault();
+      setCategory(slug, { push: true });
+    }
+    // Clicking the selected tag again clears it
+    tags.addEventListener("click", (e) => {
+      const a = e.target.closest("[data-category]");
+      if (a) chooseCategory(e, a.dataset.category === category ? null : a.dataset.category);
+    });
+    // The category links under each post in the list choose that category too
+    document.addEventListener("click", (e) => {
+      const a = e.target.closest(".post-list a[rel~=category]");
+      if (a) chooseCategory(e, a.pathname.split("/")[2]);
+    });
+    // The heading links to the category's page; on a list page that's where you are already
+    catLink.addEventListener("click", (e) => { if (list) e.preventDefault(); });
+    bar.querySelector(".cat-clear").addEventListener("click", () => {
+      setCategory(null, { push: true });
+      tags.querySelector("a")?.focus();
+    });
+
+    // With a category, ⊙ shows all the tags (and the × to clear it) under the heading
+    function setAllShown(shown) {
+      bar.classList.toggle("cats-open", shown);
+      pick.setAttribute("aria-expanded", String(shown));
+      checkMore();
+    }
+    pick.addEventListener("click", () => setAllShown(!bar.classList.contains("cats-open")));
+
+    // With no category: two lines of tags, and "See more" for the rest
+    let expanded = false;
+    function checkMore() {
+      bar.classList.remove("cats-expanded");               // measure the two lines
+      const overflows = !category && tags.scrollHeight > tags.clientHeight + 1;
+      bar.classList.toggle("cats-expanded", overflows && expanded);
+      more.hidden = !overflows;
+      more.firstElementChild.textContent = expanded ? "See less" : "See more";
+      more.setAttribute("aria-expanded", String(expanded));
+    }
+    more.addEventListener("click", () => { expanded = !expanded; checkMore(); });
+    addEventListener("resize", checkMore);
+    addEventListener("load", checkMore);                  // once the fonts are in
+
+    // ---- Showing and hiding the search box ------------------------------------------------
+    // Hidden, the search doesn't filter the list, but it's kept for when the box is shown again.
+    // The box grows out of the menu (or slides down under it); once open, "filter-settled" stops
+    // it clipping its focus ring (style.css).
+    let settleTimer;
+    function setOpen(open, { focus = true, animate = true } = {}) {
+      clearTimeout(settleTimer);
+      root.classList.toggle("filter-settled", open && !animate);
+      if (open && animate) settleTimer = setTimeout(() => root.classList.add("filter-settled"), 300);
+      root.classList.toggle("filter-open", open);
+      toggle.setAttribute("aria-expanded", String(open));
+      store.set("search-open", open ? "1" : "");
+      if (ready) applyFilter();
+      if (open && focus) input.focus({ preventScroll: true });
+      else if (!open && form.contains(document.activeElement)) toggle.focus();
+    }
+    toggle.addEventListener("click", () => setOpen(!isOpen()));
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        if (bar.classList.contains("cats-open") && bar.contains(e.target)) { setAllShown(false); pick.focus(); }
+        else if (isOpen() && form.contains(e.target)) setOpen(false);
+      }
+      const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable;
+      if (e.key === "/" && !typing && !e.metaKey && !e.ctrlKey) { e.preventDefault(); isOpen() ? input.focus() : setOpen(true); }
+    });
+
+    // ---- Starting up -----------------------------------------------------------------------
+    // The category is the address's (a category page, or ?in= on a post, which post.njk has
+    // already dropped if the post isn't in it); the search box is as it was left in this tab.
+    document.addEventListener("DOMContentLoaded", () => {
+      list = document.querySelector(".post-list");
+      bar.classList.toggle("has-list", !!list);
+      items = list ? [...list.querySelectorAll(".post-summary")] : [];
+      const params = new URLSearchParams(location.search);
+      const s = params.get("s");                        // old WordPress search links: /?s=term
+      if (s) store.set("search-q", s);
+      input.value = store.get("search-q");
+      setCategory(bar.dataset.categoryPage || params.get("in"));
+      ready = true;
+      setOpen(!!(s || store.get("search-open")), { focus: !!s, animate: false });
+    });
+  })();
+</script>

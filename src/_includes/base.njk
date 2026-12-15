@@ -6,12 +6,35 @@
   {%- set pageTitle = (title + " « " + site.title) if title else site.title %}
   {%- set pageDescription = description or site.description %}
   {%- set canonical = site.url + page.url %}
+  {#- Which menu item is "current": posts, the post list and category/tag pages all count as Blog.
+      Search (filter-bar.njk) is only for the Blog section: the other pages have no search box. #}
+  {%- set url = page.url or "" %}
+  {%- if url == "/about/" %}{% set section = "about" %}
+  {%- elif url == "/books/" %}{% set section = "books" %}
+  {%- elif url == "/" or layout == "post.njk" or url.startsWith("/category/") or url.startsWith("/tag/") %}{% set section = "blog" %}
+  {%- else %}{% set section = "" %}{% endif %}
+  {%- set search = section == "blog" %}
   <title>{{ pageTitle }}</title>
   <meta name="description" content="{{ pageDescription }}">
   <link rel="canonical" href="{{ canonical }}">
   <link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="{{ site.url }}/feed/">
   <link rel="sitemap" type="application/xml" href="/sitemap.xml">
   <link rel="stylesheet" href="/css/style.css">
+  {#- Show the search box (filter-bar.njk) before the page is drawn, so it doesn't flash: when it
+      was left open, or for an old /?s= search link. While a restored search is applied to the
+      post list, the list is hidden (filter-pending). #}
+  {%- if search %}
+  <script>
+    (() => {
+      const s = new URLSearchParams(location.search).get("s");
+      const store = (k) => { try { return sessionStorage.getItem(k); } catch { return null; } };
+      if (s || store("search-open")) {
+        document.documentElement.classList.add("filter-open");
+        if (s || store("search-q")) document.documentElement.classList.add("filter-pending");
+      }
+    })();
+  </script>
+  {%- endif %}
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -54,22 +77,31 @@
       <p class="tagline">{{ site.tagline }}</p>
     </div>
     {% include "accent-band.njk" %}
-    {#- Which menu item is "current": posts, the post list and category/tag pages all count as Blog. #}
-    {%- set url = page.url or "" %}
-    {%- if url == "/about/" %}{% set section = "about" %}
-    {%- elif url == "/books/" %}{% set section = "books" %}
-    {%- elif url == "/" or layout == "post.njk" or url.startsWith("/category/") or url.startsWith("/tag/") %}{% set section = "blog" %}
-    {%- else %}{% set section = "" %}{% endif %}
     <nav>
-      <a href="/"{% if section == "blog" %} aria-current="page"{% endif %}>Blog</a>
+      <a href="/" class="blog-link"{% if section == "blog" %} aria-current="page"{% endif %}>Blog</a>
       <a href="/about/"{% if section == "about" %} aria-current="page"{% endif %}>About</a>
       <a href="/books/"{% if section == "books" %} aria-current="page"{% endif %}>Books</a>
-      <button type="button" class="panel-toggle" aria-controls="panel" aria-expanded="false" aria-label="Search and categories">
+      {%- if search %}
+      {#- The search box: in the menu, or on phones on its own line under it (filter-bar.njk) #}
+      <form id="search-form" class="search-box" role="search">
+        <input type="search" id="search-input" placeholder="Search posts" aria-label="Search posts" autocomplete="off" spellcheck="false">
+        <button type="button" class="clear-x search-clear" aria-label="Clear search" hidden>×</button>
+      </form>
+      <button type="button" class="search-toggle" aria-controls="search-form" aria-expanded="false" aria-label="Search">
         <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
         <span>Search</span>
       </button>
+      {%- endif %}
     </nav>
+    {%- if search %}
+    {#- On a post, under the search box: "Press Enter to search all posts" (filter-bar.njk) #}
+    <p class="search-hint" aria-live="polite" hidden></p>
+    {%- endif %}
   </header>
+
+  {%- if search %}
+  {% include "filter-bar.njk" %}
+  {%- endif %}
 
   <main>
     {{ content | safe }}
@@ -79,7 +111,15 @@
     <p>© {{ collections.posts | copyrightYears }} {{ site.author }} · <a href="/feed/">RSS</a> · <a href="{{ site.repo }}">Source &amp; publication history</a></p>
   </footer>
   </div>
-
-  {% include "panel.njk" %}
+  <script>
+    // On the list of posts, "Blog" starts afresh: all posts, with the search (filter-bar.njk)
+    // cleared and hidden. From anywhere else it goes back to the list as it was left: the search
+    // is remembered, and from a post with a category it goes to that category (filter-bar.njk).
+    document.querySelector(".blog-link").addEventListener("click", (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;   // opening it elsewhere
+      if (!document.querySelector(".post-list")) return;
+      try { sessionStorage.removeItem("search-q"); sessionStorage.removeItem("search-open"); } catch {}
+    });
+  </script>
 </body>
 </html>
