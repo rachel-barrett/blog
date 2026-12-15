@@ -134,6 +134,29 @@ a { color: var(--accent); text-underline-offset: 0.15em; }
 /* Until a restored search has been applied, so the unfiltered list doesn't flash */
 .filter-pending .post-list { visibility: hidden; }
 
+/* With a category: "⊙ Category: Evolution", and how many posts are showing on the right (it goes
+   onto the next line if it doesn't fit). ⊙ shows all the tags underneath (.cats-open), and an ×
+   that clears the category. With no category, just the tags. */
+.cat-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.5rem; }
+.filter-bar:not(.has-category) .cat-head,
+.filter-bar.has-category:not(.cats-open) .cat-list,
+.filter-bar:not(.cats-open) .cat-clear,
+.filter-bar.has-category .cat-foot { display: none; }
+.has-category .cat-list { margin-top: 0.6rem; }
+.has-category .cat-tags { max-height: none; }   /* all of them, under the heading */
+.cat-head .filter-status { margin: 0 0 0 auto; }
+/* The ⊙ button: blue, and on hover (and while the tags are shown) the ring closes in around the dot */
+.cat-pick { display: inline-flex; flex-shrink: 0; padding: 0; border: 0; background: none; color: var(--accent); cursor: pointer; }
+.cat-pick svg { display: block; }
+.cat-ring { transform-box: fill-box; transform-origin: center; transition: transform 0.2s ease; }
+.cat-pick:hover .cat-ring, .cat-pick[aria-expanded="true"] .cat-ring { transform: scale(0.8); }
+@media (prefers-reduced-motion: reduce) { .cat-ring { transition: none; } }
+/* The selected category, as a heading (a category page's own heading) */
+.cat-current { display: flex; align-items: center; gap: 0.3rem; min-width: 0; max-width: calc(100% - 1.7rem); margin: 0; font: 700 1.05rem/1.3 var(--serif); color: var(--text); }
+.cat-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: inherit; text-decoration: none; }
+.filter-bar.has-list .cat-label { cursor: default; }   /* on a list page it's where you are already */
+.cat-current .clear-x { width: 1.1rem; height: 1.1rem; font-size: 1.15rem; }
+
 /* Category tags: "Evolution 6". Two lines show; the rest are behind "See more" (.cats-expanded).
    A tag is 1.45rem + its border tall, with --gap between tags and lines. The 2px padding (taken
    back by the margin) keeps focus rings from being cut off. */
