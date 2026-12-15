@@ -143,13 +143,17 @@ a { color: var(--accent); text-underline-offset: 0.15em; }
 .filter-bar:not(.cats-open) .cat-clear,
 .filter-bar.has-category .cat-foot { display: none; }
 .has-category .cat-list { margin-top: 0.6rem; }
+/* On a post: no list of categories, just the heading (or nothing, unless there's a search hint) */
+.on-post :is(.cat-list, .cat-more, .cat-clear) { display: none !important; }
+.on-post .cat-pick { cursor: default; }
+.filter-bar.on-post:not(.has-category):not(:has(.filter-status:not(:empty))) { display: none; }
 .has-category .cat-tags { max-height: none; }   /* all of them, under the heading */
 .cat-head .filter-status { margin: 0 0 0 auto; }
 /* The ⊙ button: blue, and on hover (and while the tags are shown) the ring closes in around the dot */
 .cat-pick { display: inline-flex; flex-shrink: 0; padding: 0; border: 0; background: none; color: var(--accent); cursor: pointer; }
 .cat-pick svg { display: block; }
 .cat-ring { transform-box: fill-box; transform-origin: center; transition: transform 0.2s ease; }
-.cat-pick:hover .cat-ring, .cat-pick[aria-expanded="true"] .cat-ring { transform: scale(0.8); }
+button.cat-pick:hover .cat-ring, .cat-pick[aria-expanded="true"] .cat-ring { transform: scale(0.8); }
 @media (prefers-reduced-motion: reduce) { .cat-ring { transition: none; } }
 /* The selected category, as a heading (a category page's own heading) */
 .cat-current { display: flex; align-items: center; gap: 0.3rem; min-width: 0; max-width: calc(100% - 1.7rem); margin: 0; font: 700 1.05rem/1.3 var(--serif); color: var(--text); }

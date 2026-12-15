@@ -7,6 +7,8 @@
       a heading that links to the category's page. The ⊙ button opens all the tags underneath
       (the selected one highlighted; clicking it again clears it) and an × that clears the
       category.
+    On a post there's no list to choose from: just the heading, when it was opened from a
+    category (and the bar is hidden otherwise, unless there's a search hint to show).
   - The search box (#search-form, in the menu in base.njk; on the narrowest phones on its own line
     under it), shown and hidden by the Search button. On a page with a post list it filters that
     list in place and highlights the words that matched; on other pages Enter takes you to the
@@ -20,11 +22,15 @@
   (/?s=term).
 #}
 {%- set catPage = category.slug if (category and category.slug) else "" %}
-<div id="filter-bar" class="filter-bar{% if catPage %} has-category{% endif %}" data-category-page="{{ catPage }}" data-site-title="{{ site.title }}">
+{%- set onPost = layout == "post.njk" %}
+<div id="filter-bar" class="filter-bar{% if catPage %} has-category{% endif %}{% if onPost %} on-post{% endif %}" data-category-page="{{ catPage }}" data-site-title="{{ site.title }}">
   <div class="cat-head">
-    <button type="button" class="cat-pick" aria-expanded="false" aria-controls="cat-list" aria-label="Show all categories">
-      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle class="cat-ring" cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="3.2" fill="currentColor"/></svg>
-    </button>
+    {%- set circle %}<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle class="cat-ring" cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="3.2" fill="currentColor"/></svg>{% endset %}
+    {%- if onPost %}
+    <span class="cat-pick">{{ circle | safe }}</span>
+    {%- else %}
+    <button type="button" class="cat-pick" aria-expanded="false" aria-controls="cat-list" aria-label="Show all categories">{{ circle | safe }}</button>
+    {%- endif %}
     {%- set tag = "h1" if catPage else "p" %}
     <{{ tag }} class="cat-current">
       <a class="cat-label" href="{{ ('/category/' + catPage + '/') if catPage }}">Category: <span class="cat-name">{{ category.name if catPage }}</span></a>
