@@ -135,7 +135,7 @@ a { color: var(--accent); text-underline-offset: 0.15em; }
 /* The selected category (a category page's heading), and the button to pick one: boxes the
    same height as the search box */
 .cat-current, .cat-pick {
-  display: inline-flex; align-items: center; gap: 0.45rem; min-width: 0; margin: 0; padding: 0.45rem 0.75rem;
+  display: inline-flex; align-items: center; gap: 0.45rem; min-width: 0; margin: 0; padding: 0.25rem 0.7rem;
   font: 600 0.9rem/1.5 var(--sans); color: var(--text); background: var(--bg); border: 1px solid var(--rule); border-radius: 6px;
 }
 .cat-current { padding-right: 0.45rem; }   /* room for the × */
@@ -164,9 +164,8 @@ a { color: var(--accent); text-underline-offset: 0.15em; }
 
 /* Search box (our own UI on Pagefind's search API) */
 .search-box { position: relative; margin: 0 0 0 auto; flex: 0 1 12rem; min-width: 7.5rem; }
-.search-icon { position: absolute; left: 0.65rem; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
 #search-input {
-  width: 100%; padding: 0.45rem 2rem 0.45rem 2.1rem; font: inherit; font-size: 0.9rem;
+  width: 100%; padding: 0.25rem 1.9rem 0.25rem 0.7rem; font: inherit; font-size: 0.9rem;
   color: var(--text); background: var(--bg); border: 1px solid var(--rule); border-radius: 6px;
   -webkit-appearance: none; appearance: none;
 }
