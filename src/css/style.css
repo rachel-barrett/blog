@@ -143,9 +143,7 @@ a { color: var(--accent); text-underline-offset: 0.15em; }
 .filter-bar:not(.cats-open) .cat-clear,
 .filter-bar.has-category .cat-foot { display: none; }
 .has-category .cat-list { margin-top: 0.6rem; }
-/* On a post: no list of categories, just the heading (or nothing, unless there's a search hint) */
-.on-post :is(.cat-list, .cat-more, .cat-clear) { display: none !important; }
-.on-post .cat-pick { cursor: default; }
+/* On a post: only with a category (or a search hint) */
 .filter-bar.on-post:not(.has-category):not(:has(.filter-status:not(:empty))) { display: none; }
 .has-category .cat-tags { max-height: none; }   /* all of them, under the heading */
 .cat-head .filter-status { margin: 0 0 0 auto; }

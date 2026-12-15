@@ -7,8 +7,9 @@
       a heading that links to the category's page. The ⊙ button opens all the tags underneath
       (the selected one highlighted; clicking it again clears it) and an × that clears the
       category.
-    On a post there's no list to choose from: just the heading, when it was opened from a
-    category (and the bar is hidden otherwise, unless there's a search hint to show).
+    On a post, only when it was opened from a category (the bar is hidden otherwise, unless
+    there's a search hint to show), and ⊙ only offers the post's own categories, so you stay on
+    the post: choosing one changes which category its previous/next links step through.
   - The search box (#search-form, in the menu in base.njk; on the narrowest phones on its own line
     under it), shown and hidden by the Search button. On a page with a post list it filters that
     list in place and highlights the words that matched; on other pages Enter takes you to the
@@ -25,12 +26,9 @@
 {%- set onPost = layout == "post.njk" %}
 <div id="filter-bar" class="filter-bar{% if catPage %} has-category{% endif %}{% if onPost %} on-post{% endif %}" data-category-page="{{ catPage }}" data-site-title="{{ site.title }}">
   <div class="cat-head">
-    {%- set circle %}<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle class="cat-ring" cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="3.2" fill="currentColor"/></svg>{% endset %}
-    {%- if onPost %}
-    <span class="cat-pick">{{ circle | safe }}</span>
-    {%- else %}
-    <button type="button" class="cat-pick" aria-expanded="false" aria-controls="cat-list" aria-label="Show all categories">{{ circle | safe }}</button>
-    {%- endif %}
+    <button type="button" class="cat-pick" aria-expanded="false" aria-controls="cat-list" aria-label="{{ "Show this post's categories" if onPost else "Show all categories" }}">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle class="cat-ring" cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="3.2" fill="currentColor"/></svg>
+    </button>
     {%- set tag = "h1" if catPage else "p" %}
     <{{ tag }} class="cat-current">
       <a class="cat-label" href="{{ ('/category/' + catPage + '/') if catPage }}">Category: <span class="cat-name">{{ category.name if catPage }}</span></a>
@@ -42,7 +40,7 @@
     <ul class="cat-tags">
       {%- for c in categoryList %}
       {%- set n = (collections.posts | byCategory(c.slug)).length %}
-      {%- if n %}
+      {%- if n and (not onPost or c.slug in (categories or [])) %}
       <li><a href="/category/{{ c.slug }}/" data-category="{{ c.slug }}" data-name="{{ c.name }}"{% if c.slug == catPage %} aria-current="true"{% endif %}>{{ c.name }} <span class="count">{{ n }}</span></a></li>
       {%- endif %}
       {%- endfor %}
@@ -221,9 +219,9 @@
       setAllShown(false);
       if (ready) { syncAddress({ push }); applyFilter(); }
     }
-    // Choosing a category: on a list page, in place; elsewhere, go to its page
+    // Choosing a category, in place (on a post, among its own categories: see post.njk)
     function chooseCategory(e, slug) {
-      if (!list || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
       e.preventDefault();
       setCategory(slug, { push: true });
     }
