@@ -12,15 +12,19 @@
   <link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="{{ site.url }}/feed/">
   <link rel="sitemap" type="application/xml" href="/sitemap.xml">
   <link rel="stylesheet" href="/css/style.css">
-  {#- Restore the search bar (filter-bar.njk) before the page is drawn, so it doesn't flash. #}
+  {#- Show the search bar (filter-bar.njk) before the page is drawn, so it doesn't flash: when
+      it was on, for an old /?s= search link, and always with a category (a category page, or a
+      post opened with ?in=), since a category is part of the search. #}
   <script>
-    try {
-      const s = new URLSearchParams(location.search).get("s");
-      if (s || sessionStorage.getItem("search-open")) {
+    (() => {
+      const params = new URLSearchParams(location.search), s = params.get("s");
+      const store = (k) => { try { return sessionStorage.getItem(k); } catch { return null; } };
+      const category = location.pathname.startsWith("/category/") || params.has("in");
+      if (s || category || store("search-open")) {
         document.documentElement.classList.add("filter-open");
-        if (s || sessionStorage.getItem("search-q")) document.documentElement.classList.add("filter-pending");
+        if (s || store("search-q")) document.documentElement.classList.add("filter-pending");
       }
-    } catch {}
+    })();
   </script>
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">

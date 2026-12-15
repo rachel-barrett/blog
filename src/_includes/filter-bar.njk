@@ -4,14 +4,15 @@
     with an × to clear it; with no category, a button that opens a menu of all categories.
   - Right: the search box. On a page with a post list it filters that list in place and highlights
     the words that matched; on other pages Enter takes you to the list with the search applied.
-  On a category page the category title always shows here, as the page heading; the rest of the
-  bar only shows while Search is on. Whether it's on, and the search, are remembered for the
-  browser tab (sessionStorage), so they survive following a link. The head script in base.njk sets
+  A category is part of the search: while one is selected the bar is always on, and turning
+  Search off clears it. On a category page the category is the page heading. Whether Search is
+  on, and the search, are remembered for the browser tab (sessionStorage), so they survive
+  following a link. The head script in base.njk sets
   the classes on <html> before the page is drawn, so a restored bar doesn't flash.
   Also opens with the "/" key, and for old WordPress search links (/?s=term).
 #}
 {%- set catPage = category.slug if (category and category.slug) else "" %}
-<div id="filter-bar" class="filter-bar{% if catPage %} cat-page has-category{% endif %}" data-category-page="{{ catPage }}">
+<div id="filter-bar" class="filter-bar{% if catPage %} has-category{% endif %}" data-category-page="{{ catPage }}">
   <div class="filter-row">
   <div class="filter-cat">
     {%- set tag = "h1" if catPage else "p" %}
@@ -174,11 +175,14 @@
     }
     // Following a post with ?in=<category>; post.njk announces when it leaves the category
     document.addEventListener("category-context", (e) => setCategory(e.detail));
-    bar.querySelector(".cat-clear").addEventListener("click", () => {
-      if (catPage) location.href = "/";                  // a category page only lists that category
-      else document.dispatchEvent(new CustomEvent("category-clear"));
-      pick.focus();
-    });
+    // Leave the category: a category page only lists that category, so go to the full list;
+    // on a post opened with ?in=, post.njk drops it.
+    function clearCategory() {
+      if (catPage) { location.href = "/"; return true; }
+      document.dispatchEvent(new CustomEvent("category-clear"));
+      return false;
+    }
+    bar.querySelector(".cat-clear").addEventListener("click", () => { if (!clearCategory()) pick.focus(); });
 
     function setMenu(open) {
       menu.hidden = !open;
@@ -207,11 +211,16 @@
       if (open && focus) input.focus({ preventScroll: true });
       else if (!open && bar.contains(document.activeElement)) toggle.focus();
     }
-    toggle.addEventListener("click", () => setOpen(!isOpen()));
+    // Turning Search off also clears the category
+    function turnOff() {
+      if (category) { store.set("search-open", ""); if (clearCategory()) return; }
+      setOpen(false);
+    }
+    toggle.addEventListener("click", () => isOpen() ? turnOff() : setOpen(true));
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
         if (!menu.hidden) { setMenu(false); pick.focus(); }
-        else if (isOpen() && bar.contains(e.target)) setOpen(false);
+        else if (isOpen() && bar.contains(e.target)) turnOff();
       }
       const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable;
       if (e.key === "/" && !typing && !e.metaKey && !e.ctrlKey) { e.preventDefault(); isOpen() ? input.focus() : setOpen(true); }
@@ -227,7 +236,7 @@
       if (s) store.set("search-q", s);
       input.value = store.get("search-q");
       if (s) setOpen(true);
-      else if (isOpen()) setOpen(true, { focus: false });  // restored (the head script in base.njk set the class)
+      else if (isOpen() || category) setOpen(true, { focus: false });  // restored, or a category (see the head script in base.njk)
       else done();
     });
   })();

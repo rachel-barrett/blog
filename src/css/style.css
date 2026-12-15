@@ -111,14 +111,11 @@ a { color: var(--accent); text-underline-offset: 0.15em; }
    Shown while Search is on; on a category page the category title always shows, as its heading. */
 /* Closer to the menu than to the posts: it belongs with the menu */
 .filter-bar { display: none; margin: -0.35rem 0 0.35rem; font-family: var(--sans); }
-.filter-open .filter-bar, .filter-bar.cat-page { display: block; }
+.filter-open .filter-bar { display: block; }
 /* Category and search always share one line: a long category name is cut short (…) instead */
 .filter-row { display: flex; align-items: center; gap: 1rem; }
 .filter-bar:not(.has-category) .cat-current,
-.filter-bar.has-category .cat-pick,
-html:not(.filter-open) .filter-bar :is(.cat-clear, .cat-pick, .search-box, .filter-status) { display: none; }
-/* The bar takes over from the "Browsing …" line above a post */
-.filter-open .post-nav-context { display: none; }
+.filter-bar.has-category .cat-pick { display: none; }
 /* Until a restored search has been applied, so the unfiltered list doesn't flash */
 .filter-pending .post-list { visibility: hidden; }
 
@@ -129,7 +126,7 @@ html:not(.filter-open) .filter-bar :is(.cat-clear, .cat-pick, .search-box, .filt
   display: inline-flex; align-items: center; gap: 0.45rem; min-width: 0; margin: 0; padding: 0.45rem 0.75rem;
   font: 600 0.9rem/1.5 var(--sans); color: var(--text); background: var(--bg); border: 1px solid var(--rule); border-radius: 6px;
 }
-.filter-open .cat-current { padding-right: 0.45rem; }   /* room for the × */
+.cat-current { padding-right: 0.45rem; }   /* room for the × */
 .cat-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .cat-current .clear-x { width: 1.1rem; height: 1.1rem; font-size: 0.8rem; }
 .cat-pick { font-weight: 400; cursor: pointer; }
@@ -213,10 +210,6 @@ main > .post-list:first-child { margin-top: 1.15rem; }
 .post-nav-next { text-align: right; margin-left: auto; }
 /* Prev/next above a post: the same space below the menu as the first post on the home page */
 .post-nav-wrap { margin-top: 1.15rem; }
-.post-nav-context { font-family: var(--sans); font-size: 0.72rem; color: var(--muted); margin: 0 0 0.5rem; }
-.post-nav-context .ctx-name { color: var(--text); font-weight: 600; text-decoration: none; }
-.post-nav-context .ctx-clear { font: inherit; color: var(--accent); background: none; border: 0; padding: 0; cursor: pointer; }
-.post-nav-context .ctx-clear:hover { text-decoration: underline; }
 
 /* "Posted in … | Tagged …" */
 

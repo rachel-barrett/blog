@@ -5,10 +5,6 @@ layout: base.njk
 <div class="post-nav-wrap"
      data-all="{{ nav | json }}"
      data-categories="{{ collections.posts | categoryNeighbours(page.url, categories) | json }}">
-  <p class="post-nav-context" hidden>
-    Browsing <a class="ctx-name" href="#"></a> <span aria-hidden="true">·</span>
-    <button type="button" class="ctx-clear">Show all posts <span aria-hidden="true">×</span></button>
-  </p>
   {% include "post-nav.njk" %}
 </div>
 
@@ -45,11 +41,11 @@ layout: base.njk
 
 <script>
   // Browse within one category: /some-post/?in=evolution keeps previous/next inside "evolution".
+  // The category shows in the search bar (filter-bar.njk), whose × clears it.
   (() => {
     const wrap = document.querySelector(".post-nav-wrap");
     const all = JSON.parse(wrap.dataset.all);
     const byCategory = JSON.parse(wrap.dataset.categories);
-    const context = wrap.querySelector(".post-nav-context");
 
     function setLink(slot, post, rel, suffix) {
       for (const el of document.querySelectorAll(`.post-nav-${rel}`)) {
@@ -71,22 +67,13 @@ layout: base.njk
       const suffix = cat ? `?in=${encodeURIComponent(slug)}` : "";
       setLink(null, nav.prev, "prev", suffix);
       setLink(null, nav.next, "next", suffix);
-      context.hidden = !cat;
       document.dispatchEvent(new CustomEvent("category-context", { detail: cat ? slug : null }));
-      if (cat) {
-        const name = context.querySelector(".ctx-name");
-        name.textContent = cat.name;
-        name.href = `/category/${slug}/`;
-      }
     }
 
-    // "Show all posts", or the × by the category in the search bar (filter-bar.njk)
-    function leaveCategory() {
+    document.addEventListener("category-clear", () => {
       history.replaceState(null, "", location.pathname + location.hash);
       show(null);
-    }
-    context.querySelector(".ctx-clear").addEventListener("click", leaveCategory);
-    document.addEventListener("category-clear", leaveCategory);
+    });
 
     show(new URLSearchParams(location.search).get("in"));
   })();
