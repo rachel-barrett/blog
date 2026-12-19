@@ -56,8 +56,8 @@ a { color: var(--accent); text-underline-offset: 0.15em; }
    continuous line drawing, monochrome, as wide as the text column and cut off at both sides.
    It takes a whole row of the header, so the menu wraps onto the row below it. */
 .accent-band { flex-basis: 100%; display: flex; justify-content: flex-start; overflow: hidden; margin: 0; color: var(--text); line-height: 0; }
-.accent-band svg { flex-shrink: 0; display: block; max-width: none; width: 1013.6px; height: 20px; }
-/* Sizes are in the drawing's units, which are scaled down to 0.71 on screen. */
+.accent-band svg { flex-shrink: 0; display: block; max-width: none; width: 1216.3px; height: 24px; }
+/* Sizes are in the drawing's units, which are scaled down to 0.86 on screen. */
 .b-line { fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
 .b-thin { stroke-width: 1; }
 .b-bold { stroke-width: 1.8; }
