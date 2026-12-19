@@ -311,6 +311,17 @@
     });
 
     // ---- Starting up -----------------------------------------------------------------------
+    // A post opened with ?in=<category> shows that category straight away, not once the rest of
+    // the page has arrived: on a slow connection the browser may draw the page before then, and
+    // the post's tags would flash up first. (A category page has it in its HTML already.)
+    {
+      const early = new URLSearchParams(location.search).get("in");
+      if (!bar.dataset.categoryPage && names[early]) {
+        bar.classList.add("has-category");
+        catName.textContent = names[early];
+        catLink.href = listUrl(early);
+      }
+    }
     // The category is the address's (a category page, or ?in= on a post, which post.njk has
     // already dropped if the post isn't in it); the search box is as it was left in this tab.
     document.addEventListener("DOMContentLoaded", () => {
