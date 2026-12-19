@@ -73,7 +73,7 @@ a { color: var(--accent); text-underline-offset: 0.15em; }
 .site-title .arrow { color: var(--accent); font-weight: 400; margin-left: 0.15em; }
 /* 0.8rem keeps the tagline on one line within the text column, with room to spare for wider
    system fonts (e.g. Segoe UI on Windows); on phones it wraps onto two balanced lines. */
-.tagline { margin: 0.35rem 0 0; font-size: 0.8rem; line-height: 1.4; color: var(--muted); text-wrap: balance; }
+.tagline { margin: 0.35rem 0 0; font-size: 0.875rem; line-height: 1.4; color: var(--muted); text-wrap: balance; }
 @media (max-width: 30rem) {
   .site-title { font-size: 2.15rem; }
 }
