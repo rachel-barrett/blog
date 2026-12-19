@@ -9,9 +9,9 @@
   --code-bg: #f3f1ec;
   /* Text column width ("measure"). Typographic guidance (and LaTeX's defaults) aim for
      45–75 characters per line, ideally ~66. `ch` is the width of a "0" in the body font;
-     Iowan's letters average narrower than that, so 54ch measures out at ~66 characters per
+     Iowan's letters average narrower than that, so 56ch measures out at ~68 characters per
      line (checked on real posts). Because it's in ch, it stays right at any font size. */
-  --measure: 54ch;
+  --measure: 56ch;
   --page: calc(var(--measure) + 2.5rem);   /* text column + side padding */
   --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
   --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -33,7 +33,7 @@
 
 * { box-sizing: border-box; }
 
-html { font-size: 93.75%; -webkit-text-size-adjust: 100%; }   /* 15px base: everything is sized from this */
+html { font-size: 100%; -webkit-text-size-adjust: 100%; }   /* 16px base: everything is sized from this */
 
 body {
   margin: 0;
@@ -56,8 +56,8 @@ a { color: var(--accent); text-underline-offset: 0.15em; }
    continuous line drawing, monochrome, as wide as the text column and cut off at both sides.
    It takes a whole row of the header, so the menu wraps onto the row below it. */
 .accent-band { flex-basis: 100%; display: flex; justify-content: flex-start; overflow: hidden; margin: 0; color: var(--text); line-height: 0; }
-.accent-band svg { flex-shrink: 0; display: block; max-width: none; width: 945px; height: 20px; }
-/* Sizes are in the drawing's units, which are scaled down to 0.71 on screen. */
+.accent-band svg { flex-shrink: 0; display: block; max-width: none; width: 1216.3px; height: 24px; }
+/* Sizes are in the drawing's units, which are scaled down to 0.86 on screen. */
 .b-line { fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
 .b-thin { stroke-width: 1; }
 .b-bold { stroke-width: 1.8; }
@@ -73,11 +73,11 @@ a { color: var(--accent); text-underline-offset: 0.15em; }
 .site-title .arrow { color: var(--accent); font-weight: 400; margin-left: 0.15em; }
 /* 0.8rem keeps the tagline on one line within the text column, with room to spare for wider
    system fonts (e.g. Segoe UI on Windows); on phones it wraps onto two balanced lines. */
-.tagline { margin: 0.35rem 0 0; font-size: 0.8rem; line-height: 1.4; color: var(--muted); text-wrap: balance; }
+.tagline { margin: 0.35rem 0 0; font-size: 0.875rem; line-height: 1.4; color: var(--muted); text-wrap: balance; }
 @media (max-width: 30rem) {
   .site-title { font-size: 2.15rem; }
 }
-.site-header nav { display: flex; flex: 1; gap: 0 1.25rem; font-size: 0.9rem; }
+.site-header nav { display: flex; flex: 1; gap: 0 1.5rem; font-size: 1.125rem; }
 .site-header nav a { color: var(--muted); text-decoration: none; }
 .site-header nav a:hover { color: var(--accent); }
 /* The section you're in */
@@ -101,40 +101,35 @@ a { color: var(--accent); text-underline-offset: 0.15em; }
   font: inherit; color: var(--muted);
 }
 .search-toggle:hover, .filter-open .search-toggle { color: var(--accent); }
-/* On phones just the icon, so the search box still fits in the menu */
-@media (max-width: 30rem) {
+/* On the narrowest phones just the icon, so the menu fits on one line */
+@media (max-width: 21.99rem) {
   .search-toggle span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
 
-/* Search & categories (filter-bar.njk). The search box, shown while the Search button is on, sits
-   in the menu just before the button and grows out of it; on the narrowest phones, where it
-   wouldn't fit (the menu needs about 200px plus 7rem for the box), it slides open on its own line
-   under the menu. While it moves it's clipped; once open (.filter-settled) it isn't, so its focus
-   ring shows. Under the menu, always: the category bar (category on the left, how many posts are
-   showing on the right). */
+/* Search & categories (filter-bar.njk). The search box, shown while the Search button is on,
+   slides open on its own line under the menu, at the right, under the button (as wide as the
+   column on phones). While it moves it's clipped; once open (.filter-settled) it isn't, so its
+   focus ring shows. Under that, always: the category bar (category on the left, how many posts
+   are showing on the right). */
+.site-header nav { flex-wrap: wrap; }
+.site-header nav .search-toggle { margin-left: auto; }
 .search-box {
-  position: relative; flex: 0 1 9rem; max-width: 0; margin: -0.4rem -0.65rem -0.4rem auto; overflow: hidden;   /* close to the button */
+  flex-basis: 100%; display: flex; justify-content: flex-end; max-height: 0; overflow: hidden;
   opacity: 0; visibility: hidden;
-  transition: max-width 0.25s ease, opacity 0.2s ease, visibility 0s linear 0.25s;
+  transition: max-height 0.25s ease, margin 0.25s ease, opacity 0.2s ease, visibility 0s linear 0.25s;
 }
 .filter-open .search-box {
-  max-width: 9rem; opacity: 1; visibility: visible;
-  transition: max-width 0.25s ease, opacity 0.2s ease 0.05s;
-}
-@media (max-width: 21.99rem) {
-  .site-header nav { flex-wrap: wrap; }
-  .site-header nav .search-toggle { margin-left: auto; }
-  .search-box { order: 1; flex-basis: 100%; max-width: none; max-height: 0; margin: 0; transition: max-height 0.25s ease, margin 0.25s ease, opacity 0.2s ease, visibility 0s linear 0.25s; }
-  .filter-open .search-box { max-width: none; max-height: 3rem; margin-top: 0.75rem; transition: max-height 0.25s ease, margin 0.25s ease, opacity 0.2s ease 0.05s; }
+  max-height: 4rem; margin-top: 0.7rem; opacity: 1; visibility: visible;
+  transition: max-height 0.25s ease, margin 0.25s ease, opacity 0.2s ease 0.05s;
 }
 .filter-settled .search-box { overflow: visible; }
-/* On a post, under the search (box and button): "Press Enter to search all posts" */
-.search-hint { flex-basis: 100%; margin: -0.4rem 0 -0.35rem; font: 0.75rem var(--sans); color: var(--muted); text-align: right; }
+.search-field { position: relative; width: min(100%, 20rem); }
+/* On a post, under the search box: "Press Enter to search all posts" */
+.search-hint { flex-basis: 100%; margin: -0.4rem 0 -0.35rem; font: 0.8rem var(--sans); color: var(--muted); text-align: right; }
 .search-hint[hidden] { display: none; }
-@media (max-width: 21.99rem) { .search-hint { text-align: left; } }   /* under the box on its own line */
 @media (prefers-reduced-motion: reduce) { .search-box, .filter-open .search-box { transition: none; } }
 /* Margins: top, the space under the menu; bottom, the space before the posts */
-.filter-bar { margin: 0.4rem 0 2rem; font-family: var(--sans); }
+.filter-bar { margin: 0.9rem 0 2rem; font-family: var(--sans); }
 /* Until a restored search has been applied, so the unfiltered list doesn't flash */
 .filter-pending .post-list { visibility: hidden; }
 
@@ -146,32 +141,46 @@ a { color: var(--accent); text-underline-offset: 0.15em; }
 .filter-bar.has-category:not(.cats-open) .cat-list,
 .filter-bar:not(.cats-open) .cat-clear,
 .filter-bar.has-category .cat-foot { display: none; }
-.has-category .cat-list { margin-top: 0.6rem; }
+.has-category .cat-list { margin-top: 0.85rem; }   /* room for the ⊙ and ×'s tap areas (below) */
 .has-category .cat-tags { max-height: none; }   /* all of them, under the heading */
 .cat-head .filter-status { margin: 0 0 0 auto; }
-/* The ⊙ button: blue, and on hover (and while the tags are shown) the ring closes in around the dot */
+/* The ⊙ button: blue, and on hover the ring closes in around the dot (not on touch screens, where
+   a tapped button stays "hovered" until you tap somewhere else) */
 .cat-pick { display: inline-flex; flex-shrink: 0; padding: 0; border: 0; background: none; color: var(--accent); cursor: pointer; }
-.cat-pick svg { display: block; }
+.cat-pick svg { display: block; width: 20px; height: 20px; }
 .cat-ring { transform-box: fill-box; transform-origin: center; transition: transform 0.2s ease; }
-button.cat-pick:hover .cat-ring, .cat-pick[aria-expanded="true"] .cat-ring { transform: scale(0.8); }
+@media (hover: hover) { button.cat-pick:hover .cat-ring { transform: scale(0.8); } }
 @media (prefers-reduced-motion: reduce) { .cat-ring { transition: none; } }
 /* The selected category, as a heading (a category page's own heading) */
-.cat-current { display: flex; align-items: center; gap: 0.3rem; min-width: 0; max-width: calc(100% - 1.7rem); margin: 0; font: 700 1.05rem/1.3 var(--serif); color: var(--text); }
+.cat-current { display: flex; align-items: center; gap: 0.3rem; min-width: 0; max-width: calc(100% - 1.75rem); margin: 0; font: 700 1.15rem/1.3 var(--serif); color: var(--text); }
 .cat-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: inherit; text-decoration: none; }
 .filter-bar.has-list .cat-label { cursor: default; }   /* on a list page it's where you are already */
 .cat-current .clear-x { width: 1.1rem; height: 1.1rem; font-size: 1.15rem; }
+/* The ⊙ and the × are small, so each has an invisible tap area around it, about 40px tall: into
+   the space above and below, and outwards, but only a little towards the category name in
+   between, which is a link on a post. */
+.cat-pick, .cat-clear { position: relative; }
+.cat-pick::before, .cat-clear::before { content: ""; position: absolute; }
+.cat-pick::before { inset: -11px -4px -11px -11px; }
+.cat-clear::before { inset: -11px -12px -11px -3px; }
+/* On touch screens the icons themselves are a little bigger too */
+@media (pointer: coarse) {
+  .cat-pick svg { width: 24px; height: 24px; }
+  .cat-current { max-width: calc(100% - 2rem); }   /* the ⊙ and the gap after it */
+  .cat-current .clear-x { width: 1.4rem; height: 1.4rem; font-size: 1.45rem; }
+}
 
 /* Category tags: "Evolution 6". Two lines show; the rest are behind "See more" (.cats-expanded).
-   A tag is 1.45rem + its border tall, with --gap between tags and lines. The 2px padding (taken
+   A tag is --tag-h + its border tall, with --gap between tags and lines. The 2px padding (taken
    back by the margin) keeps focus rings from being cut off. */
 .cat-tags {
-  --gap: 0.3rem;
+  --tag-h: 1.45rem; --gap: 0.3rem;
   position: relative; display: flex; flex-wrap: wrap; gap: var(--gap); list-style: none; margin: -2px; padding: 2px;
-  max-height: calc(2 * (1.45rem + 2px) + var(--gap) + 4px); overflow: hidden;
+  max-height: calc(2 * (var(--tag-h) + 2px) + var(--gap) + 4px); overflow: hidden;
 }
 .cats-expanded .cat-tags { max-height: none; }
 .cat-tags a {
-  display: block; padding: 0 0.45rem; font-size: 0.75rem; line-height: 1.45rem; white-space: nowrap;
+  display: block; padding: 0 0.45rem; font-size: 0.75rem; line-height: var(--tag-h); white-space: nowrap;
   color: var(--text); text-decoration: none; border: 1px solid color-mix(in srgb, var(--text) 18%, var(--rule)); border-radius: 4px;
 }
 .cat-tags .count { margin-left: 0.15rem; color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -190,6 +199,14 @@ button.cat-pick:hover .cat-ring, .cat-pick[aria-expanded="true"] .cat-ring { tra
 @media (prefers-reduced-motion: reduce) { .cat-more svg { transition: none; } }
 .cat-more:hover { color: var(--accent); }
 .cat-more[hidden] { display: none; }
+/* On touch screens, slightly taller tags (30px) a little further apart, and "See more" a little
+   further below them with a tap area about 37px tall: padding, taken back by the margins so the
+   text stays put, which reaches up to the tags but not into them. */
+@media (pointer: coarse) {
+  .cat-tags { --tag-h: 1.875rem; --gap: 0.4rem; }
+  .cat-tags a { padding: 0 0.55rem; }
+  .cat-more { padding: 0.6rem 0.8rem 0.75rem 0; margin: 0.1rem 0 -0.75rem; }
+}
 
 /* A small grey ×: clears the search, or the category */
 .clear-x {
@@ -202,28 +219,29 @@ button.cat-pick:hover .cat-ring, .cat-pick[aria-expanded="true"] .cat-ring { tra
 
 /* Search box (our own UI on Pagefind's search API) */
 #search-input {
-  width: 100%; padding: 0.25rem 1.9rem 0.25rem 0.7rem; font: inherit; font-size: 0.9rem;
+  width: 100%; padding: 0.5rem 2.4rem 0.5rem 0.8rem; font: inherit; font-size: 1rem;
   color: var(--text); background: var(--bg); border: 1px solid var(--rule); border-radius: 6px;
   -webkit-appearance: none; appearance: none;
 }
-#search-input::placeholder { color: var(--muted); opacity: 0.8; font-size: 0.8rem; }
+#search-input::placeholder { color: var(--muted); opacity: 0.8; }
 /* No placeholder while the box is closing (e.g. after "(clear)" has emptied it) */
 html:not(.filter-open) #search-input::placeholder { color: transparent; }
-/* In the menu, typing starts at the right, next to the Search button (the × sits after the
-   text); on its own line under the menu (narrowest phones), it starts at the left as usual. */
-@media (min-width: 22rem) {
-  #search-input, #search-input::placeholder { text-align: right; }
-  #search-input:placeholder-shown { padding-right: 0.7rem; }
-}
 #search-input::-webkit-search-cancel-button { display: none; }
 #search-input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 20%, transparent); }
-.search-clear { position: absolute; right: 0.45rem; top: 50%; transform: translateY(-50%); }
-/* Gone the moment the box is empty, as the text moves into its space (not after the search runs) */
+.search-clear { position: absolute; right: 0.6rem; top: 50%; transform: translateY(-50%); }
+/* Its invisible tap area fills the box's height and reaches its right edge, but only a little
+   to the left, into the box's padding, so tapping the text still places the cursor */
+.search-clear::before { content: ""; position: absolute; inset: -9px -9px -9px -6px; }
+/* Gone the moment the box is empty (not after the search runs) */
 #search-input:placeholder-shown + .search-clear { display: none; }
 .filter-status { margin-left: auto; white-space: nowrap; color: var(--muted); }
 .filter-status[hidden], .status-clear[hidden] { display: none; }
 .status-clear button { padding: 0; border: 0; background: none; font: inherit; color: inherit; text-decoration: underline; text-underline-offset: 0.15em; cursor: pointer; }
 .status-clear button:hover { color: var(--accent); }
+/* "(clear)" is small: an invisible tap area around it, about 35px tall, which stops short of the
+   tags above it */
+.status-clear button { position: relative; }
+.status-clear button::before { content: ""; position: absolute; inset: -5px -6px -10px; }
 
 /* Words that matched the search, in the post list */
 mark.hit, .search-excerpt mark { color: inherit; background: color-mix(in srgb, var(--accent) 22%, transparent); border-radius: 2px; padding: 0 0.05em; }
@@ -266,7 +284,8 @@ main > .post-list:first-child { margin-top: 1.15rem; }
 /* Previous / next post links (top and bottom of each post) */
 .post-nav { display: flex; justify-content: space-between; gap: 1.5rem; font-family: var(--sans); font-size: 0.72rem; line-height: 1.4; margin: 0 0 0.6rem; }
 .post .post-nav { margin: 2rem 0 0; padding-top: 1rem; border-top: 1px solid var(--rule); }
-.post-nav a { color: var(--muted); text-decoration: none; opacity: 0.85; }
+/* Taller to tap (about 38px): padding, taken back by the margins so nothing moves */
+.post-nav a { display: inline-block; padding: 0.7rem 0; margin: -0.7rem 0; color: var(--muted); text-decoration: none; opacity: 0.85; }
 .post-nav a:hover { opacity: 1; }
 .post-nav a:hover { color: var(--accent); }
 .post-nav-next { text-align: right; margin-left: auto; }

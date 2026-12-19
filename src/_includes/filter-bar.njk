@@ -9,8 +9,8 @@
       category.
     On a post, the tags are only the post's own categories, so you stay on the post: choosing
     one changes which category its previous/next links step through.
-  - The search box (#search-form, in the menu in base.njk; on the narrowest phones on its own line
-    under it), shown and hidden by the Search button. On a page with a post list it filters that
+  - The search box (#search-form, in base.njk: on its own line under the menu, under the
+    button), shown and hidden by the Search button. On a page with a post list it filters that
     list in place and highlights the words that matched; on other pages Enter takes you to the
     list with the search applied. Hiding it stops the search filtering the list, but keeps the
     search for when it's shown again.
@@ -26,7 +26,7 @@
 <div id="filter-bar" class="filter-bar{% if catPage %} has-category{% endif %}" data-category-page="{{ catPage }}" data-site-title="{{ site.title }}">
   <div class="cat-head">
     <button type="button" class="cat-pick" aria-expanded="false" aria-controls="cat-list" aria-label="{{ "Show this post's categories" if onPost else "Show all categories" }}">
-      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle class="cat-ring" cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="3.2" fill="currentColor"/></svg>
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle class="cat-ring" cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="3.2" fill="currentColor"/></svg>
     </button>
     {%- set tag = "h1" if catPage else "p" %}
     <{{ tag }} class="cat-current">
@@ -203,10 +203,12 @@
       clearTimeout(timer); timer = setTimeout(applyFilter, 120);
     });
     clearQ.addEventListener("click", () => { input.value = ""; store.set("search-q", ""); applyFilter(); input.focus(); });
-    // There's no list to filter on this page: Enter goes to one (the search is remembered)
+    // Enter: on a post, go to the list with the search (it's remembered); on a list, which filters
+    // as you type, on touch screens just put the keyboard away, as going to the list does.
     form.addEventListener("submit", (e) => {
       e.preventDefault();
       if (!list && input.value.trim()) location.href = listUrl(category);
+      else if (list && matchMedia("(pointer: coarse)").matches) input.blur();
     });
 
     // ---- The page's address ----------------------------------------------------------------
@@ -286,8 +288,8 @@
 
     // ---- Showing and hiding the search box ------------------------------------------------
     // Hidden, the search doesn't filter the list, but it's kept for when the box is shown again.
-    // The box grows out of the menu (or slides down under it); once open, "filter-settled" stops
-    // it clipping its focus ring (style.css).
+    // The box slides down under the menu; once open, "filter-settled" stops it clipping its
+    // focus ring (style.css).
     let settleTimer;
     function setOpen(open, { focus = true, animate = true } = {}) {
       clearTimeout(settleTimer);
@@ -311,6 +313,17 @@
     });
 
     // ---- Starting up -----------------------------------------------------------------------
+    // A post opened with ?in=<category> shows that category straight away, not once the rest of
+    // the page has arrived: on a slow connection the browser may draw the page before then, and
+    // the post's tags would flash up first. (A category page has it in its HTML already.)
+    {
+      const early = new URLSearchParams(location.search).get("in");
+      if (!bar.dataset.categoryPage && names[early]) {
+        bar.classList.add("has-category");
+        catName.textContent = names[early];
+        catLink.href = listUrl(early);
+      }
+    }
     // The category is the address's (a category page, or ?in= on a post, which post.njk has
     // already dropped if the post isn't in it); the search box is as it was left in this tab.
     document.addEventListener("DOMContentLoaded", () => {
