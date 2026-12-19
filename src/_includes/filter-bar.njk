@@ -203,10 +203,12 @@
       clearTimeout(timer); timer = setTimeout(applyFilter, 120);
     });
     clearQ.addEventListener("click", () => { input.value = ""; store.set("search-q", ""); applyFilter(); input.focus(); });
-    // There's no list to filter on this page: Enter goes to one (the search is remembered)
+    // Enter: on a post, go to the list with the search (it's remembered); on a list, which filters
+    // as you type, on touch screens just put the keyboard away, as going to the list does.
     form.addEventListener("submit", (e) => {
       e.preventDefault();
       if (!list && input.value.trim()) location.href = listUrl(category);
+      else if (list && matchMedia("(pointer: coarse)").matches) input.blur();
     });
 
     // ---- The page's address ----------------------------------------------------------------
