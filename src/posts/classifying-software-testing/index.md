@@ -61,54 +61,42 @@ and relevant to box testing only:
 
 Let's see how a few of the most important kinds of testing in the word wall can be defined (or at least classified) in terms of this framework:
 
-Unit testing
-:   :
+Unit testing:
 :   **Automated** **Functional** testing of an **Atomic** **Code** service[^6]
 
-Component testing
-:   :
-:   (1) **Automated** **Functional** testing of a **Compound** **Code** service.
-:   (2) **Automated** **Functional** testing of an **Atomic** **Http** service.
+Component testing:
+:   \(1) **Automated** **Functional** testing of a **Compound** **Code** service.\
+    \(2) **Automated** **Functional** testing of an **Atomic** **Http** service.
 
-Integration testing
-:   :
-:   (1) **Functional** testing of a **Compound** service.
-:   (2) **Functional** testing of an **Arrow** between services (usually by testing a Compound of the two services connected by the arrow).
+Integration testing:
+:   \(1) **Functional** testing of a **Compound** service.\
+    \(2) **Functional** testing of an **Arrow** between services (usually by testing a Compound of the two services connected by the arrow).
 
-Interface testing
-:   :
+Interface testing:
 :   **Functional** testing of an **Arrow** between services.
 
-Contract Testing / Pact Testing
-:   :
+Contract Testing / Pact Testing:
 :   **Functional** testing of an **Arrow** from a service to a **Http** service.
 
-End-to-End Testing
-:   :
+End-to-End Testing:
 :   Testing of a **Compound** **Leaf** **UI** service.
 
-Smoke Testing
-:   :
+Smoke Testing:
 :   Minimal **Functional** testing of a **Compound** **Leaf** service.
 
-User Acceptance Testing
-:   :
+User Acceptance Testing:
 :   **Manual** **Functional** testing of a **UI** service.
 
-User Journey Testing / Sequence Testing
-:   :
+User Journey Testing / Sequence Testing:
 :   **Functional** sequential testing of a **Stateful** **UI** or **Http** service.
 
-Load Testing
-:   :
+Load Testing:
 :   **Non-Functional** testing of a **Http** service.
 
-Usability Testing
-:   :
+Usability Testing:
 :   **Non-Functional** testing of a **UI** service.
 
-Types as Tests
-:   :
+Types as Tests:
 :   **Automated** **Functional** testing of **Arrows** between **Code** services.
 
 Not all of the terms in the word wall can be defined or even classified in this framework; for example 'Regression Testing', 'Monitoring and Alerting' and 'Happy Path Testing' to name a few. What these terms seem to have in common is that they classify among other things the *scope* of the testing, whereas this framework concentrates on *what* part of the system is being tested, in the interest of simplicity.
