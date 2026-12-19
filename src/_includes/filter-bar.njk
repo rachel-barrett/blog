@@ -26,7 +26,7 @@
 <div id="filter-bar" class="filter-bar{% if catPage %} has-category{% endif %}" data-category-page="{{ catPage }}" data-site-title="{{ site.title }}">
   <div class="cat-head">
     <button type="button" class="cat-pick" aria-expanded="false" aria-controls="cat-list" aria-label="{{ "Show this post's categories" if onPost else "Show all categories" }}">
-      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle class="cat-ring" cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="3.2" fill="currentColor"/></svg>
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle class="cat-ring" cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="3.2" fill="currentColor"/></svg>
     </button>
     {%- set tag = "h1" if catPage else "p" %}
     <{{ tag }} class="cat-current">
