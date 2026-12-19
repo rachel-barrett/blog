@@ -321,6 +321,9 @@ pre code { background: none; padding: 0; }
 
 blockquote { margin: 1.5rem 0; padding-left: 1rem; border-left: 3px solid var(--rule); color: var(--muted); }
 
+/* Definition lists: bold terms, as in the PDFs */
+dt { font-weight: bold; }
+
 /* Wide tables scroll rather than overflow the page */
 table { display: block; overflow-x: auto; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.9rem; }
 th, td { padding: 0.4rem 0.75rem; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
