@@ -229,12 +229,19 @@ html:not(.filter-open) #search-input::placeholder { color: transparent; }
 #search-input::-webkit-search-cancel-button { display: none; }
 #search-input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 20%, transparent); }
 .search-clear { position: absolute; right: 0.6rem; top: 50%; transform: translateY(-50%); }
+/* Its invisible tap area fills the box's height and reaches its right edge, but only a little
+   to the left, into the box's padding, so tapping the text still places the cursor */
+.search-clear::before { content: ""; position: absolute; inset: -9px -9px -9px -6px; }
 /* Gone the moment the box is empty (not after the search runs) */
 #search-input:placeholder-shown + .search-clear { display: none; }
 .filter-status { margin-left: auto; white-space: nowrap; color: var(--muted); }
 .filter-status[hidden], .status-clear[hidden] { display: none; }
 .status-clear button { padding: 0; border: 0; background: none; font: inherit; color: inherit; text-decoration: underline; text-underline-offset: 0.15em; cursor: pointer; }
 .status-clear button:hover { color: var(--accent); }
+/* "(clear)" is small: an invisible tap area around it, about 35px tall, which stops short of the
+   tags above it */
+.status-clear button { position: relative; }
+.status-clear button::before { content: ""; position: absolute; inset: -5px -6px -10px; }
 
 /* Words that matched the search, in the post list */
 mark.hit, .search-excerpt mark { color: inherit; background: color-mix(in srgb, var(--accent) 22%, transparent); border-radius: 2px; padding: 0 0.05em; }
@@ -277,7 +284,8 @@ main > .post-list:first-child { margin-top: 1.15rem; }
 /* Previous / next post links (top and bottom of each post) */
 .post-nav { display: flex; justify-content: space-between; gap: 1.5rem; font-family: var(--sans); font-size: 0.72rem; line-height: 1.4; margin: 0 0 0.6rem; }
 .post .post-nav { margin: 2rem 0 0; padding-top: 1rem; border-top: 1px solid var(--rule); }
-.post-nav a { color: var(--muted); text-decoration: none; opacity: 0.85; }
+/* Taller to tap (about 38px): padding, taken back by the margins so nothing moves */
+.post-nav a { display: inline-block; padding: 0.7rem 0; margin: -0.7rem 0; color: var(--muted); text-decoration: none; opacity: 0.85; }
 .post-nav a:hover { opacity: 1; }
 .post-nav a:hover { color: var(--accent); }
 .post-nav-next { text-align: right; margin-left: auto; }
