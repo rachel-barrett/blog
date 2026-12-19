@@ -199,12 +199,12 @@ a { color: var(--accent); text-underline-offset: 0.15em; }
 @media (prefers-reduced-motion: reduce) { .cat-more svg { transition: none; } }
 .cat-more:hover { color: var(--accent); }
 .cat-more[hidden] { display: none; }
-/* On touch screens, taller tags (36px) a little further apart, and "See more" a little further
-   below them with a tap area about 37px tall: padding, taken back by the margins so the text
-   stays put, which reaches up to the tags but not into them. */
+/* On touch screens, slightly taller tags (30px) a little further apart, and "See more" a little
+   further below them with a tap area about 37px tall: padding, taken back by the margins so the
+   text stays put, which reaches up to the tags but not into them. */
 @media (pointer: coarse) {
-  .cat-tags { --tag-h: 2.25rem; --gap: 0.45rem; }
-  .cat-tags a { padding: 0 0.6rem; }
+  .cat-tags { --tag-h: 1.875rem; --gap: 0.4rem; }
+  .cat-tags a { padding: 0 0.55rem; }
   .cat-more { padding: 0.6rem 0.8rem 0.75rem 0; margin: 0.1rem 0 -0.75rem; }
 }
 
