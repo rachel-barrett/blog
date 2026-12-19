@@ -101,37 +101,32 @@ a { color: var(--accent); text-underline-offset: 0.15em; }
   font: inherit; color: var(--muted);
 }
 .search-toggle:hover, .filter-open .search-toggle { color: var(--accent); }
-/* On phones just the icon, so the search box still fits in the menu */
-@media (max-width: 30rem) {
+/* On the narrowest phones just the icon, so the menu fits on one line */
+@media (max-width: 21.99rem) {
   .search-toggle span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
 
-/* Search & categories (filter-bar.njk). The search box, shown while the Search button is on, sits
-   in the menu just before the button and grows out of it; on the narrowest phones, where it
-   wouldn't fit (the menu needs about 200px plus 7rem for the box), it slides open on its own line
-   under the menu. While it moves it's clipped; once open (.filter-settled) it isn't, so its focus
-   ring shows. Under the menu, always: the category bar (category on the left, how many posts are
-   showing on the right). */
+/* Search & categories (filter-bar.njk). The search box, shown while the Search button is on,
+   slides open on its own line under the menu, at the right, under the button (as wide as the
+   column on phones). While it moves it's clipped; once open (.filter-settled) it isn't, so its
+   focus ring shows. Under that, always: the category bar (category on the left, how many posts
+   are showing on the right). */
+.site-header nav { flex-wrap: wrap; }
+.site-header nav .search-toggle { margin-left: auto; }
 .search-box {
-  position: relative; flex: 0 1 9rem; max-width: 0; margin: -0.4rem -0.65rem -0.4rem auto; overflow: hidden;   /* close to the button */
+  flex-basis: 100%; display: flex; justify-content: flex-end; max-height: 0; overflow: hidden;
   opacity: 0; visibility: hidden;
-  transition: max-width 0.25s ease, opacity 0.2s ease, visibility 0s linear 0.25s;
+  transition: max-height 0.25s ease, margin 0.25s ease, opacity 0.2s ease, visibility 0s linear 0.25s;
 }
 .filter-open .search-box {
-  max-width: 9rem; opacity: 1; visibility: visible;
-  transition: max-width 0.25s ease, opacity 0.2s ease 0.05s;
-}
-@media (max-width: 21.99rem) {
-  .site-header nav { flex-wrap: wrap; }
-  .site-header nav .search-toggle { margin-left: auto; }
-  .search-box { order: 1; flex-basis: 100%; max-width: none; max-height: 0; margin: 0; transition: max-height 0.25s ease, margin 0.25s ease, opacity 0.2s ease, visibility 0s linear 0.25s; }
-  .filter-open .search-box { max-width: none; max-height: 3rem; margin-top: 0.75rem; transition: max-height 0.25s ease, margin 0.25s ease, opacity 0.2s ease 0.05s; }
+  max-height: 4rem; margin-top: 0.7rem; opacity: 1; visibility: visible;
+  transition: max-height 0.25s ease, margin 0.25s ease, opacity 0.2s ease 0.05s;
 }
 .filter-settled .search-box { overflow: visible; }
-/* On a post, under the search (box and button): "Press Enter to search all posts" */
-.search-hint { flex-basis: 100%; margin: -0.4rem 0 -0.35rem; font: 0.75rem var(--sans); color: var(--muted); text-align: right; }
+.search-field { position: relative; width: min(100%, 20rem); }
+/* On a post, under the search box: "Press Enter to search all posts" */
+.search-hint { flex-basis: 100%; margin: -0.4rem 0 -0.35rem; font: 0.8rem var(--sans); color: var(--muted); text-align: right; }
 .search-hint[hidden] { display: none; }
-@media (max-width: 21.99rem) { .search-hint { text-align: left; } }   /* under the box on its own line */
 @media (prefers-reduced-motion: reduce) { .search-box, .filter-open .search-box { transition: none; } }
 /* Margins: top, the space under the menu; bottom, the space before the posts */
 .filter-bar { margin: 0.4rem 0 2rem; font-family: var(--sans); }
@@ -202,23 +197,17 @@ button.cat-pick:hover .cat-ring, .cat-pick[aria-expanded="true"] .cat-ring { tra
 
 /* Search box (our own UI on Pagefind's search API) */
 #search-input {
-  width: 100%; padding: 0.25rem 1.9rem 0.25rem 0.7rem; font: inherit; font-size: 0.9rem;
+  width: 100%; padding: 0.5rem 2.4rem 0.5rem 0.8rem; font: inherit; font-size: 1rem;
   color: var(--text); background: var(--bg); border: 1px solid var(--rule); border-radius: 6px;
   -webkit-appearance: none; appearance: none;
 }
-#search-input::placeholder { color: var(--muted); opacity: 0.8; font-size: 0.8rem; }
+#search-input::placeholder { color: var(--muted); opacity: 0.8; }
 /* No placeholder while the box is closing (e.g. after "(clear)" has emptied it) */
 html:not(.filter-open) #search-input::placeholder { color: transparent; }
-/* In the menu, typing starts at the right, next to the Search button (the × sits after the
-   text); on its own line under the menu (narrowest phones), it starts at the left as usual. */
-@media (min-width: 22rem) {
-  #search-input, #search-input::placeholder { text-align: right; }
-  #search-input:placeholder-shown { padding-right: 0.7rem; }
-}
 #search-input::-webkit-search-cancel-button { display: none; }
 #search-input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 20%, transparent); }
-.search-clear { position: absolute; right: 0.45rem; top: 50%; transform: translateY(-50%); }
-/* Gone the moment the box is empty, as the text moves into its space (not after the search runs) */
+.search-clear { position: absolute; right: 0.6rem; top: 50%; transform: translateY(-50%); }
+/* Gone the moment the box is empty (not after the search runs) */
 #search-input:placeholder-shown + .search-clear { display: none; }
 .filter-status { margin-left: auto; white-space: nowrap; color: var(--muted); }
 .filter-status[hidden], .status-clear[hidden] { display: none; }

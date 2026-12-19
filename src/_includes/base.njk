@@ -82,15 +82,17 @@
       <a href="/about/"{% if section == "about" %} aria-current="page"{% endif %}>About</a>
       <a href="/books/"{% if section == "books" %} aria-current="page"{% endif %}>Books</a>
       {%- if search %}
-      {#- The search box: in the menu, or on phones on its own line under it (filter-bar.njk) #}
-      <form id="search-form" class="search-box" role="search">
-        <input type="search" id="search-input" placeholder="Search posts" aria-label="Search posts" autocomplete="off" spellcheck="false">
-        <button type="button" class="clear-x search-clear" aria-label="Clear search" hidden>×</button>
-      </form>
       <button type="button" class="search-toggle" aria-controls="search-form" aria-expanded="false" aria-label="Search">
         <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
         <span>Search</span>
       </button>
+      {#- The search box: on its own line under the menu, under the button (filter-bar.njk) #}
+      <form id="search-form" class="search-box" role="search">
+        <span class="search-field">
+          <input type="search" id="search-input" placeholder="Search posts" aria-label="Search posts" autocomplete="off" spellcheck="false">
+          <button type="button" class="clear-x search-clear" aria-label="Clear search" hidden>×</button>
+        </span>
+      </form>
       {%- endif %}
     </nav>
     {%- if search %}

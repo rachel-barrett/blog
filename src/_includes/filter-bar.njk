@@ -9,8 +9,8 @@
       category.
     On a post, the tags are only the post's own categories, so you stay on the post: choosing
     one changes which category its previous/next links step through.
-  - The search box (#search-form, in the menu in base.njk; on the narrowest phones on its own line
-    under it), shown and hidden by the Search button. On a page with a post list it filters that
+  - The search box (#search-form, in base.njk: on its own line under the menu, under the
+    button), shown and hidden by the Search button. On a page with a post list it filters that
     list in place and highlights the words that matched; on other pages Enter takes you to the
     list with the search applied. Hiding it stops the search filtering the list, but keeps the
     search for when it's shown again.
@@ -286,8 +286,8 @@
 
     // ---- Showing and hiding the search box ------------------------------------------------
     // Hidden, the search doesn't filter the list, but it's kept for when the box is shown again.
-    // The box grows out of the menu (or slides down under it); once open, "filter-settled" stops
-    // it clipping its focus ring (style.css).
+    // The box slides down under the menu; once open, "filter-settled" stops it clipping its
+    // focus ring (style.css).
     let settleTimer;
     function setOpen(open, { focus = true, animate = true } = {}) {
       clearTimeout(settleTimer);
