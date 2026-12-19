@@ -141,7 +141,7 @@ a { color: var(--accent); text-underline-offset: 0.15em; }
 .filter-bar.has-category:not(.cats-open) .cat-list,
 .filter-bar:not(.cats-open) .cat-clear,
 .filter-bar.has-category .cat-foot { display: none; }
-.has-category .cat-list { margin-top: 0.6rem; }
+.has-category .cat-list { margin-top: 0.85rem; }   /* room for the ⊙ and ×'s tap areas (below) */
 .has-category .cat-tags { max-height: none; }   /* all of them, under the heading */
 .cat-head .filter-status { margin: 0 0 0 auto; }
 /* The ⊙ button: blue, and on hover (and while the tags are shown) the ring closes in around the dot */
@@ -155,6 +155,19 @@ button.cat-pick:hover .cat-ring, .cat-pick[aria-expanded="true"] .cat-ring { tra
 .cat-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: inherit; text-decoration: none; }
 .filter-bar.has-list .cat-label { cursor: default; }   /* on a list page it's where you are already */
 .cat-current .clear-x { width: 1.1rem; height: 1.1rem; font-size: 1.15rem; }
+/* The ⊙ and the × are small, so each has an invisible tap area around it, about 40px tall: into
+   the space above and below, and outwards, but only a little towards the category name in
+   between, which is a link on a post. */
+.cat-pick, .cat-clear { position: relative; }
+.cat-pick::before, .cat-clear::before { content: ""; position: absolute; }
+.cat-pick::before { inset: -11px -4px -11px -11px; }
+.cat-clear::before { inset: -11px -12px -11px -3px; }
+/* On touch screens the icons themselves are a little bigger too */
+@media (pointer: coarse) {
+  .cat-pick svg { width: 22px; height: 22px; }
+  .cat-current { max-width: calc(100% - 1.95rem); }   /* the ⊙ and the gap after it */
+  .cat-current .clear-x { width: 1.4rem; height: 1.4rem; font-size: 1.45rem; }
+}
 
 /* Category tags: "Evolution 6". Two lines show; the rest are behind "See more" (.cats-expanded).
    A tag is 1.45rem + its border tall, with --gap between tags and lines. The 2px padding (taken
