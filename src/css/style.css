@@ -171,16 +171,16 @@ a { color: var(--accent); text-underline-offset: 0.15em; }
 }
 
 /* Category tags: "Evolution 6". Two lines show; the rest are behind "See more" (.cats-expanded).
-   A tag is 1.45rem + its border tall, with --gap between tags and lines. The 2px padding (taken
+   A tag is --tag-h + its border tall, with --gap between tags and lines. The 2px padding (taken
    back by the margin) keeps focus rings from being cut off. */
 .cat-tags {
-  --gap: 0.3rem;
+  --tag-h: 1.45rem; --gap: 0.3rem;
   position: relative; display: flex; flex-wrap: wrap; gap: var(--gap); list-style: none; margin: -2px; padding: 2px;
-  max-height: calc(2 * (1.45rem + 2px) + var(--gap) + 4px); overflow: hidden;
+  max-height: calc(2 * (var(--tag-h) + 2px) + var(--gap) + 4px); overflow: hidden;
 }
 .cats-expanded .cat-tags { max-height: none; }
 .cat-tags a {
-  display: block; padding: 0 0.45rem; font-size: 0.75rem; line-height: 1.45rem; white-space: nowrap;
+  display: block; padding: 0 0.45rem; font-size: 0.75rem; line-height: var(--tag-h); white-space: nowrap;
   color: var(--text); text-decoration: none; border: 1px solid color-mix(in srgb, var(--text) 18%, var(--rule)); border-radius: 4px;
 }
 .cat-tags .count { margin-left: 0.15rem; color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -199,6 +199,14 @@ a { color: var(--accent); text-underline-offset: 0.15em; }
 @media (prefers-reduced-motion: reduce) { .cat-more svg { transition: none; } }
 .cat-more:hover { color: var(--accent); }
 .cat-more[hidden] { display: none; }
+/* On touch screens, taller tags (36px) a little further apart, and "See more" a little further
+   below them with a tap area about 37px tall: padding, taken back by the margins so the text
+   stays put, which reaches up to the tags but not into them. */
+@media (pointer: coarse) {
+  .cat-tags { --tag-h: 2.25rem; --gap: 0.45rem; }
+  .cat-tags a { padding: 0 0.6rem; }
+  .cat-more { padding: 0.6rem 0.8rem 0.75rem 0; margin: 0.1rem 0 -0.75rem; }
+}
 
 /* A small grey ×: clears the search, or the category */
 .clear-x {
