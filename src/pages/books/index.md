@@ -3,10 +3,11 @@ title: "Books"
 date: 2017-07-01T15:22:12Z
 updated: 2026-12-01T15:57:50Z
 permalink: /books/
+description: "Books that have changed the way I think, on mathematics and category theory, computer science, evolution, economics, ethics, psychology and philosophy."
 pageClass: books   # smaller text (see .page.books in style.css)
 ---
 
-My reading recommendations:
+Books that have changed the way I think.
 
 **Mathematics/ Category Theory**
 

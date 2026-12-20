@@ -3,6 +3,7 @@ title: "About"
 date: 2017-07-01T14:33:44Z
 updated: 2021-01-20T13:25:38Z
 permalink: /about/
+description: "About Rachel Barrett: a map of my interests, from category theory and evolution to economics and philosophy, how they fit together, and how to get in touch."
 contact: true   # adds the "Get in touch" section (src/_includes/contact.njk)
 ---
 
