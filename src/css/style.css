@@ -9,9 +9,9 @@
   --code-bg: #f3f1ec;
   /* Text column width ("measure"). Typographic guidance (and LaTeX's defaults) aim for
      45–75 characters per line, ideally ~66. `ch` is the width of a "0" in the body font;
-     Iowan's letters average narrower than that, so 56ch measures out at ~68 characters per
-     line (checked on real posts). Because it's in ch, it stays right at any font size. */
-  --measure: 56ch;
+     Iowan's letters average narrower than that, so 56ch measured out at ~68 characters per
+     line on real posts; 60ch scales that to ~73. Because it's in ch, it stays right at any font size. */
+  --measure: 60ch;
   --page: calc(var(--measure) + 2.5rem);   /* text column + side padding */
   --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
   --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
