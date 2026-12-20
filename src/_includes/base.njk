@@ -73,13 +73,10 @@
   <header class="site-header">
     <div class="branding">
       {#- The arrow echoes the interest map on the About page, where arrows mean "helps me understand". #}
-      {#- On the home page the site title is its <h1> (other pages have their own). #}
-      {%- set siteTitle %}<a class="site-title" href="/">{{ site.title | replace("'", "’") }}<span class="arrow" aria-hidden="true">→</span></a>{% endset %}
-      {%- if page.url == "/" %}
-      <h1 class="site-heading">{{ siteTitle | safe }}</h1>
-      {%- else %}
-      {{ siteTitle | safe }}
-      {%- endif %}
+      {#- The title is plain text (Blog in the menu goes back to the posts); only the arrow is a link
+          home. On the home page the title is its <h1>; other pages have their own. #}
+      {%- set titleTag = "h1" if page.url == "/" else "p" %}
+      <{{ titleTag }} class="site-title">{{ site.title | replace("'", "’") }}<a class="arrow" href="/" aria-label="Home">→</a></{{ titleTag }}>
       <p class="tagline">{{ site.tagline }}</p>
     </div>
     {% include "accent-band.njk" %}
