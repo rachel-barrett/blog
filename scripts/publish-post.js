@@ -31,15 +31,23 @@ const flag = (name) => {
   const [value] = args.splice(i, 2).slice(1);
   return value ?? "";
 };
-const dryRun = args.includes("--dry-run") && args.splice(args.indexOf("--dry-run"), 1);
-const categoriesArg = flag("--categories");
+// Without a "--" before them, npm keeps flags for itself (`npm run publish-post x.md --dry-run`)
+// and passes them only as npm_config_* environment variables, so read those too.
+const envFlag = (name) => {
+  const value = process.env[`npm_config_${name}`];
+  return value === undefined || value === "" || value === "false" ? undefined : value;
+};
+const dryRun = (args.includes("--dry-run") && args.splice(args.indexOf("--dry-run"), 1)) || envFlag("dry_run") !== undefined;
+const categoriesArg = flag("--categories") ?? envFlag("categories");
 const source = args[0];
 
 const fail = (msg) => {
   console.error(`✗ ${msg}`);
   process.exit(1);
 };
-if (!source || args.length > 1) fail("Usage: npm run publish-post -- <path/to/source.md> [--categories a,b] [--dry-run]");
+const usage = "Usage: npm run publish-post -- <path/to/source.md> [--categories a,b] [--dry-run]";
+if (!source) fail(usage);
+if (args.length > 1) fail(`Unexpected argument(s): ${args.slice(1).join(" ")}. Put "--" before the options, or npm keeps them for itself.\n  ${usage}`);
 if (!existsSync(source) || !source.endsWith(".md")) fail(`${source} is not a Markdown file`);
 
 const sourceDir = path.dirname(source);
