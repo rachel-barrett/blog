@@ -31,10 +31,10 @@ You might think well maybe the problem here was in allowing a sentence to refer 
 In the case of adjectives applying to words, saying that truth can be represented within the language is saying that we can create a word whose meaning involves asserting that a word describes another word. Let's spell this out more explicitly, as in this context we can make the example finite.
 For simplicity and clarity, let's just consider the following four words:
 
-- polysyllabic (has more than one syllable)
-- nasal (features consonant sounds, like /m/ or /n/, which are produced with air passing through the nose[^nasal])
-- complex (made up of meaningful parts - roots, prefixes, suffixes)
-- isogrammatic (each letter appears the same number of times)
+- **polysyllabic** (has more than one syllable)
+- **nasal** (features consonant sounds, like /m/ or /n/, which are produced with air passing through the nose[^nasal])
+- **complex** (made up of meaningful parts - roots, prefixes, suffixes)
+- **isogrammatic** (each letter appears the same number of times)
 
 We can draw a table of the results of applying each word to each word
 
