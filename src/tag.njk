@@ -3,6 +3,7 @@ layout: base.njk
 pagination:
   data: collections.tagList
   size: 1
+  addAllPagesToCollections: true   # so every page is in the sitemap, not just the first
   alias: tag
 permalink: "/tag/{{ tag }}/"
 eleventyComputed:

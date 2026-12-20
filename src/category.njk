@@ -3,6 +3,7 @@ layout: base.njk
 pagination:
   data: categoryList
   size: 1
+  addAllPagesToCollections: true   # so every page is in the sitemap, not just the first
   alias: category
 permalink: "/category/{{ category.slug }}/"
 eleventyComputed:

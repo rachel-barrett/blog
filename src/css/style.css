@@ -34,6 +34,9 @@
 * { box-sizing: border-box; }
 
 html { font-size: 100%; -webkit-text-size-adjust: 100%; }   /* 16px base: everything is sized from this */
+/* Always keep room for the scrollbar, so the page doesn't shift sideways between long pages
+   and short ones (e.g. Blog → About) when scrollbars are always shown. */
+html { scrollbar-gutter: stable; }
 
 body {
   margin: 0;
@@ -69,8 +72,8 @@ a { color: var(--accent); text-underline-offset: 0.15em; }
 .b-italic { font-style: italic; }
 .b-mono { font-family: var(--mono); font-size: 13px; font-weight: 600; }
 /* Site title: larger than post titles, in the writing's serif, with an accent arrow. */
-.site-title { font: 700 2.75rem/1.1 var(--serif); color: var(--text); text-decoration: none; }
-.site-title .arrow { color: var(--accent); font-weight: 400; margin-left: 0.15em; }
+.site-title { margin: 0; font: 700 2.75rem/1.1 var(--serif); color: var(--text); }
+.site-title .arrow { color: var(--accent); font-weight: 400; margin-left: 0.15em; text-decoration: none; }
 /* 0.8rem keeps the tagline on one line within the text column, with room to spare for wider
    system fonts (e.g. Segoe UI on Windows); on phones it wraps onto two balanced lines. */
 .tagline { margin: 0.35rem 0 0; font-size: 0.875rem; line-height: 1.4; color: var(--muted); text-wrap: balance; }
