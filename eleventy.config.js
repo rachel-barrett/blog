@@ -30,6 +30,7 @@ function pandoc(markdown, resourcePath) {
       "--section-divs",
       "--resource-path", resourcePath,
       "--lua-filter", "scripts/heading-anchors.lua",
+      "--lua-filter", "scripts/dedupe-footnotes.lua",
     ]);
     let out = "", err = "";
     proc.stdout.on("data", (d) => (out += d));
