@@ -74,9 +74,10 @@ a { color: var(--accent); text-underline-offset: 0.15em; }
 /* Site title: larger than post titles, in the writing's serif, with an accent arrow. */
 .site-title { margin: 0; font: 700 2.75rem/1.1 var(--serif); color: var(--text); }
 .site-title .arrow { color: var(--accent); font-weight: 400; margin-left: 0.15em; text-decoration: none; }
-/* 0.8rem keeps the tagline on one line within the text column, with room to spare for wider
-   system fonts (e.g. Segoe UI on Windows); on phones it wraps onto two balanced lines. */
-.tagline { margin: 0.35rem 0 0; font-size: 0.875rem; line-height: 1.4; color: var(--muted); text-wrap: balance; }
+/* 0.95rem keeps the tagline on one line within the text column (88% of it in macOS's system
+   font), with room to spare for wider system fonts (e.g. Segoe UI on Windows); on phones it
+   wraps onto two balanced lines. */
+.tagline { margin: 0.35rem 0 0; font-size: 0.95rem; line-height: 1.4; color: var(--muted); text-wrap: balance; }
 @media (max-width: 30rem) {
   .site-title { font-size: 2.15rem; }
 }
