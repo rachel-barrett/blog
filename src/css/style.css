@@ -34,6 +34,9 @@
 * { box-sizing: border-box; }
 
 html { font-size: 100%; -webkit-text-size-adjust: 100%; }   /* 16px base: everything is sized from this */
+/* Always keep room for the scrollbar, so the page doesn't shift sideways between long pages
+   and short ones (e.g. Blog → About) when scrollbars are always shown. */
+html { scrollbar-gutter: stable; }
 
 body {
   margin: 0;
