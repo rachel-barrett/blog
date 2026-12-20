@@ -1,4 +1,4 @@
-{#- List of posts with their teaser (the part before <!--more-->), like the WordPress home page. Expects `postList`;
+{#- List of posts with their teaser (the part before <!--more-->, or a hand-written `teaser:`), like the WordPress home page. Expects `postList`;
     with `onlyCategory`, posts in other categories are hidden (the search bar can show them). #}
 <div class="post-list">
   {%- for post in postList %}
@@ -8,10 +8,13 @@
     <p class="meta">Posted on <time datetime="{{ post.date | isoDate }}">{{ post.date | readableDate }}</time>
 
       {%- if post.data.categories and post.data.categories.length %}<span class="meta-cats">in {% for slug in post.data.categories %}<a href="/category/{{ slug }}/" rel="category tag">{{ slug | categoryName }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</span>{% endif %}</p>
-    {%- set teaser = post.content | teaser(post.url) %}
+    {#- A hand-written `teaser:` in the front matter wins over the text before <!--more-->. "Continue
+        reading" jumps to the <!--more--> point only if the teaser was the post's opening. #}
+    {%- set teaser = (post.data.teaser | markdown) if post.data.teaser else (post.content | teaser(post.url)) %}
+    {%- set fromTop = post.data.teaser or (post.content | teaserStartsLater) %}
     {%- if teaser %}
     <div class="teaser">{{ teaser | safe }}</div>
-    <p class="more"><a href="{{ post.url }}{{ linkSuffix }}#{{ ('more-' + post.data.wpId) if post.data.wpId else 'more' }}">Continue reading →</a></p>
+    <p class="more"><a href="{{ post.url }}{{ linkSuffix }}{% if not fromTop %}#{{ ('more-' + post.data.wpId) if post.data.wpId else 'more' }}{% endif %}">Continue reading →</a></p>
     {%- else %}
     <div class="teaser">{{ post.content | safe }}</div>
     {%- endif %}

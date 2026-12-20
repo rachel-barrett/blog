@@ -45,6 +45,11 @@ Put `<!--more-->` where the summary on the home page should end ("Continue readi
 the same marker WordPress used. Pandoc ignores it when building PDFs, so it can live in your
 private source files too.
 
+If the opening is a slow build-up, put `<!--teaser-->` where the summary should start instead:
+the home page then shows "…" followed by the text from there up to `<!--more-->`. Or write the
+summary by hand as `teaser: "…"` (Markdown) in the front matter, which `check-sync` ignores.
+Either way "Continue reading →" goes to the top of the post, not to the `<!--more-->` point.
+
 The body is pandoc Markdown, the same dialect as the PDFs: `$maths$`, `[^footnotes]`,
 tables and figures. Maths is rendered to MathML, so no JavaScript is needed.
 

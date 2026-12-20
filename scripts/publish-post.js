@@ -11,12 +11,14 @@
 // New post: front matter gets the title from the source's heading, today's date, a description
 // taken from the opening (edit it before pushing) and categories from --categories, or else from
 // the source's folder name (e.g. Computer_Science → computer-science).
-// Existing post: its front matter is kept, and `updated:` is set to now if the body changed.
+// Existing post: its front matter is kept, and `updated:` is set to now if the body changed
+// and the post is already published (on origin/main).
 //
 // It never commits or pushes: pushing to main is the publication event.
 
 import { readFileSync, writeFileSync, existsSync, mkdirSync, copyFileSync, statSync, readdirSync } from "node:fs";
 import { createHash } from "node:crypto";
+import { execFileSync } from "node:child_process";
 import path from "node:path";
 import { toPublished, titleOf, imagesIn } from "./publish-transform.js";
 import categoryList from "../src/_data/categoryList.js";
@@ -68,7 +70,9 @@ if (existsSync(indexFile)) {
   const parts = existing.split("---\n");
   frontMatter = parts[1];
   const oldBody = parts.slice(2).join("---\n").replace(/^\n+/, "").trimEnd() + "\n";
-  if (oldBody !== body) {
+  if (oldBody !== body && !isPublished(indexFile)) {
+    console.log(`Updating ${indexFile} (not on origin/main yet, so no updated: date)`);
+  } else if (oldBody !== body) {
     frontMatter = /^updated:.*$/m.test(frontMatter)
       ? frontMatter.replace(/^updated:.*$/m, `updated: ${now}`)
       : frontMatter.replace(/^(date:.*)$/m, `$1\nupdated: ${now}`);
@@ -128,6 +132,16 @@ if (existsSync(postDir)) {
 if (dryRun) console.log("\n(dry run: nothing written)");
 for (const n of notes) console.log(`! ${n}`);
 console.log(`\nNext: npm start to preview http://localhost:8080/${slug}/, npm test, npm run check-sync,\nthen git pull, commit and push to main to publish.`);
+
+// Whether the post has been pushed to main, i.e. published (pushing to main deploys the site).
+function isPublished(file) {
+  try {
+    execFileSync("git", ["cat-file", "-e", `origin/main:${file}`], { stdio: "ignore" });
+    return true;
+  } catch {
+    return false;
+  }
+}
 
 // A plain-text summary of the opening (up to <!--more-->, or the first paragraph), for search
 // results and social previews.

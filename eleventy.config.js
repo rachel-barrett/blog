@@ -82,23 +82,41 @@ export default function (eleventyConfig) {
     html.replace("<!--more-->", `<span id="${wpId ? `more-${wpId}` : "more"}"></span>`)
   );
   // On listing pages, show only the part before the marker. Returns "" if the post has no marker.
+  // A <!--teaser--> marker before it makes the teaser start there instead of at the top, with a
+  // leading "…" to show it isn't the start of the post (for posts whose opening is a slow build-up).
+  const VOID = new Set(["br", "hr", "img", "input", "meta", "link", "source", "col", "wbr"]);
+  // The opening tags still open at the end of an HTML fragment, outermost first.
+  const openTags = (html) => {
+    const open = [];
+    for (const [raw, close, name] of html.matchAll(/<(\/?)([a-zA-Z][a-zA-Z0-9]*)\b[^>]*?>/g)) {
+      const tag = name.toLowerCase();
+      if (VOID.has(tag)) continue;
+      if (close) { const j = open.findLastIndex((t) => t.tag === tag); if (j !== -1) open.splice(j); }
+      else open.push({ tag, raw });
+    }
+    return open;
+  };
+  const TEASER_START = "<!--teaser-->";
+  const teaserStartsLater = (html) => {
+    const s = html.indexOf(TEASER_START), i = html.indexOf("<!--more-->");
+    return s !== -1 && i !== -1 && s < i;
+  };
+  eleventyConfig.addFilter("teaserStartsLater", teaserStartsLater);
   eleventyConfig.addFilter("teaser", (html, url) => {
     const i = html.indexOf("<!--more-->");
     if (i === -1) return "";
-    let part = html.slice(0, i)
+    let part = html.slice(0, i);
+    if (teaserStartsLater(html)) {
+      // The marker can sit mid-paragraph; reopen the tags it sits inside.
+      const s = html.indexOf(TEASER_START);
+      part = openTags(html.slice(0, s)).map((t) => t.raw).join("") + "…" + html.slice(s + TEASER_START.length, i).trimStart();
+    }
+    part = part
       .replace(/ id="[^"]*"/g, "")                // avoid duplicate ids when several teasers share a page
       .replace(/href="#/g, `href="${url}#`)       // footnote links point at the full post
       .replace(/(src|href)="(?![a-z][a-z0-9+.-]*:|\/|#)/gi, `$1="${url}`); // relative images/links resolve from the post's folder
     // The marker can sit mid-paragraph; close any tags left open.
-    const VOID = new Set(["br", "hr", "img", "input", "meta", "link", "source", "col", "wbr"]);
-    const open = [];
-    for (const [, close, name] of part.matchAll(/<(\/?)([a-zA-Z][a-zA-Z0-9]*)\b[^>]*?>/g)) {
-      const tag = name.toLowerCase();
-      if (VOID.has(tag)) continue;
-      if (close) { const j = open.lastIndexOf(tag); if (j !== -1) open.splice(j); }
-      else open.push(tag);
-    }
-    return part.trimEnd() + open.reverse().map((t) => `</${t}>`).join("");
+    return part.trimEnd() + openTags(part).reverse().map((t) => `</${t.tag}>`).join("");
   });
 
   // Images marked {.inline-svg} in Markdown are replaced by the SVG file's contents, so links
