@@ -332,7 +332,6 @@ dd + dt { margin-top: 0.75rem; }
 /* Wide tables scroll rather than overflow the page */
 table { display: block; overflow-x: auto; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.9rem; }
 th, td { padding: 0.4rem 0.75rem; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
-th { font-family: var(--sans); }
 
 math[display="block"] { margin: 1.25rem 0; overflow-x: auto; }
 
