@@ -11,8 +11,8 @@
 // New post: front matter gets the title from the source's heading, today's date, a description
 // taken from the opening (edit it before pushing) and categories from --categories, or else from
 // the source's folder name (e.g. Computer_Science → computer-science).
-// Existing post: its front matter is kept, and `updated:` is set to now if the body changed
-// and the post is already published (on origin/main).
+// Existing post: its front matter is kept. If it's already published (on origin/main), `updated:`
+// is set to now when the body changed; if not, `date:` is set to now, as it isn't live yet.
 //
 // It never commits or pushes: pushing to main is the publication event.
 
@@ -70,8 +70,10 @@ if (existsSync(indexFile)) {
   const parts = existing.split("---\n");
   frontMatter = parts[1];
   const oldBody = parts.slice(2).join("---\n").replace(/^\n+/, "").trimEnd() + "\n";
-  if (oldBody !== body && !isPublished(indexFile)) {
-    console.log(`Updating ${indexFile} (not on origin/main yet, so no updated: date)`);
+  if (!isPublished(indexFile)) {
+    // Not live yet: the publication date is whenever it's finally pushed, so keep it current.
+    frontMatter = frontMatter.replace(/^date:.*$/m, `date: ${now}`);
+    console.log(`Updating ${indexFile} (not on origin/main yet, so date: is now ${now})`);
   } else if (oldBody !== body) {
     frontMatter = /^updated:.*$/m.test(frontMatter)
       ? frontMatter.replace(/^updated:.*$/m, `updated: ${now}`)

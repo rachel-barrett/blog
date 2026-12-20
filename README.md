@@ -27,7 +27,8 @@ notes after the separator, page breaks and the title heading removed) and copies
 post uses and `<slug>.pdf` if it sits next to the source. A new post gets front matter with the
 title, the current time as its date, a description taken from its opening (check it) and
 categories from `--categories`, or else from the source's folder name. An existing post keeps
-its front matter, with `updated:` set if the body changed. It never commits or pushes.
+its front matter, except that `date:` is set to now until the post is on `origin/main` (so it
+ends up as the time you publish), and `updated:` is set after that if the body changed. It never commits or pushes.
 
 To write a post by hand instead, create `src/posts/<slug>/index.md`. It's published at `/<slug>/`. Put images in
 the same folder and reference them by filename.
