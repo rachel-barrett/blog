@@ -70,6 +70,8 @@ a { color: var(--accent); text-underline-offset: 0.15em; }
 .b-mono { font-family: var(--mono); font-size: 13px; font-weight: 600; }
 /* Site title: larger than post titles, in the writing's serif, with an accent arrow. */
 .site-title { font: 700 2.75rem/1.1 var(--serif); color: var(--text); text-decoration: none; }
+/* On the home page the title sits in an <h1>: keep it looking the same as elsewhere. */
+.site-heading { margin: 0; font-size: inherit; font-weight: inherit; line-height: 1.1; }
 .site-title .arrow { color: var(--accent); font-weight: 400; margin-left: 0.15em; }
 /* 0.8rem keeps the tagline on one line within the text column, with room to spare for wider
    system fonts (e.g. Segoe UI on Windows); on phones it wraps onto two balanced lines. */
