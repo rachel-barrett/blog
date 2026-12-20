@@ -16,7 +16,20 @@ npm run check-sync  # check published posts match their sources in the private w
 
 ## Writing a post
 
-Create `src/posts/<slug>/index.md`. It's published at `/<slug>/`. Put images in
+To publish (or republish) a post from the private writing repo, run
+
+```sh
+npm run publish-post -- /path/to/private-repo/<Folder>/<slug>.md [--categories a,b] [--dry-run]
+```
+
+It writes `src/posts/<slug>/index.md` (the source after the same steps `check-sync` checks:
+notes after the separator, page breaks and the title heading removed) and copies the images the
+post uses and `<slug>.pdf` if it sits next to the source. A new post gets front matter with the
+title, the current time as its date, a description taken from its opening (check it) and
+categories from `--categories`, or else from the source's folder name. An existing post keeps
+its front matter, with `updated:` set if the body changed. It never commits or pushes.
+
+To write a post by hand instead, create `src/posts/<slug>/index.md`. It's published at `/<slug>/`. Put images in
 the same folder and reference them by filename.
 
 ```yaml

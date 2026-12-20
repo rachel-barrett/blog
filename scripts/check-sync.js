@@ -15,9 +15,9 @@
 import { readFileSync, existsSync, readdirSync, globSync } from "node:fs";
 import { createHash } from "node:crypto";
 import path from "node:path";
+import { toPublished, imagesIn } from "./publish-transform.js";
 
 const POSTS = "src/posts";
-const SEPARATOR = "- - - - - - - - - -";
 
 const privateRepo =
   process.argv[2] ||
@@ -29,21 +29,8 @@ if (!privateRepo || !existsSync(privateRepo)) {
   process.exit(2);
 }
 
-// The publish transform: what a private source file should look like once published.
-function toPublished(md) {
-  md = md.split(SEPARATOR)[0];
-  md = md.replace(/^\\(pagebreak|newpage|clearpage)\s*$\n?/gm, "");
-  const lines = md.split("\n");
-  let i = 0;
-  while (i < lines.length && !lines[i].trim()) i++;
-  if (lines[i]?.startsWith("# ")) lines.splice(i, 1);
-  else if (/^=+$/.test(lines[i + 1]?.trim() ?? "")) lines.splice(i, 2);
-  return lines.join("\n").replace(/^\n+/, "").trimEnd() + "\n";
-}
-
 const bodyOf = (file) => readFileSync(file, "utf8").split("---\n").slice(2).join("---\n").replace(/^\n+/, "").trimEnd() + "\n";
 const sha = (file) => createHash("sha256").update(readFileSync(file)).digest("hex");
-const imagesIn = (md) => [...new Set([...md.matchAll(/!\[[^\]]*\]\(([^)\s]+)/g)].map((m) => m[1]))].sort();
 
 // Index the private repo's Markdown files by filename.
 const sources = new Map();
