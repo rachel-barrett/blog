@@ -330,9 +330,14 @@ blockquote { margin: 1.5rem 0; padding-left: 1rem; border-left: 3px solid var(--
 dt { font-weight: bold; }
 dd + dt { margin-top: 0.75rem; }
 
-/* Wide tables scroll rather than overflow the page */
-table { display: block; overflow-x: auto; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.9rem; }
-th, td { padding: 0.4rem 0.75rem; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
+/* Tables as in the PDFs (LaTeX booktabs): centred, a heavier rule above and below, a thin one
+   under the header, and no lines between rows. Wide tables scroll rather than overflow the page. */
+table { display: block; width: fit-content; max-width: 100%; overflow-x: auto; border-collapse: collapse;
+  margin: 1.5rem auto; font-size: 0.9rem; }
+th, td { padding: 0.15rem 0.6rem; text-align: left; vertical-align: top; }
+thead th { padding-top: 0.3rem; padding-bottom: 0.3rem; border-top: 1.5px solid currentColor; border-bottom: 1px solid currentColor; }
+tbody tr:first-child td { padding-top: 0.35rem; }
+tbody tr:last-child td { padding-bottom: 0.35rem; border-bottom: 1.5px solid currentColor; }
 
 math[display="block"] { margin: 1.25rem 0; overflow-x: auto; }
 
