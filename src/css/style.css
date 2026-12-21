@@ -9,9 +9,9 @@
   --code-bg: #f3f1ec;
   /* Text column width ("measure"). Typographic guidance (and LaTeX's defaults) aim for
      45–75 characters per line, ideally ~66. `ch` is the width of a "0" in the body font;
-     Iowan's letters average narrower than that, so 56ch measures out at ~68 characters per
-     line (checked on real posts). Because it's in ch, it stays right at any font size. */
-  --measure: 56ch;
+     Iowan's letters average narrower than that, so 56ch measured out at ~68 characters per
+     line on real posts; 65ch scales that to ~79, matching the LaTeX PDFs (median 78–79). Because it's in ch, it stays right at any font size. */
+  --measure: 65ch;
   --page: calc(var(--measure) + 2.5rem);   /* text column + side padding */
   --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
   --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -74,9 +74,10 @@ a { color: var(--accent); text-underline-offset: 0.15em; }
 /* Site title: larger than post titles, in the writing's serif, with an accent arrow. */
 .site-title { margin: 0; font: 700 2.75rem/1.1 var(--serif); color: var(--text); }
 .site-title .arrow { color: var(--accent); font-weight: 400; margin-left: 0.15em; text-decoration: none; }
-/* 0.8rem keeps the tagline on one line within the text column, with room to spare for wider
-   system fonts (e.g. Segoe UI on Windows); on phones it wraps onto two balanced lines. */
-.tagline { margin: 0.35rem 0 0; font-size: 0.875rem; line-height: 1.4; color: var(--muted); text-wrap: balance; }
+/* 0.95rem keeps the tagline on one line within the text column (88% of it in macOS's system
+   font), with room to spare for wider system fonts (e.g. Segoe UI on Windows); on phones it
+   wraps onto two balanced lines. */
+.tagline { margin: 0.35rem 0 0; font-size: 0.95rem; line-height: 1.4; color: var(--muted); text-wrap: balance; }
 @media (max-width: 30rem) {
   .site-title { font-size: 2.15rem; }
 }
@@ -322,16 +323,21 @@ code { font-family: var(--mono); font-size: 0.85em; background: var(--code-bg); 
 pre { background: var(--code-bg); padding: 1rem; overflow-x: auto; border-radius: 4px; line-height: 1.45; }
 pre code { background: none; padding: 0; }
 
-blockquote { margin: 1.5rem 0; padding-left: 1rem; border-left: 3px solid var(--rule); color: var(--muted); }
+/* Same text colour as the body, as in the PDFs; the bar on the left marks the quote */
+blockquote { margin: 1.5rem 0; padding-left: 1rem; border-left: 3px solid var(--rule); }
 
 /* Definition lists: bold terms, as in the PDFs, with a gap between one definition and the next term */
 dt { font-weight: bold; }
 dd + dt { margin-top: 0.75rem; }
 
-/* Wide tables scroll rather than overflow the page */
-table { display: block; overflow-x: auto; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.9rem; }
-th, td { padding: 0.4rem 0.75rem; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
-th { font-family: var(--sans); }
+/* Tables as in the PDFs (LaTeX booktabs): centred, a heavier rule above and below, a thin one
+   under the header, and no lines between rows. Wide tables scroll rather than overflow the page. */
+table { display: block; width: fit-content; max-width: 100%; overflow-x: auto; border-collapse: collapse;
+  margin: 1.5rem auto; font-size: 0.9rem; }
+th, td { padding: 0.15rem 0.6rem; text-align: left; vertical-align: top; }
+thead th { padding-top: 0.3rem; padding-bottom: 0.3rem; border-top: 1.5px solid currentColor; border-bottom: 1px solid currentColor; }
+tbody tr:first-child td { padding-top: 0.35rem; }
+tbody tr:last-child td { padding-bottom: 0.35rem; border-bottom: 1.5px solid currentColor; }
 
 math[display="block"] { margin: 1.25rem 0; overflow-x: auto; }
 
